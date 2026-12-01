@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Signal X-Ray</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:300 800;font-stretch:75% 100%;font-display:swap;src:url(/assets/fonts/bricolage-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:300 800;font-stretch:75% 100%;font-display:swap;src:url(/assets/fonts/bricolage-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Geist';font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/fonts/geist-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Geist';font-style:normal;font-weight:400 600;font-display:swap;src:url(/assets/fonts/geist-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Geist Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(/assets/fonts/geistmono-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}@font-face{font-family:'Geist Mono';font-style:normal;font-weight:400 500;font-display:swap;src:url(/assets/fonts/geistmono-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}</style>
+<style>
+/* Historias a pantalla completa (móvil) o en marco 9:16 (escritorio). Cada pantalla es un
+   campo de color liso con un número enorme; el «escáner» de rayos X barre al entrar. */
+:root {
+  color-scheme: dark;
+  --backdrop: #0b0d1f;
+  --bg: #2235d6; --fg: #ffffff; --ac: #ffb4a3;
+  --f-disp: "Bricolage Grotesque", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --f-text: "Geist", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+html { box-sizing: border-box; height: 100%; }
+*, *::before, *::after { box-sizing: inherit; }
+body { height: 100%; margin: 0; background: var(--backdrop); color: #fff; overflow: hidden;
+  font-family: var(--f-text); transition: background-color .6s ease;
+  -webkit-tap-highlight-color: transparent; }
+#app { height: 100%; display: grid; place-items: center; }
+
+.stage { position: relative; width: 100%; height: 100%; overflow: hidden; container-type: size;
+  background: var(--bg); color: var(--fg); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+@media (min-aspect-ratio: 10/16) {
+  .stage { width: auto; height: min(100% - 32px, 920px); aspect-ratio: 9 / 16; border-radius: 28px;
+    box-shadow: 0 40px 120px rgb(0 0 0 / .45); }
+}
+
+/* barra de progreso y cabecera */
+.top { position: absolute; inset: 0 0 auto; z-index: 5; pointer-events: none;
+  padding: calc(3.2cqw + env(safe-area-inset-top, 0px)) max(4.4cqw, env(safe-area-inset-right, 0px)) 0 max(4.4cqw, env(safe-area-inset-left, 0px)); }
+.bars { display: flex; gap: .9cqw; }
+.bars i { flex: 1; height: max(3px, .75cqw); border-radius: 99px; background: color-mix(in srgb, var(--fg) 28%, transparent); overflow: hidden; }
+.bars i::after { content: ""; display: block; height: 100%; width: 0; background: var(--fg); transition: width .35s ease; }
+.bars i.hecho::after, .bars i.ahora::after { width: 100%; }
+.head { display: flex; align-items: center; justify-content: space-between; margin-top: 3cqw; }
+.brand { font: 500 2.9cqw/1 var(--f-mono); letter-spacing: .18em; text-transform: uppercase; opacity: .85; }
+.lang { pointer-events: auto; display: flex; border: 1.5px solid color-mix(in srgb, var(--fg) 45%, transparent); border-radius: 99px; overflow: hidden; }
+.lang button { all: unset; cursor: pointer; font: 500 2.7cqw/1 var(--f-mono); letter-spacing: .08em; padding: 1.4cqw 2.4cqw; color: var(--fg); }
+.lang button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.lang button:focus-visible { outline: 2px solid var(--fg); outline-offset: -4px; }
+
+/* pantallas */
+.slides { position: absolute; inset: 0; }
+.slide { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 3.2cqw;
+  padding: calc(17cqw + env(safe-area-inset-top, 0px)) max(7cqw, env(safe-area-inset-right, 0px)) calc(8cqw + env(safe-area-inset-bottom, 0px)) max(7cqw, env(safe-area-inset-left, 0px));
+  background: var(--bg); color: var(--fg); visibility: hidden; pointer-events: none; }
+.slide.on { visibility: visible; }
+.slide button, .slide a { pointer-events: auto; }
+.grow { flex: 1 1 0; min-height: 0; }
+.kick { font: 500 3cqw/1.2 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; opacity: .82; }
+.lead { font: 650 6.6cqw/1.06 var(--f-disp); font-stretch: 92%; letter-spacing: -.01em; text-wrap: balance; margin: 0; }
+.big { font: 800 31cqw/.84 var(--f-disp); font-stretch: 75%; letter-spacing: -.018em; margin: 0; white-space: nowrap; }
+.big.mid { font-size: 22cqw; }
+.big.txt { font-size: 15.5cqw; line-height: .9; white-space: normal; text-wrap: balance; letter-spacing: -.02em; }
+.big .u { font-size: .32em; font-stretch: 85%; letter-spacing: 0; margin-left: .12em; }
+.unit { font: 700 6.2cqw/1 var(--f-disp); font-stretch: 85%; margin-top: -1cqw; }
+.sub { font: 400 4.1cqw/1.38 var(--f-text); margin: 0; opacity: .92; max-width: 34ch; text-wrap: pretty; }
+.sub b { font-weight: 600; }
+.mono { font: 400 3.2cqw/1.4 var(--f-mono); opacity: .85; letter-spacing: .02em; }
+.ac { color: var(--ac); }
+.viz { width: 100%; }
+.viz svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hint { font: 500 3.3cqw/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+.hint span { display: inline-block; animation: empuja 1.6s ease-in-out infinite; }
+@keyframes empuja { 50% { transform: translateX(1.4cqw); } }
+
+.handle { font: 800 16cqw/.88 var(--f-disp); font-stretch: 75%; letter-spacing: -.03em; margin: 0; overflow-wrap: anywhere; }
+
+/* cuadrícula de puntos (una por operación) */
+.dots { display: grid; gap: 1.1cqw; grid-template-columns: repeat(var(--cols), 1fr); }
+.dots i { aspect-ratio: 1; border-radius: 50%; background: var(--fg); }
+.dots i.p { background: transparent; box-shadow: inset 0 0 0 max(1.5px, .45cqw) var(--fg); opacity: .75; }
+.dots i.c { background: linear-gradient(90deg, var(--fg) 50%, transparent 50%); box-shadow: inset 0 0 0 max(1.5px, .45cqw) var(--fg); }
+
+/* diez bloques */
+.ten { display: grid; grid-template-columns: repeat(10, 1fr); gap: 1.6cqw; height: 26cqw; }
+.ten i { position: relative; border-radius: 1.6cqw; box-shadow: inset 0 0 0 max(1.5px, .5cqw) color-mix(in srgb, var(--fg) 55%, transparent); overflow: hidden; }
+.ten i::after { content: ""; position: absolute; inset: auto 0 0; height: calc(var(--f) * 100%); background: var(--fg); }
+
+/* filas con barra */
+.rows { display: grid; gap: 2.6cqw; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: .8cqw 3cqw; align-items: end; }
+.row .l { font: 500 3.6cqw/1.2 var(--f-text); }
+.row .v { font: 500 3.5cqw/1.2 var(--f-mono); font-variant-numeric: tabular-nums; }
+.row .t { grid-column: 1 / -1; height: 2.2cqw; border-radius: 99px; background: color-mix(in srgb, var(--fg) 22%, transparent); overflow: hidden; }
+.row .t b { display: block; height: 100%; width: calc(var(--w) * 100%); border-radius: inherit; background: color-mix(in srgb, var(--fg) 62%, transparent); }
+.rows.hay-dest .row:not(.dest) .l, .rows.hay-dest .row:not(.dest) .v { opacity: .72; }
+.row.dest .t b, .rows:not(.hay-dest) .row .t b { background: var(--fg); }
+.row.dest .l, .row.dest .v { font-weight: 650; }
+.row.nulo .l, .row.nulo .v { opacity: .55; }
+
+.list { display: grid; gap: 2.4cqw; margin: 0; padding: 0; list-style: none; }
+.list li { display: grid; grid-template-columns: 12cqw 1fr; gap: 3cqw; align-items: baseline; font: 400 4cqw/1.3 var(--f-text); }
+.list li b { font: 800 8cqw/1 var(--f-disp); font-stretch: 78%; color: var(--ac); text-align: right; }
+
+.traits { display: flex; flex-wrap: wrap; gap: 1.8cqw; }
+.traits span { font: 500 3.3cqw/1 var(--f-mono); padding: 1.8cqw 2.8cqw; border-radius: 99px; border: 1.5px solid color-mix(in srgb, var(--fg) 55%, transparent); }
+
+/* tarjeta final */
+.card { background: var(--fg); color: var(--bg); border-radius: 5cqw; padding: 6cqw; display: grid; gap: 4cqw; }
+.card .c-top { display: flex; justify-content: space-between; align-items: baseline; gap: 3cqw; }
+.card .c-canal { font: 800 7.6cqw/1 var(--f-disp); font-stretch: 78%; overflow-wrap: anywhere; }
+.card .c-nota { font: 800 13cqw/.8 var(--f-disp); font-stretch: 75%; text-align: right; }
+.card .c-nota small { font-size: .3em; font-stretch: 90%; }
+.card .c-per { font: 650 5cqw/1.1 var(--f-disp); font-stretch: 90%; }
+.card .c-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.6cqw 4cqw; }
+.card .c-grid div { display: grid; gap: .8cqw; }
+.card .c-grid span { font: 500 2.7cqw/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+.card .c-grid b { font: 800 8.4cqw/1 var(--f-disp); font-stretch: 78%; }
+.card .c-pie { font: 400 2.8cqw/1.3 var(--f-mono); opacity: .7; }
+.firma { font: 650 4.4cqw/1.2 var(--f-disp); }
+.letra { font: 400 2.75cqw/1.4 var(--f-text); opacity: .72; margin: 0; }
+.otra { all: unset; cursor: pointer; font: 500 3.2cqw/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase;
+  padding: 2.8cqw 4.4cqw; border-radius: 99px; border: 1.5px solid var(--fg); justify-self: start; }
+.otra:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+
+/* el escáner: una línea de luz baja y destapa la pantalla */
+.scan { position: absolute; inset: 0 0 auto; height: 2px; z-index: 4; pointer-events: none; opacity: 0;
+  background: var(--fg); box-shadow: 0 0 2cqw 1cqw color-mix(in srgb, var(--fg) 55%, transparent); }
+.slide.on.entra { animation: destapa .75s cubic-bezier(.3, .7, .2, 1) both; }
+.scan.va { animation: barre .75s cubic-bezier(.3, .7, .2, 1) both; }
+@keyframes destapa { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes barre { 0% { opacity: 1; transform: translateY(0); } 90% { opacity: 1; } 100% { opacity: 0; transform: translateY(100cqh); } }
+.slide.on.entra .r { animation: sube .7s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.12s + var(--i, 0) * .07s); }
+@keyframes sube { from { opacity: 0; transform: translateY(5cqw); } }
+.slide.on.entra .dots i { animation: pop .35s ease-out both; animation-delay: calc(.3s + var(--d) * 12ms); }
+@keyframes pop { from { transform: scale(0); } }
+.slide.on.entra .ten i::after { animation: llena .8s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.35s + var(--d) * 50ms); }
+@keyframes llena { from { height: 0; } }
+.slide.on.entra .row .t b { animation: crece .9s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.35s + var(--d, 0) * 80ms); }
+@keyframes crece { from { width: 0; } }
+.slide.on.entra .traza { animation: traza 1.4s cubic-bezier(.4, 0, .2, 1) .35s both; }
+@keyframes traza { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+.slide.on.entra .barra { transform-box: fill-box; transform-origin: 50% 100%; animation: alza .7s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.35s + var(--d) * 90ms); }
+.slide.on.entra .barra.neg { transform-origin: 50% 0%; }
+@keyframes alza { from { transform: scaleY(0); } }
+.slide.on.entra .camino { animation: aparece .6s ease both; animation-delay: calc(.3s + var(--d) * 25ms); }
+@keyframes aparece { from { opacity: 0; } }
+
+/* flechas solo en escritorio (en el móvil se toca la pantalla) */
+.nav { position: fixed; top: 50%; translate: 0 -50%; z-index: 9; display: none; width: 52px; height: 52px; border-radius: 50%;
+  border: 0; background: rgb(255 255 255 / .12); color: #fff; font: 500 22px/1 var(--f-mono); cursor: pointer; }
+.nav:hover { background: rgb(255 255 255 / .22); }
+.nav:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.nav[disabled] { opacity: .25; cursor: default; }
+@media (min-aspect-ratio: 10/16) and (min-width: 700px) {
+  .nav { display: grid; place-items: center; }
+  .nav.prev { left: max(16px, calc(50% - min(100vh - 32px, 920px) * 9 / 32 - 84px)); }
+  .nav.next { right: max(16px, calc(50% - min(100vh - 32px, 920px) * 9 / 32 - 84px)); }
+}
+.vacio { display: grid; place-items: center; height: 100%; padding: 24px; text-align: center; font: 400 15px/1.5 var(--f-text); color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* captura: una pantalla quieta para el álbum de Telegram (publicar_xray.py) */
+html.captura *, html.captura *::before, html.captura *::after { animation: none !important; transition: none !important; }
+html.captura .bars, html.captura .lang, html.captura .hint, html.captura .otra, html.captura .nav { display: none !important; }
+html.captura .stage { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+.firma a { color: inherit; text-decoration: none; border-bottom: 1.5px solid color-mix(in srgb, var(--fg) 45%, transparent); pointer-events: auto; }
+</style>
+
+<div id="app">
+  <div class="stage" id="stage" role="region" aria-roledescription="historias" aria-label="Signal X-Ray">
+    <div class="slides" id="slides"></div>
+    <div class="scan" id="scan"></div>
+    <div class="top">
+      <div class="bars" id="bars"></div>
+      <div class="head">
+        <span class="brand">Signal X-Ray</span>
+        <div class="lang" id="lang" role="group" aria-label="Idioma / Language">
+          <button type="button" data-l="es" id="l-es">ES</button>
+          <button type="button" data-l="en" id="l-en">EN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="nav prev" id="prev" type="button" aria-label="Anterior">&#8592;</button>
+  <button class="nav next" id="next" type="button" aria-label="Siguiente">&#8594;</button>
+</div>
+
+<script>
+(function () {
+"use strict";
+const D = /*__XRAY__*/null;
+const $ = (s, el = document) => el.querySelector(s);
+const PLANTILLA_APP = $("#app").innerHTML;
+const Q = new URLSearchParams(location.search);
+/* ?captura=<pantalla> → esa pantalla, quieta, para el álbum; ?captura=lista → qué pantallas hay */
+const CAPTURA = Q.get("captura");
+if (CAPTURA !== null) document.documentElement.classList.add("captura");
+const vacio = m => { $("#app").innerHTML = `<div class="vacio">${m}</div>`; };
+
+if (D) return arrancar(D, false);
+
+/* signalreplicator.com/x/#<código>: los datos NO están en la web (su repositorio es
+   público); se piden al servidor con el código. El código se quita de la barra en
+   cuanto se lee (y se guarda en la pestaña por si recarga): así no viaja a ningún
+   otro sitio ni queda en el historial a la vista. */
+const API = "https://app.signalreplicator.com/api/xray/";
+const RE_COD = /^[A-Za-z0-9_-]{16,40}$/;
+const es = /^es\b/i.test(navigator.language || "");
+let cod = location.hash.slice(1);
+if (RE_COD.test(cod)) {
+  try { sessionStorage.setItem("xray", cod); } catch (e) { /* sin almacenamiento: da igual */ }
+  history.replaceState(null, "", location.pathname + location.search);
+} else {
+  cod = null;
+  try { cod = sessionStorage.getItem("xray"); } catch (e) { cod = null; }
+}
+if (!cod || !RE_COD.test(cod)) {
+  return vacio(es ? "Este enlace no está completo. Ábrelo tal cual te llegó." : "This link isn't complete. Open it exactly as you received it.");
+}
+vacio(es ? "Cargando tu X-Ray…" : "Loading your X-Ray…");
+fetch(API + cod, { credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer" })
+  .then(r => (r.ok ? r.json() : Promise.reject(r.status)))
+  .then(datos => arrancar(datos, true))
+  .catch(st => vacio(st === 404 || st === 410
+    ? (es ? "Este X-Ray ha caducado o ya no existe. Pídenos uno nuevo." : "This X-Ray has expired or no longer exists. Ask us for a fresh one.")
+    : (es ? "No se ha podido cargar. Prueba otra vez en un momento." : "Couldn't load it. Try again in a moment.")));
+
+function arrancar(D, web) {
+$("#app").innerHTML = PLANTILLA_APP;
+
+let L = D.idioma === "es" ? "es" : "en";
+const t = o => (o[L] !== undefined ? o[L] : o.en);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const loc = () => (L === "es" ? "es-ES" : "en-US");
+const nada = v => v === null || v === undefined || Number.isNaN(v);
+
+function num(v, d = 0, signo = false) {
+  if (nada(v)) return "—";
+  const s = new Intl.NumberFormat(loc(), { minimumFractionDigits: d, maximumFractionDigits: d }).format(Math.abs(v));
+  const cero = Number(Math.abs(v).toFixed(d)) === 0;
+  return (v < 0 && !cero ? "−" : signo && v > 0 && !cero ? "+" : "") + s;
+}
+const PCT = () => (L === "es" ? " %" : "%");
+const pct = (v, d = 1, signo = false) => (nada(v) ? "—" : num(v, d, signo) + PCT());
+/* número que cuenta al entrar; en reposo ya muestra el valor final */
+const cnt = (v, d = 0, signo = false, suf = "") =>
+  nada(v) ? "—" : `<span class="count" data-v="${v}" data-d="${d}" data-s="${signo ? 1 : 0}" data-suf="${esc(suf)}">${num(v, d, signo)}${suf}</span>`;
+
+function fecha(iso, hora = false) {
+  if (!iso) return "";
+  const dt = new Date(iso.replace(" ", "T") + "Z");
+  const f = new Intl.DateTimeFormat(loc(), { day: "numeric", month: "short", timeZone: "UTC" }).format(dt);
+  return hora ? `${f} · ${iso.slice(11, 19)} UTC` : f;
+}
+function periodo() {
+  const p = D.periodo || {};
+  if (!p.desde || !p.hasta) return "";
+  const y = p.hasta.slice(0, 4);
+  return `${fecha(p.desde)} – ${fecha(p.hasta)} ${y}`;
+}
+function dur(s) {
+  if (s < 120) return { v: s, u: "s" };
+  if (s < 3600) return { v: Math.round(s / 60), u: "min" };
+  const h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60);
+  return { v: h, u: m ? `h ${m} min` : "h" };
+}
+const plural = (n, uno, varios) => (Math.abs(n) === 1 ? uno : varios);
+
+const SES = {
+  es: { asia: "Asia", londres: "Londres", londres_ny: "Londres + Nueva York", nueva_york: "Nueva York" },
+  en: { asia: "Asia", londres: "London", londres_ny: "London + New York", nueva_york: "New York" },
+};
+const SES_H = { asia: "22–07", londres: "07–12", londres_ny: "12–16", nueva_york: "16–22" };
+const DIA = {
+  es: ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"],
+  en: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+};
+const DIR = { es: { BUY: "Compra", SELL: "Venta" }, en: { BUY: "Buy", SELL: "Sell" } };
+const SYM = s => (s === "XAUUSD" ? t({ es: "oro (XAUUSD)", en: "gold (XAUUSD)" }) : s || "");
+
+/* paleta según la personalidad del canal: [fondo, texto, acento] */
+const PAL = {
+  francotirador: { fondo: "#0a0f3a", c: [["#2235D6", "#FFFFFF", "#FFB4A3"], ["#FF6B4A", "#160A33", "#FFFFFF"], ["#CFE3FF", "#0B1140", "#2235D6"], ["#0B1140", "#CFE3FF", "#FF7A5C"]] },
+  ametralladora: { fondo: "#1a1208", c: [["#FF5A1F", "#1A1208", "#FFE14D"], ["#FFE14D", "#1A1208", "#D9400A"], ["#3B1F5C", "#FFE14D", "#FF8A5B"], ["#1A1208", "#FF8A5B", "#FFE14D"]] },
+  montana_rusa: { fondo: "#1a0930", c: [["#E5157A", "#FFFFFF", "#3EE0E8"], ["#2A0F4A", "#3EE0E8", "#FF5FA8"], ["#3EE0E8", "#2A0F4A", "#C40F67"], ["#FF5FA8", "#2A0F4A", "#FFFFFF"]] },
+  guardian: { fondo: "#04170d", c: [["#0F5B3A", "#E9F7D9", "#B8F0C8"], ["#B8F0C8", "#062615", "#0F5B3A"], ["#EADBB8", "#062615", "#1F7A4F"], ["#062615", "#B8F0C8", "#EADBB8"]] },
+  buho: { fondo: "#090a26", c: [["#1C1F5E", "#FFE58A", "#A9A3FF"], ["#A9A3FF", "#14163F", "#FFFFFF"], ["#FFE58A", "#14163F", "#4B4FC9"], ["#0E1033", "#A9A3FF", "#FFE58A"]] },
+  madrugador: { fondo: "#25080f", c: [["#FF9E6B", "#3A1020", "#FFFFFF"], ["#FF4F79", "#FFF1D6", "#FFE3A8"], ["#FFE3A8", "#3A1020", "#E0335E"], ["#3A1020", "#FFB38A", "#FFE3A8"]] },
+  cazador_ny: { fondo: "#121214", c: [["#FFC72C", "#1E1E22", "#C23A1F"], ["#1E1E22", "#FFC72C", "#FFFFFF"], ["#D9472B", "#FFF4D6", "#FFC72C"], ["#EDEBE4", "#1E1E22", "#C23A1F"]] },
+  todoterreno: { fondo: "#051a1a", c: [["#0F7C7A", "#F2FFF9", "#F2C879"], ["#F2C879", "#082A2A", "#B04420"], ["#C4502B", "#FFF3E0", "#F2C879"], ["#082A2A", "#8FE3D6", "#F2C879"]] },
+};
+const per = (D.personalidad && D.personalidad.clave) || "todoterreno";
+const pal = PAL[per] || PAL.todoterreno;
+
+const PER = {
+  ametralladora: { es: "La Ametralladora", en: "The Machine Gun" },
+  francotirador: { es: "El Francotirador", en: "The Sniper" },
+  montana_rusa: { es: "La Montaña Rusa", en: "The Rollercoaster" },
+  guardian: { es: "El Guardián", en: "The Guardian" },
+  buho: { es: "El Búho", en: "The Night Owl" },
+  madrugador: { es: "El Madrugador", en: "The Early Bird" },
+  cazador_ny: { es: "El Cazador de Nueva York", en: "The New York Hunter" },
+  todoterreno: { es: "El Todoterreno", en: "The All-Rounder" },
+};
+function perDesc(k, r) {
+  const spd = num(r.senales_por_dia, 1);
+  return t({
+    ametralladora: { es: `Disparas mucho y rápido: ${spd} señales por día de mercado.`, en: `You fire often and fast: ${spd} signals per trading day.` },
+    francotirador: { es: "Pocas señales y bien elegidas: la mayoría acaban en TP.", en: "Few signals, carefully picked: most of them end at TP." },
+    montana_rusa: { es: "Subidas grandes y bajadas grandes. Tus miembros necesitan estómago.", en: "Big climbs, big drops. Your members need a strong stomach." },
+    guardian: { es: "Siempre con stop y con caídas pequeñas. Tus miembros duermen tranquilos.", en: "Always with a stop, always with small drawdowns. Your members sleep well." },
+    buho: { es: "Tu terreno es la noche: más de la mitad de tus señales salen en la sesión asiática.", en: "You own the night: over half your signals come out in the Asian session." },
+    madrugador: { es: "Londres abre y tú ya estás: más de la mitad de tus señales salen por la mañana en Europa.", en: "London opens and you're already there: over half your signals land in the European morning." },
+    cazador_ny: { es: "Lo tuyo es la tarde: Londres y Nueva York abiertos a la vez, y luego Nueva York.", en: "Your ground is the afternoon: London and New York together, then New York." },
+    todoterreno: { es: "Operas a cualquier hora y en cualquier sesión, sin un patrón fijo.", en: "You trade any hour and any session, with no single pattern." },
+  }[k] || { es: "", en: "" });
+}
+
+/* ───────────── gráficos (SVG con las medidas reales) ───────────── */
+const NS = 'xmlns="http://www.w3.org/2000/svg"';
+
+function curva(puntos, alto = 170) {
+  const W = 300, H = alto, pad = 10;
+  const ys = puntos.map(p => p[1]);
+  let lo = Math.min(0, ...ys), hi = Math.max(0, ...ys);
+  if (hi - lo < 1e-6) { hi += 1; lo -= 1; }
+  const m = (hi - lo) * 0.12; lo -= m; hi += m;
+  const X = i => pad + (i / Math.max(1, puntos.length - 1)) * (W - pad * 2 - 34);
+  const Y = v => H - pad - ((v - lo) / (hi - lo)) * (H - pad * 2);
+  const d = puntos.map((p, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("");
+  const area = `${d}L${X(puntos.length - 1).toFixed(1)},${Y(0).toFixed(1)}L${X(0).toFixed(1)},${Y(0).toFixed(1)}Z`;
+  const ult = puntos[puntos.length - 1];
+  const len = Math.ceil(puntos.reduce((a, p, i) => i ? a + Math.hypot(X(i) - X(i - 1), Y(p[1]) - Y(puntos[i - 1][1])) : 0, 0)) + 2;
+  return `<svg ${NS} viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t({ es: "Curva de la cuenta", en: "Account curve" }))}">
+    <line x1="${pad}" x2="${W - pad - 34}" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="3 4" stroke-width="1"/>
+    <path d="${area}" fill="currentColor" fill-opacity=".14"/>
+    <path class="traza" d="${d}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" style="--len:${len};stroke-dasharray:${len}"/>
+    <circle cx="${X(puntos.length - 1)}" cy="${Y(ult[1])}" r="4.5" fill="var(--ac)" stroke="var(--bg)" stroke-width="2"/>
+    <text x="${W - pad - 26}" y="${Y(0) + 4}" font-family="Geist Mono, monospace" font-size="10" fill="currentColor" fill-opacity=".7">0</text>
+  </svg>`;
+}
+
+function barras(valores, etiquetas, destacada, unidad) {
+  const W = 300, H = 170, top = 22, bot = 26, n = valores.length;
+  const vs = valores.map(v => (nada(v) ? 0 : v));
+  let lo = Math.min(0, ...vs), hi = Math.max(0, ...vs);
+  if (hi - lo < 1e-6) hi = 1;
+  const Y = v => top + ((hi - v) / (hi - lo)) * (H - top - bot);
+  const bw = (W - (n - 1) * 12) / n;
+  let s = `<svg ${NS} viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(etiquetas.join(", "))}">`;
+  s += `<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor" stroke-opacity=".5" stroke-width="1"/>`;
+  vs.forEach((v, i) => {
+    const x = i * (bw + 12), y0 = Y(0), y1 = Y(v), h = Math.max(2, Math.abs(y1 - y0));
+    const dest = i === destacada;
+    s += `<rect class="barra${v < 0 ? " neg" : ""}" style="--d:${i}" x="${x}" y="${Math.min(y0, y1)}" width="${bw}" height="${h}" rx="4" fill="${dest ? "var(--ac)" : "currentColor"}" fill-opacity="${dest ? 1 : 0.55}"/>`;
+    const ty = v < 0 ? y1 + 13 : y1 - 6;
+    s += `<text x="${x + bw / 2}" y="${ty}" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" fill="currentColor" font-weight="${dest ? 600 : 400}">${esc(nada(valores[i]) ? "—" : num(valores[i], 1, true) + unidad)}</text>`;
+    s += `<text x="${x + bw / 2}" y="${H - 6}" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" fill="currentColor" fill-opacity="${dest ? 1 : 0.75}">${esc(etiquetas[i])}</text>`;
+  });
+  return s + "</svg>";
+}
+
+function abanico(caminos) {
+  const W = 300, H = 180, pad = 8;
+  const todos = caminos.flat();
+  let lo = Math.min(0, ...todos), hi = Math.max(0, ...todos);
+  const m = (hi - lo) * 0.06; lo -= m; hi += m;
+  const largo = Math.max(...caminos.map(c => c.length));
+  const X = i => pad + (i / Math.max(1, largo - 1)) * (W - pad * 2);
+  const Y = v => H - pad - ((v - lo) / (hi - lo)) * (H - pad * 2);
+  const orden = caminos.map((c, i) => [c[c.length - 1], i]).sort((a, b) => a[0] - b[0]);
+  const med = orden[Math.floor(orden.length / 2)][1];
+  let s = `<svg ${NS} viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t({ es: "Caminos posibles de la cuenta", en: "Possible account paths" }))}">`;
+  s += `<line x1="${pad}" x2="${W - pad}" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="3 4"/>`;
+  caminos.forEach((c, i) => {
+    if (i === med) return;
+    const d = c.map((v, j) => `${j ? "L" : "M"}${X(j).toFixed(1)},${Y(v).toFixed(1)}`).join("");
+    s += `<path class="camino" style="--d:${i}" d="${d}" fill="none" stroke="currentColor" stroke-opacity=".32" stroke-width="1.1"/>`;
+  });
+  const c = caminos[med];
+  const d = c.map((v, j) => `${j ? "L" : "M"}${X(j).toFixed(1)},${Y(v).toFixed(1)}`).join("");
+  s += `<path class="camino" style="--d:${caminos.length}" d="${d}" fill="none" stroke="var(--ac)" stroke-width="2.6" stroke-linejoin="round"/>`;
+  return s + "</svg>";
+}
+
+function filas(items) {
+  /* items: [{l, v, w (0..1), dest, nulo}] */
+  return `<div class="rows${items.some(it => it.dest) ? " hay-dest" : ""}">${items.map((it, i) =>
+    `<div class="row${it.dest ? " dest" : ""}${it.nulo ? " nulo" : ""}"><span class="l">${esc(it.l)}</span><span class="v">${esc(it.v)}</span><span class="t"><b style="--w:${Math.max(0, Math.min(1, it.w || 0))};--d:${i}"></b></span></div>`).join("")}</div>`;
+}
+
+function puntos() {
+  const e = D.estadistica, cur = e.curva_pct || [];
+  let seq = [];
+  if (cur.length >= 3 && cur.length <= 200) {
+    let prev = 0;
+    for (const p of cur) { const dd = p[1] - prev; prev = p[1]; seq.push(dd > 0.005 ? "g" : dd < -0.005 ? "p" : "c"); }
+  } else {
+    seq = [].concat(Array(e.ganadas || 0).fill("g"), Array(e.perdidas || 0).fill("p"), Array(e.a_cero || 0).fill("c"));
+  }
+  seq = seq.slice(0, 200);
+  const n = seq.length || 1;
+  const cols = Math.min(14, Math.max(6, Math.ceil(Math.sqrt(n * 1.7))));
+  return `<div class="dots" style="--cols:${cols}" aria-hidden="true">${seq.map((k, i) => `<i class="${k}" style="--d:${i}"></i>`).join("")}</div>`;
+}
+
+function diez(p) {
+  const f = Math.max(0, Math.min(10, p / 10));
+  let s = '<div class="ten" aria-hidden="true">';
+  for (let i = 0; i < 10; i++) s += `<i style="--f:${Math.max(0, Math.min(1, f - i))};--d:${i}"></i>`;
+  return s + "</div>";
+}
+
+/* ───────────── pantallas ───────────── */
+const E = () => D.estadistica;
+const P = () => D.puntualidad || {};
+
+const S = {
+  portada() {
+    const c = D.canal;
+    const fs = Math.max(9, Math.min(17, 150 / (c.length + 1)));
+    return `<div class="grow"></div>
+      <p class="kick r" style="--i:0">${esc(t({ es: "Tu canal, al segundo", en: "Your channel, to the second" }))}</p>
+      <h1 class="handle r" style="--i:1;font-size:${fs}cqw">@${esc(c)}</h1>
+      <p class="lead r" style="--i:2">${esc(t({ es: `${num(D.periodo.dias)} días de señales medidas contra el precio real, segundo a segundo.`, en: `${num(D.periodo.dias)} days of signals checked against the real price, second by second.` }))}</p>
+      <p class="mono r" style="--i:3">${esc(periodo())} · ${esc(D.simbolo_principal || "")}</p>
+      <div class="grow"></div>
+      <p class="hint r" style="--i:4">${esc(t({ es: "Toca para empezar", en: "Tap to start" }))} <span>&#8594;</span></p>`;
+  },
+
+  volumen() {
+    const e = E(), cer = e.cerradas, ab = D.abiertas || 0;
+    // Las que ni cerraron ni siguen abiertas (orden imposible, pendiente que nunca se tocó):
+    // sin decirlo, «71 señales · 69 terminaron · 1 abierta» no suma (Gold Slayer, 29 nov).
+    const fuera = Math.max(0, (D.senales || 0) - (cer || 0) - ab);
+    const partes = [`<b>${num(e.ganadas)}</b> ${t({ es: "en TP", en: "at TP" })}`, `<b>${num(e.perdidas)}</b> ${t({ es: "en stop", en: "at stop" })}`];
+    if (e.a_cero) partes.push(`<b>${num(e.a_cero)}</b> ${t({ es: "a cero", en: "at break-even" })}`);
+    const y = t({ es: " y ", en: " and " });
+    const lista = partes.length > 2 ? partes.slice(0, -1).join(", ") + y + partes[partes.length - 1] : partes.join(y);
+    return `<p class="kick r" style="--i:0">${esc(t({ es: "En cifras", en: "By the numbers" }))}</p>
+      <div class="grow"></div>
+      <p class="lead r" style="--i:1">${esc(t({ es: `En ${num(D.periodo.dias)} días publicaste`, en: `In ${num(D.periodo.dias)} days you posted` }))}</p>
+      <p class="big r" style="--i:2">${cnt(D.senales)}</p>
+      <p class="unit r" style="--i:3">${esc(t({ es: `señales de ${SYM(D.simbolo_principal)}`, en: `${SYM(D.simbolo_principal)} signals` }))}</p>
+      <p class="sub r" style="--i:4">${t({ es: `${num(cer)} ya terminaron: ${lista}.`, en: `${num(cer)} have finished: ${lista}.` })}${ab ? " " + esc(t({ es: `${ab} ${plural(ab, "sigue abierta", "siguen abiertas")}.`, en: `${ab} still open.` })) : ""}${fuera ? " " + esc(t({ es: `${fuera} ${plural(fuera, "no llegó a abrirse", "no llegaron a abrirse")}.`, en: `${fuera} never opened.` })) : ""}</p>
+      <div class="viz r" style="--i:5">${puntos()}</div>
+      <div class="grow"></div>`;
+  },
+
+  acierto() {
+    const e = E();
+    const a = e.acierto_sin_cero_pct;
+    let pie;
+    if (e.solo_ganadas) pie = t({ es: "Ni una sola en stop.", en: "Not a single one hit the stop." });
+    else if (!nada(e.factor_beneficio)) pie = t({ es: `Por cada pip perdido se ganaron <b>${num(e.factor_beneficio, 2)}</b> (factor de beneficio).`, en: `For every pip lost, <b>${num(e.factor_beneficio, 2)}</b> were won (profit factor).` });
+    else pie = "";
+    const cero = e.a_cero ? " " + t({ es: `Sin contar ${num(e.a_cero)} que salieron a cero.`, en: `Not counting ${num(e.a_cero)} closed at break-even.` }) : "";
+    return `<p class="kick r" style="--i:0">${esc(t({ es: "Acierto", en: "Hit rate" }))}</p>
+      <div class="grow"></div>
+      <p class="big r" style="--i:1">${cnt(a)}<span class="u">%</span></p>
+      <p class="lead r" style="--i:2">${esc(t({ es: "de tus señales llegaron al TP antes que al stop.", en: "of your signals reached TP before the stop." }))}</p>
+      <div class="viz r" style="--i:3">${diez(a || 0)}</div>
+      <p class="sub r" style="--i:4">${pie}${esc(cero)}</p>
+      <div class="grow"></div>`;
+  },
+
+  resultado() {
+    const e = E();
+    // % simple (suma a riesgo fijo), el mismo con que se comparan retraso, BE y reparto:
+    // con el compuesto aquí salía −5,5 % y en las demás pantallas −5,4 % (29 nov 2026).
+    const hay = !nada(e.pct_simple);
+    const cur = [[null, 0]].concat(e.curva_pct || []);
+    const big = hay ? `${cnt(e.pct_simple, 1, true)}<span class="u">%</span>` : `${cnt(e.pips_total, 0, true)}<span class="u">pips</span>`;
+    const caida = !nada(e.caida_max_pct) ? t({ es: `Peor caída por el camino: <b>${pct(-e.caida_max_pct)}</b>.`, en: `Worst drawdown along the way: <b>${pct(-e.caida_max_pct)}</b>.` }) : "";
+    return `<p class="kick r" style="--i:0">${esc(t({ es: "Copiando al segundo", en: "Copied to the second" }))}</p>
+      <div class="grow"></div>
+      <p class="lead r" style="--i:1">${esc(hay ? t({ es: "Quien arriesgó el 1 % en cada señal habría terminado en", en: "Someone risking 1% on every signal would be at" }) : t({ es: "Tus señales sumaron", en: "Your signals added up to" }))}</p>
+      <p class="big r" style="--i:2">${big}</p>
+      ${cur.length > 2 ? `<div class="viz r" style="--i:3">${curva(cur)}</div>` : ""}
+      <p class="sub r" style="--i:4">${caida} ${esc(t({ es: `${num(e.cerradas)} operaciones cerradas, entrando 1 segundo después de publicar.`, en: `${num(e.cerradas)} closed trades, entering 1 second after you posted.` }))}</p>
+      <div class="grow"></div>`;
+  },
+
+  /* ── brillo ── */
+  mejor_senal(d) {
+    return `<p class="kick r" style="--i:0">${esc(t({ es: "Tu mejor señal", en: "Your best call" }))}</p>
+      <div class="grow"></div>
+      <p class="lead r" style="--i:1">${esc(t(DIR)[d.direccion] || d.direccion)} ${esc(SYM(d.simbolo))}</p>
+      <p class="big r" style="--i:2">${cnt(d.pips, 0, true)}<span class="u">pips</span></p>
+      <p class="mono r" style="--i:3">${esc(fecha(d.ts, true))}</p>
+      ${!nada(d.r) ? `<p class="sub r" style="--i:4">${t({ es: `<b>${num(d.r, 1)} veces</b> lo que arriesgaba.`, en: `<b>${num(d.r, 1)} times</b> what it risked.` })}</p>` : ""}
+      <div class="grow"></div>`;
+  },
+  tp_mas_rapido(d) {
+    const x = dur(d.segundos);
+    return `<p class="kick r" style="--i:0">${esc(t({ es: "Tu TP más rápido", en: "Your fastest TP" }))}</p>
+      <div class="grow"></div>
+      <p class="lead r" style="--i:1">${esc(t({ es: "De la entrada al objetivo en", en: "From entry to target in" }))}</p>
+      <p class="big r" style="--i:2">${cnt(x.v)}<span class="u">${esc(x.u)}</span></p>
+      <p class="mono r" style="--i:3">${esc(t(DIR)[d.direccion] || "")} ${esc(d.simbolo)} · ${esc(fecha(d.ts, true))}</p>
+      <div class="grow"></div>`;
+  },
+  racha_ganadora(d) {
+    return `<p class="kick r" style="--i:0">${esc(t({ es: "Racha", en: "Streak" }))}</p>
+      <div class="grow"></div>
+      <p class="big r" style="--i:1">${cnt(d.n)}</p>
+      <p class="lead r" style="--i:2">${esc(t({ es: "señales ganadoras seguidas, sin un solo stop entre medias.", en: "winning signals in a row, without a single stop in between." }))}</p>
+      <div class="viz r" style="--i:3"><div class="dots" style="--cols:${Math.min(10, Math.max(5, d.n))}" aria-hidden="true">${Array.from({ length: Math.min(40, d.n) }, (_, i) => `<i style="--d:${i}"></i>`).join("")}</div></div>
+      <div class="grow"></div>`;
+  },
+  puntual(d) {
+    const ok = 100 - (d.pct_tarde || 0);
+    return `<p class="kick r" style="--i:0">${esc(t({ es: "Al segundo", en: "On the dot" }))}</p>
+      <div class="grow"></div>
+      <p class="big r" style="--i:1">${cnt(ok)}<span class="u">%</span></p>
+      <p class="lead r" style="--i:2">${esc(t({ es: "de tus señales salieron con el precio todavía en tu entrada.", en: "of your signals went out with price still at your entry." }))}</p>
+      <p class="sub r" style="--i:3">${esc(t({ es: `Miramos ${num(d.medidas)} señales en el segundo exacto en que las publicaste. Quien te copia entra donde tú dices.`, en: `We checked ${num(d.medidas)} signals at the exact second you posted them. Whoever copies you gets in where you said.` }))}</p>
+      <div class="grow"></div>`;
+  },
+  formato_perfecto() {
+    return `<p class="kick r" style="--i:0">${esc(t({ es: "Claridad", en: "Clarity" }))}</p>
+      <div class="grow"></div>
+      <p class="big r" style="--i:1">${cnt(D.lectura.cobertura_pct)}<span class="u">%</span></p>
+      <p class="lead r" style="--i:2">${esc(t({ es: "de tus señales se leen sin una sola duda.", en: "of your signals read without a single doubt." }))}</p>
+      <p class="sub r" style="--i:3">${esc(t({ es: "Entrada, stop y objetivos siempre claros: nadie tiene que adivinar.", en: "Entry, stop and targets always clear: nobody has to guess." }))}</p>
+      <div class="grow"></div>`;
+  },
+
+  /* ── sorpresas ── */
+  retraso_2min(d) {
+    const rt = D.retraso || [];
+    const usaPct = !nada(d.pct) && rt.every(f => !nada(f.pct_simple));   // misma unidad que el número grande
+    const et = rt.map(f => (f.segundos < 60 ? `${f.segundos} s` : `${f.segundos / 60} min`));
+    const vals = rt.map(f => (usaPct ? f.pct_simple : f.pips_total));
+    const dest = rt.findIndex(f => f.segundos === 120);
+    const big = !nada(d.pct) ? `${cnt(d.pct, 1, true)}<span class="u">%</span>` : `${cnt(d.pips, 0, true)}<span class="u">pips</span>`;
+    const rech = d.tps_rechazados ? " " + t({ es: `Y ${num(d.tps_rechazados)} objetivos ya ni se pueden poner: el precio los había pasado.`, en: `And ${num(d.tps_rechazados)} targets can't even be placed: price had already passed them.` }) : "";
+    return `<p class="kick r" style="--i:0">${esc(t({ es: "El precio no espera", en: "Price doesn't wait" }))}</p>
+      <div class="grow"></div>
+      <p class="lead r" style="--i:1">${esc(t({ es: "Quien copia tus señales 2 minutos tarde termina con", en: "Someone copying you 2 minutes late ends up with" }))}</p>
+      <p class="big r" style="--i:2">${big}</p>
+      <p class="sub r" style="--i:3">${esc(t({ es: "menos que quien entra en el primer segundo." + rech, en: "less than someone who gets in within the first second." + rech }))}</p>
+      <div class="viz r" style="--i:4">${barras(vals, et, dest, usaPct ? "%" : "")}</div>
+      <div class="grow"></div>`;
+  },
+  descompensacion(d) {
+    const extra = [];
+    if (d.ganancia_perdida_pips > 0) extra.push(t({ es: `dejaron de ganar <b>${num(d.ganancia_perdida_pips)} pips</b>`, en: `missed <b>${num(d.ganancia_perdida_pips)} pips</b> of profit` }));
+    if (d.perdida_de_mas_pips > 0) extra.push(t({ es: `perdieron <b>${num(d.perdida_de_mas_pips)} pips</b> de más`, en: `lost <b>${num(d.perdida_de_mas_pips)} extra pips</b>` }));
+    const frase = extra.length ? t({ es: `Por esa distancia, tus miembros ${extra.join(" y ")}.`, en: `Because of that gap, your members ${extra.join(" and ")}.` }) : "";
+    return `<p class="kick r" style="--i:0">${esc(t({ es: "El segundo exacto", en: "The exact second" }))}</p>
+      <div class="grow"></div>
+      <p class="big r" style="--i:1">${cnt(d.pct_tarde)}<span class="u">%</span></p>
+      <p class="lead r" style="--i:2">${esc(t({ es: "de tus señales salieron con el precio ya lejos de tu entrada.", en: "of your signals went out with price already away from your entry." }))}</p>
+      <p class="sub r" style="--i:3">${t({ es: `Distancia típica: <b>${num(d.mediana_pips, 1)} pips</b> en el segundo de publicar.`, en: `Typical gap: <b>${num(d.mediana_pips, 1)} pips</b> at the second you posted.` })} ${frase}</p>
+      <div class="grow"></div>`;
+  },
+  tps_ya_tocados(d) {
+    return `<p class="kick r" style="--i:0">${esc(t({ es: "Ya cobrados", en: "Already gone" }))}</p>
+      <div class="grow"></div>
+      <p class="big r" style="--i:1">${cnt(d.tps)}</p>
+      <p class="lead r" style="--i:2">${esc(t({ es: `${plural(d.tps, "objetivo ya estaba tocado", "objetivos ya estaban tocados")} en el segundo de publicar.`, en: `${plural(d.tps, "target was", "targets were")} already hit at the second you posted.` }))}</p>
+      <p class="sub r" style="--i:3">${esc(t({ es: `En ${num(d.senales)} ${plural(d.senales, "señal", "señales")}. Quien te copia ya no los puede cobrar.`, en: `Across ${num(d.senales)} ${plural(d.senales, "signal", "signals")}. Whoever copies you can no longer take them.` }))}</p>
+      <div class="grow"></div>`;
+  },
+
+  /* ── momento ── */
+  mejor_sesion(d) {
+    const fs = D.desglose.sesion.filter(f => !nada(f.pct));
+    const m = Math.max(...fs.map(f => Math.abs(f.pct)), 0.01);
+    return `<p class="kick r" style="--i:0">${esc(t({ es: "Tu sesión", en: "Your session" }))}</p>
+      <div class="grow"></div>
+      <p class="lead r" style="--i:1">${esc(t({ es: "Donde mejor te va:", en: "Where you do best:" }))}</p>
+      <p class="big txt r" style="--i:2">${esc(t(SES)[d.clave] || d.clave)}</p>
+      <p class="sub r" style="--i:3">${t({ es: `<b>${pct(d.pct, 1, true)}</b> en ${num(d.n)} señales, ${num(d.acierto_pct)} % de acierto (${SES_H[d.clave] || ""} h UTC).`, en: `<b>${pct(d.pct, 1, true)}</b> over ${num(d.n)} signals, ${num(d.acierto_pct)}% hit rate (${SES_H[d.clave] || ""} UTC).` })}</p>
+      <div class="viz r" style="--i:4">${filas(fs.map(f => ({ l: t(SES)[f.clave] || f.clave, v: `${pct(f.pct, 1, true)} · ${num(f.n)}`, w: Math.max(0, f.pct) / m, dest: f.clave === d.clave, nulo: f.pct <= 0 })))}</div>
+      <div class="grow"></div>`;
+  },
+  mejor_dia(d) {
+    return `<p class="kick r" style="--i:0">${esc(t({ es: "Tu día", en: "Your day" }))}</p>
+      <div class="grow"></div>
+      <p class="lead r" style="--i:1">${esc(t({ es: "Tu mejor día de la semana:", en: "Your best day of the week:" }))}</p>
+      <p class="big txt r" style="--i:2">${esc(t(DIA)[d.clave] || "")}</p>
+      <p class="sub r" style="--i:3">${t({ es: `<b>${pct(d.pct, 1, true)}</b> en ${num(d.n)} señales, ${num(d.acierto_pct)} % de acierto.`, en: `<b>${pct(d.pct, 1, true)}</b> over ${num(d.n)} signals, ${num(d.acierto_pct)}% hit rate.` })}</p>
+      <div class="viz r" style="--i:4">${S._dias(d.clave)}</div>
+      <div class="grow"></div>`;
+  },
+  _dias(dest) {
+    const fs = (D.desglose.dia_semana || []).filter(f => !nada(f.pct));
+    const m = Math.max(...fs.map(f => Math.abs(f.pct)), 0.01);
+    return filas(fs.map(f => ({ l: t(DIA)[f.clave], v: `${pct(f.pct, 1, true)} · ${num(f.n)}`, w: Math.max(0, f.pct) / m, dest: f.clave === dest, nulo: f.pct <= 0 })));
+  },
+  mejor_hora(d) { return S._hora(d, true); },
+  hora_a_evitar(d) { return S._hora(d, false); },
+  _hora(d, buena) {
+    const hs = D.desglose.hora;
+    const vals = [], et = [];
+    for (let h = 0; h < 24; h++) { const f = hs.find(x => x.clave === h); vals.push(f && !nada(f.pct) ? f.pct : 0); et.push(h % 6 === 0 ? String(h).padStart(2, "0") : ""); }
+    return `<p class="kick r" style="--i:0">${esc(buena ? t({ es: "Tu hora", en: "Your hour" }) : t({ es: "La hora cara", en: "The costly hour" }))}</p>
+      <div class="grow"></div>
+      <p class="lead r" style="--i:1">${esc(buena ? t({ es: "Tus señales de esta hora suman más que ninguna:", en: "Your signals in this hour add up more than any other:" }) : t({ es: "Tus señales de esta hora restan más que ninguna:", en: "Your signals in this hour cost more than any other:" }))}</p>
+      <p class="big r" style="--i:2">${String(d.clave).padStart(2, "0")}:00<span class="u">UTC</span></p>
+      <p class="sub r" style="--i:3">${t({ es: `<b>${pct(d.pct, 1, true)}</b> en ${num(d.n)} señales.`, en: `<b>${pct(d.pct, 1, true)}</b> over ${num(d.n)} signals.` })}</p>
+      <div class="viz r" style="--i:4">${horas(vals, et, d.clave)}</div>
+      <div class="grow"></div>`;
+  },
+
+  /* ── identidad ── */
+  personalidad() {
+    const p = D.personalidad || {}, r = p.rasgos || {}, e = E();
+    const ses = r.sesiones_pct || {};
+    const top = Object.keys(ses).sort((a, b) => ses[b] - ses[a])[0];
+    const tr = [];
+    if (!nada(r.senales_por_dia)) tr.push(t({ es: `${num(r.senales_por_dia, 1)} señales/día`, en: `${num(r.senales_por_dia, 1)} signals/day` }));
+    if (top) tr.push(`${ses[top]}${PCT()} ${t(SES)[top]}`);
+    if (!nada(e.acierto_sin_cero_pct)) tr.push(t({ es: `${num(e.acierto_sin_cero_pct)} % acierto`, en: `${num(e.acierto_sin_cero_pct)}% hit rate` }));
+    if (!nada(e.caida_max_pct)) tr.push(t({ es: `caída máx. ${pct(e.caida_max_pct)}`, en: `max drawdown ${pct(e.caida_max_pct)}` }));
+    return `<p class="kick r" style="--i:0">${esc(t({ es: "Tu estilo", en: "Your style" }))}</p>
+      <div class="grow"></div>
+      <p class="lead r" style="--i:1">${esc(t({ es: "Tu canal es", en: "Your channel is" }))}</p>
+      <p class="big txt r" style="--i:2">${esc(t(PER[p.clave] || PER.todoterreno))}</p>
+      <p class="sub r" style="--i:3">${esc(perDesc(p.clave, r))}</p>
+      <div class="traits r" style="--i:4">${tr.map(x => `<span>${esc(x)}</span>`).join("")}</div>
+      <div class="grow"></div>`;
+  },
+  percentil(d) {
+    const etq = {
+      nota: { es: "Nota X-Ray", en: "X-Ray score" }, acierto_pct: { es: "Acierto", en: "Hit rate" },
+      pct_mes: { es: "Rentabilidad al mes", en: "Monthly return" }, factor_beneficio: { es: "Factor de beneficio", en: "Profit factor" },
+      caida_max_pct: { es: "Caída más pequeña", en: "Smaller drawdown" }, pct_tarde: { es: "Puntualidad", en: "Timing" },
+      mediana_fuera_pips: { es: "Entrada al precio", en: "Entry at price" },
+    };
+    const ks = Object.keys(etq).filter(k => !nada(d[k]));
+    const cab = !nada(d.nota) ? d.nota : d[ks[0]];
+    const C = D.comparacion || {};
+    return `<p class="kick r" style="--i:0">${esc(t({ es: "Entre canales de oro", en: "Among gold channels" }))}</p>
+      <div class="grow"></div>
+      <p class="lead r" style="--i:1">${esc(t({ es: "Mejor que el", en: "Better than" }))}</p>
+      <p class="big r" style="--i:2">${cnt(cab)}<span class="u">%</span></p>
+      <p class="sub r" style="--i:3">${esc(t({ es: `de los ${num(C.muestra)} canales de ${D.simbolo_principal} que hemos analizado.`, en: `of the ${num(C.muestra)} ${D.simbolo_principal} channels we've analysed.` }))}</p>
+      <div class="viz r" style="--i:4">${filas(ks.filter(k => k !== "nota").map(k => ({ l: t(etq[k]), v: `${d[k]}${PCT()}`, w: d[k] / 100 })))}</div>
+      <div class="grow"></div>`;
+  },
+  nota() {
+    const n = D.nota || {}, pt = n.partes || {};
+    const etq = { rentabilidad: { es: "Rentabilidad", en: "Returns" }, consistencia: { es: "Consistencia", en: "Consistency" },
+      riesgo: { es: "Control del riesgo", en: "Risk control" }, puntualidad: { es: "Puntualidad", en: "Timing" }, claridad: { es: "Claridad", en: "Clarity" } };
+    return `<p class="kick r" style="--i:0">${esc(t({ es: "Nota X-Ray", en: "X-Ray score" }))}</p>
+      <div class="grow"></div>
+      <p class="big r" style="--i:1">${cnt(n.nota)}<span class="u">/100</span></p>
+      <div class="viz r" style="--i:2">${filas(Object.keys(etq).map(k => ({ l: t(etq[k]), v: nada(pt[k]) ? t({ es: "sin medir", en: "not measured" }) : String(pt[k]), w: (pt[k] || 0) / 100, nulo: nada(pt[k]) })))}</div>
+      <p class="sub r" style="--i:3">${esc(t({ es: "Rentabilidad pesa 30; consistencia y riesgo, 20 cada una; puntualidad y claridad, 15.", en: "Returns weigh 30; consistency and risk, 20 each; timing and clarity, 15." }))}</p>
+      <div class="grow"></div>`;
+  },
+
+  /* ── consejos ── */
+  be_recomendado(d) {
+    const big = !nada(d.vs_base_pct) ? `${cnt(d.vs_base_pct, 1, true)}<span class="u">%</span>` : `${cnt(d.vs_base_pips, 0, true)}<span class="u">pips</span>`;
+    return `<p class="kick r" style="--i:0">${esc(t({ es: "Un ajuste", en: "One tweak" }))}</p>
+      <div class="grow"></div>
+      <p class="lead r" style="--i:1">${esc(t({ es: `Subir el stop a la entrada cuando la operación va +${d.pips} pips habría sumado`, en: `Moving the stop to entry once a trade is +${d.pips} pips would have added` }))}</p>
+      <p class="big r" style="--i:2">${big}</p>
+      <p class="sub r" style="--i:3">${esc(t({ es: `${num(d.salvadas)} ${plural(d.salvadas, "perdedora se habría quedado", "perdedoras se habrían quedado")} a cero; ${num(d.cortadas)} ${plural(d.cortadas, "ganadora habría salido", "ganadoras habrían salido")} antes de tiempo.`, en: `${num(d.salvadas)} ${plural(d.salvadas, "loser", "losers")} would have closed at zero; ${num(d.cortadas)} ${plural(d.cortadas, "winner", "winners")} would have closed early.` }))}</p>
+      <div class="grow"></div>`;
+  },
+  be_no(d) {
+    return `<p class="kick r" style="--i:0">${esc(t({ es: "Tu stop aguanta", en: "Your stop holds" }))}</p>
+      <div class="grow"></div>
+      <p class="lead r" style="--i:1">${esc(t({ es: "Probamos a subir el stop a la entrada entre +10 y +50 pips.", en: "We tried moving the stop to entry anywhere from +10 to +50 pips." }))}</p>
+      <p class="big txt r" style="--i:2">${esc(t({ es: "No mejora", en: "No better" }))}</p>
+      <p class="sub r" style="--i:3">${esc(t({ es: `Ningún nivel de break-even daba un resultado claramente mejor. Tus perdedoras llegaron a ir a favor ${num(d.mfe_mediana, 1)} pips de mediana antes del stop.`, en: `No break-even level gave a clearly better result. Your losers went a median ${num(d.mfe_mediana, 1)} pips in profit before the stop.` }))}</p>
+      <div class="grow"></div>`;
+  },
+  reparto_tp1(d) { return S._reparto(d, true); },
+  reparto_ultimo(d) { return S._reparto(d, false); },
+  _reparto(d, tp1) {
+    const u = d.criterio === "pct_simple" ? "%" : "pips";
+    const big = `${cnt(d.mejor, u === "%" ? 1 : 0, true)}<span class="u">${u}</span>`;
+    const igual = u === "%" ? pct(d.igual, 1, true) : `${num(d.igual, 0, true)} pips`;
+    const tasas = (d.tasas || []).filter(x => x.senales >= 3);
+    return `<p class="kick r" style="--i:0">${esc(tp1 ? t({ es: "El TP1 manda", en: "TP1 rules" }) : t({ es: "Deja correr", en: "Let it run" }))}</p>
+      <div class="grow"></div>
+      <p class="lead r" style="--i:1">${esc(tp1 ? t({ es: "Cerrando todo en el TP1 se habría terminado en", en: "Closing everything at TP1 would have ended at" }) : t({ es: "Dejando todo hasta el último TP se habría terminado en", en: "Holding everything to the last TP would have ended at" }))}</p>
+      <p class="big r" style="--i:2">${big}</p>
+      <p class="sub r" style="--i:3">${esc(t({ es: `en vez de ${igual} repartiendo el lote entre todos los TP.`, en: `instead of ${igual} splitting the lot across all TPs.` }))}</p>
+      ${tasas.length ? `<div class="viz r" style="--i:4">${filas(tasas.map(x => ({ l: `TP${x.tp}`, v: `${x.pct}${PCT()} · ${x.tocado}/${x.senales}`, w: (x.pct || 0) / 100, dest: tp1 ? x.tp === 1 : x === tasas[tasas.length - 1] })))}</div>` : ""}
+      <div class="grow"></div>`;
+  },
+  consejos_formato(d) {
+    const txt = {
+      sin_sl: { es: "señales sin stop", en: "signals without a stop loss" },
+      sin_precio_entrada: { es: "señales sin precio de entrada", en: "signals without an entry price" },
+      stops_al_reves: { es: "stops en el lado equivocado", en: "stops on the wrong side" },
+      sin_simbolo: { es: "señales sin decir el par", en: "signals without the symbol" },
+      gestion_ambigua: { es: "mensajes que parecen órdenes y no lo son", en: "messages that read like orders but aren't" },
+      no_se_lee: { es: "señales difíciles de leer", en: "signals that are hard to read" },
+      repetidas: { es: "reenvíos de una misma señal", en: "reposts of the same signal" },
+      partes_con_tarjeta: { es: "resultados con la tarjeta de la señal: parecen señales nuevas", en: "results posted with the signal card: they look like new signals" },
+    };
+    const it = (d.consejos || []).filter(c => txt[c.clave]).slice(0, 4);
+    return `<p class="kick r" style="--i:0">${esc(t({ es: "Para que nadie se equivoque", en: "So nobody gets it wrong" }))}</p>
+      <div class="grow"></div>
+      <p class="lead r" style="--i:1">${esc(t({ es: "Detalles que confunden a quien te copia:", en: "Details that confuse whoever copies you:" }))}</p>
+      <ul class="list r" style="--i:2">${it.map(c => `<li><b>${num(c.n)}</b><span>${esc(t(txt[c.clave]))}</span></li>`).join("")}</ul>
+      <p class="sub r" style="--i:3">${esc(t({ es: "Un formato fijo (par, dirección, entrada, SL y TP) lo arregla casi todo.", en: "A fixed format (symbol, direction, entry, SL and TP) fixes almost all of it." }))}</p>
+      <div class="grow"></div>`;
+  },
+  riesgo_variable(d) {
+    return `<p class="kick r" style="--i:0">${esc(t({ es: "Tu stop cambia", en: "Your stop moves" }))}</p>
+      <div class="grow"></div>
+      <p class="lead r" style="--i:1">${esc(t({ es: "La distancia a tu stop va de", en: "Your stop distance ranges from" }))}</p>
+      <p class="big mid r" style="--i:2">${num(d.sl_p10_pips)}–${num(d.sl_p90_pips)}<span class="u">pips</span></p>
+      <p class="sub r" style="--i:3">${esc(t({ es: "Con el mismo riesgo, el lote tiene que cambiar en cada señal. Si lo dices en la señal, tus miembros no arriesgan de más.", en: "At the same risk, the lot size has to change on every signal. Saying it in the signal keeps your members from over-risking." }))}</p>
+      <div class="grow"></div>`;
+  },
+
+  futuros() {
+    const mc = D.montecarlo, rr = D.riesgo_recomendado, e = E();
+    const r = rr.riesgo_pct;
+    const k = Object.keys(mc.por_riesgo).find(x => Math.abs(parseFloat(x) - r) < 1e-9);
+    const fila = k ? mc.por_riesgo[k] : null;
+    const prob = fila ? Math.round(fila.prob_caida_20 * 100) : null;
+    const malo = rr.motivo === "muy_arriesgado";
+    return `<p class="kick r" style="--i:0">${esc(t({ es: "¿Y si se repite?", en: "What if it repeats?" }))}</p>
+      <p class="sub r" style="--i:1">${esc(t({ es: `Barajamos tus ${num(e.cerradas)} operaciones ${num(mc.corridas)} veces. Cada línea es un camino posible de ${num(mc.operaciones)} operaciones al 1 %.`, en: `We shuffled your ${num(e.cerradas)} trades ${num(mc.corridas)} times. Each line is one possible path of ${num(mc.operaciones)} trades at 1%.` }))}</p>
+      <div class="viz r" style="--i:2">${abanico(mc.caminos_1pct || [])}</div>
+      <div class="grow"></div>
+      <p class="big mid r" style="--i:3">${cnt(r, r % 1 === 0 ? 0 : (r * 10) % 1 === 0 ? 1 : 2)}<span class="u">%</span></p>
+      <p class="lead r" style="--i:4">${esc(malo ? t({ es: "por operación como máximo, y con cuidado.", en: "per trade at most, and carefully." }) : t({ es: "por operación: el riesgo que recomendamos a tus miembros.", en: "per trade: the risk we'd suggest to your members." }))}</p>
+      ${prob === null ? "" : `<p class="sub r" style="--i:5">${esc(prob === 0
+        ? t({ es: "Con él, ninguno de los caminos llega a una caída del 20 %.", en: "At that risk, none of the paths reach a 20% drawdown." })
+        : t({ es: `Con él, ${prob} de cada 100 caminos llegan a una caída del 20 %.`, en: `At that risk, ${prob} in 100 paths reach a 20% drawdown.` }))}</p>`}`;
+  },
+
+  cierre() {
+    const e = E(), n = D.nota || {}, p = P();
+    const ok = !nada(p.pct_tarde) && p.medidas >= 5 ? 100 - p.pct_tarde : null;
+    const g = [
+      [t({ es: "Señales", en: "Signals" }), num(D.senales)],
+      [t({ es: "Acierto", en: "Hit rate" }), pct(e.acierto_sin_cero_pct, 0)],
+      [t({ es: "Al 1 %", en: "At 1%" }), !nada(e.pct_simple) ? pct(e.pct_simple, 1, true) : `${num(e.pips_total, 0, true)} pips`],
+      [t({ es: "A tiempo", en: "On time" }), ok === null ? "—" : pct(ok, 0)],
+    ];
+    return `<div class="card r" style="--i:0">
+        <div class="c-top"><span class="c-canal" style="font-size:${Math.max(4.4, Math.min(7.6, 92 / (D.canal.length + 1)))}cqw">@${esc(D.canal)}</span><span class="c-nota">${nada(n.nota) ? "—" : n.nota}<small>/100</small></span></div>
+        <div class="c-per">${esc(t(PER[per] || PER.todoterreno))}</div>
+        <div class="c-grid">${g.map(([a, b]) => `<div><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}</div>
+        <div class="c-pie">Signal X-Ray · ${esc(periodo())}</div>
+      </div>
+      <p class="sub r" style="--i:1">${esc(t({ es: "Esto es tu canal abierto. No fue posible analizar tu VIP; si te interesa, dínoslo.", en: "This covers your public channel. We couldn't analyse your VIP; if you'd like that, just tell us." }))}</p>
+      <p class="firma r" style="--i:2">Juanjo · ${web ? `<a href="https://signalreplicator.com/?utm_source=xray&amp;utm_medium=historia&amp;utm_campaign=${encodeURIComponent(D.canal)}" target="_blank" rel="noopener">SignalReplicator</a>` : "SignalReplicator"}</p>
+      <div class="grow"></div>
+      <p class="letra r" style="--i:3">${esc(t({ es: "Simulación con precios reales (Dukascopy), copiando cada señal 1 segundo después de publicarse y arriesgando el 1 % por operación. Tu bróker puede dar precios algo distintos. Lo pasado no garantiza lo que viene.", en: "Simulated on real prices (Dukascopy), copying each signal 1 second after it was posted and risking 1% per trade. Your broker's prices may differ slightly. Past results don't guarantee future ones." }))}</p>
+      <button class="otra r" style="--i:4" type="button" id="otra">${esc(t({ es: "Ver otra vez", en: "Watch again" }))}</button>`;
+  },
+};
+
+function horas(vals, et, dest) {
+  const W = 300, H = 120, top = 8, bot = 18, n = 24, gap = 2.5;
+  let lo = Math.min(0, ...vals), hi = Math.max(0, ...vals);
+  if (hi - lo < 1e-6) hi = 1;
+  const Y = v => top + ((hi - v) / (hi - lo)) * (H - top - bot);
+  const bw = (W - (n - 1) * gap) / n;
+  let s = `<svg ${NS} viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(t({ es: "Resultado por hora (UTC)", en: "Result by hour (UTC)" }))}">`;
+  s += `<line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor" stroke-opacity=".5"/>`;
+  vals.forEach((v, i) => {
+    const x = i * (bw + gap), y1 = Y(v), y0 = Y(0), h = Math.max(1.5, Math.abs(y1 - y0)), d = i === dest;
+    s += `<rect class="barra${v < 0 ? " neg" : ""}" style="--d:${i * 0.25}" x="${x}" y="${Math.min(y0, y1)}" width="${bw}" height="${h}" rx="1.5" fill="${d ? "var(--ac)" : "currentColor"}" fill-opacity="${d ? 1 : v === 0 ? 0.2 : 0.5}"/>`;
+    if (et[i]) s += `<text x="${x + bw / 2}" y="${H - 4}" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" fill="currentColor" fill-opacity=".75">${et[i]}</text>`;
+  });
+  return s + "</svg>";
+}
+
+/* ───────────── qué pantallas y en qué orden ───────────── */
+const GRUPO = {
+  mejor_senal: "brillo", tp_mas_rapido: "brillo", racha_ganadora: "brillo", puntual: "brillo", formato_perfecto: "brillo",
+  retraso_2min: "sorpresa", descompensacion: "sorpresa", tps_ya_tocados: "sorpresa",
+  mejor_sesion: "momento", mejor_dia: "momento", mejor_hora: "momento", hora_a_evitar: "momento",
+  percentil: "ranking",
+  be_recomendado: "consejo", be_no: "consejo", reparto_tp1: "consejo", reparto_ultimo: "consejo", consejos_formato: "consejo", riesgo_variable: "consejo",
+};
+const MAX = 15;
+
+function plan() {
+  const rr = D.riesgo_recomendado || {};
+  const futuros = D.montecarlo && (D.montecarlo.caminos_1pct || []).length >= 5 && !nada(rr.riesgo_pct);
+  const fijas = 4 + 2 + (futuros ? 1 : 0) + 1;
+  const elegidos = [];
+  let momentos = 0;
+  for (const d of D.destacados || []) {
+    if (!S[d.clave] || !GRUPO[d.clave]) continue;
+    if (elegidos.length >= MAX - fijas) break;
+    if (GRUPO[d.clave] === "momento" && ++momentos > 2) continue;
+    elegidos.push(d);
+  }
+  const de = g => elegidos.filter(d => GRUPO[d.clave] === g).map(d => [d.clave, d.datos]);
+  return [["portada"], ["volumen"], ["acierto"], ["resultado"],
+    ...de("brillo"), ...de("sorpresa"), ...de("momento"),
+    ["personalidad"], ...de("ranking"), ["nota"], ...de("consejo"),
+    ...(futuros ? [["futuros"]] : []), ["cierre"]];
+}
+
+/* ───────────── reproductor ───────────── */
+const stage = $("#stage"), cont = $("#slides"), bars = $("#bars"), scan = $("#scan");
+let lista = [], idx = 0;
+const quieto = CAPTURA !== null || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function colores(i) {
+  const c = pal.c[i % pal.c.length];
+  return { bg: c[0], fg: c[1], ac: c[2] };
+}
+
+function pintar() {
+  document.documentElement.lang = L;
+  document.title = `Signal X-Ray · @${D.canal}`;
+  lista = plan();
+  cont.innerHTML = lista.map(([k, datos], i) => {
+    const c = colores(i);
+    let html;
+    try { html = S[k](datos || {}); } catch (err) { console.error("pantalla", k, err); html = ""; }
+    return `<section class="slide" data-k="${k}" style="--bg:${c.bg};--fg:${c.fg};--ac:${c.ac}" role="group" aria-roledescription="${esc(t({ es: "pantalla", en: "slide" }))}" aria-label="${i + 1} / ${lista.length}">${html}</section>`;
+  }).join("");
+  bars.innerHTML = lista.map(() => "<i></i>").join("");
+  $("#l-es").setAttribute("aria-pressed", String(L === "es"));
+  $("#l-en").setAttribute("aria-pressed", String(L === "en"));
+  const otra = $("#otra");
+  if (otra) otra.addEventListener("click", ev => { ev.stopPropagation(); ir(0); });
+  ir(Math.min(idx, lista.length - 1), true);
+}
+
+function contar(sec) {
+  sec.querySelectorAll(".count").forEach(el => {
+    const v = parseFloat(el.dataset.v), d = +el.dataset.d, sg = el.dataset.s === "1", suf = el.dataset.suf || "";
+    const fin = num(v, d, sg) + suf;
+    if (quieto) { el.textContent = fin; return; }
+    const t0 = performance.now(), dur = 900, retraso = 250;
+    el.textContent = num(0, d, false) + suf;
+    function paso(ahora) {
+      const x = Math.min(1, Math.max(0, (ahora - t0 - retraso) / dur));
+      const e = 1 - Math.pow(1 - x, 3);
+      el.textContent = x >= 1 ? fin : num(v * e, d, sg && v * e !== 0) + suf;
+      if (x < 1) requestAnimationFrame(paso);
+    }
+    requestAnimationFrame(paso);
+  });
+}
+
+function ir(i, inicio = false) {
+  i = Math.max(0, Math.min(lista.length - 1, i));
+  const secs = cont.children;
+  idx = i;
+  for (let j = 0; j < secs.length; j++) secs[j].classList.remove("on", "entra");
+  const sec = secs[i];
+  if (!sec) return;
+  const c = colores(i);
+  stage.style.setProperty("--bg", c.bg);
+  stage.style.setProperty("--fg", c.fg);
+  stage.style.setProperty("--ac", c.ac);
+  document.body.style.backgroundColor = pal.fondo;
+  sec.classList.add("on");
+  if (!quieto) {
+    void sec.offsetWidth;
+    sec.classList.add("entra");
+    scan.classList.remove("va"); void scan.offsetWidth; scan.classList.add("va");
+  }
+  [...bars.children].forEach((b, j) => { b.className = j < i ? "hecho" : j === i ? "ahora" : ""; });
+  $("#prev").disabled = i === 0;
+  $("#next").disabled = i === lista.length - 1;
+  contar(sec);
+}
+
+const sig = () => ir(idx + 1), ant = () => ir(idx - 1);
+$("#prev").addEventListener("click", ant);
+$("#next").addEventListener("click", sig);
+$("#lang").addEventListener("click", ev => {
+  const b = ev.target.closest("button[data-l]");
+  if (!b || b.dataset.l === L) return;
+  ev.stopPropagation();
+  L = b.dataset.l;
+  pintar();
+});
+document.addEventListener("keydown", ev => {
+  if (ev.key === "ArrowRight" || ev.key === " " || ev.key === "PageDown") { ev.preventDefault(); sig(); }
+  else if (ev.key === "ArrowLeft" || ev.key === "PageUp") { ev.preventDefault(); ant(); }
+  else if (ev.key === "Home") ir(0);
+  else if (ev.key === "End") ir(lista.length - 1);
+});
+
+/* toque: izquierda = atrás, resto = adelante; deslizar también vale */
+let x0 = null, y0 = null;
+stage.addEventListener("pointerdown", ev => { x0 = ev.clientX; y0 = ev.clientY; });
+stage.addEventListener("pointerup", ev => {
+  if (x0 === null) return;
+  const dx = ev.clientX - x0, dy = ev.clientY - y0;
+  x0 = null;
+  if (ev.target.closest("button, a")) return;
+  if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? sig() : ant(); return; }
+  if (Math.abs(dy) > 40) return;
+  const r = stage.getBoundingClientRect();
+  (ev.clientX - r.left) < r.width * 0.3 ? ant() : sig();
+});
+
+const m = /^#s(\d+)$/.exec(location.hash);
+if (m) idx = Math.max(0, parseInt(m[1], 10) - 1);
+if (CAPTURA !== null) {
+  const idq = Q.get("idioma");
+  if (idq === "es" || idq === "en") L = idq;
+  const claves = plan().map(p => p[0]);
+  const meta = document.createElement("meta");
+  meta.name = "xray-pantallas";
+  meta.content = claves.join(",");
+  document.head.appendChild(meta);
+  idx = Math.max(0, claves.indexOf(CAPTURA));
+}
+pintar();
+}   // arrancar
+})();
+</script>
+
+</html>

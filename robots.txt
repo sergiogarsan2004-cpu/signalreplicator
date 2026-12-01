@@ -5,4 +5,6 @@ Allow: /
 # página del sitio: repite el contenido de la portada y competiría con ella.
 Disallow: /README.html
 Disallow: /descargas/
+# Signal X-Ray: informes privados que solo abre el dueño de cada canal (con su código).
+Disallow: /x/
 Sitemap: https://signalreplicator.com/sitemap.xml
