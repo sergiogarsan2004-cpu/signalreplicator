@@ -46,8 +46,8 @@
       "Not to us. You type your credentials straight into MetaApi, the service that connects to your broker, and they never pass through our servers at any point. The MetaApi account is ours and we pay for it, so you do not have to sign up there or give a card. And those credentials are for trading, not for withdrawing: brokers keep the withdrawal password separate.",
     "El parser reconoce los formatos habituales de los canales de señales: símbolo, dirección, entrada, stop loss y varios take profits, escritos de muchas maneras distintas y en cinco idiomas. Si un canal escribe de una forma muy poco convencional, escríbenos y lo miramos: añadir un formato nuevo es trabajo nuestro, no tuyo.":
       "The parser recognises the formats signal channels normally use: symbol, direction, entry, stop loss and several take profits, written in many different ways and in five languages. If a channel writes in a very unusual way, write to us and we will look at it: adding a new format is our job, not yours.",
-    "Solo si te suscribes. La prueba de 7 días no pide tarjeta. Cuando termina, el panel te ofrece suscribirte por 35 € al mes y es ahí donde introduces el pago. Puedes cancelar cuando quieras desde tu cuenta y sigues teniendo servicio hasta el final del periodo que ya pagaste.":
-      "Only if you subscribe. The 7-day trial needs no card. When it ends, the panel offers you the subscription at €35 a month, and that is where you enter your payment. You can cancel whenever you like from your account and keep the service until the end of the period you already paid for.",
+    "Al terminar los 7 días de prueba, si no la has cancelado: 35 € al mes. Puedes cancelar cuando quieras desde tu cuenta y sigues teniendo servicio hasta el final del periodo que ya pagaste.":
+      "When the 7-day trial ends, if you have not cancelled it: €35 a month. You can cancel whenever you like from your account and keep the service until the end of the period you already paid for.",
     "Con el plan Cloud no. Funciona en nuestros servidores las 24 horas: puedes apagar el portátil, cerrar la tapa o irte de viaje, y las señales se siguen copiando. Con la versión de escritorio sí, porque el programa corre en tu equipo.":
       "Not on the Cloud plan. It runs on our servers 24 hours a day: you can shut the laptop, close the lid or go away on a trip, and the signals keep being copied. On the desktop version you do, because the program runs on your machine.",
     "Lee símbolo, dirección, entrada, stop loss y varios take profits, escritos como los escribe cada canal. Si tu grupo usa un formato poco habitual, escríbenos y lo miramos: añadir un formato nuevo es trabajo nuestro, no tuyo.":
@@ -58,8 +58,8 @@
       "On the Cloud plan, yes: it executes on both MetaTrader 4 and MetaTrader 5, with any broker. The desktop version is MetaTrader 5 only. If your account is MT4, the Cloud plan is the one you need.",
     "Se conecta como cuando inicias sesión en un móvil nuevo: tu número y el código que te llega. La sesión sólo lee los canales que tú elijas. Nunca enviamos, respondemos ni publicamos nada desde tu cuenta.":
       "It connects the same way as signing in on a new phone: your number and the code you receive. The session only reads the channels you choose. We never send, reply or post anything from your account.",
-    "No. Te registras en el panel y tienes los 7 días gratis completos, sin tarjeta y sin límites de uso. Si te convence, al terminar la prueba te suscribes desde el propio panel.":
-      "No. You sign up in the panel and get the full 7 days free, with no card and no usage limits. If you like it, you subscribe from the panel itself when the trial ends.",
+    "Sí, una tarjeta o PayPal, pero hoy no se cobra nada. Tienes los 7 días gratis completos y sin límites de uso; si cancelas antes de que terminen, no pagas nada.":
+      "Yes, a card or PayPal, but nothing is charged today. You get the full 7 days free with no usage limits; if you cancel before they end, you pay nothing.",
     "Para leer tus canales hay que iniciar sesión en Telegram, igual que cuando entras desde un móvil nuevo: tu número y el código que te llega. Cuatro cosas que puedes comprobar tú mismo:":
       "To read your channels we have to sign in to Telegram, the same as when you sign in from a new phone: your number and the code you receive. Four things you can check yourself:",
     "SignalReplicator lee las señales de tu grupo y las ejecuta en MetaTrader 4 y 5. Sin intervención humana. La hora de cada señal y de cada ejecución queda registrada en tu panel.":
@@ -92,8 +92,8 @@
       "Runs on our servers in the European Union, 24 hours a day. Nothing to install and no need to leave your computer on.",
     "Te avisamos por Telegram cada vez que se abre o se cierra una operación, y si algo falla. Sin tener que entrar al panel.":
       "We message you on Telegram every time a trade opens or closes, and if anything fails. Without having to open the panel.",
-    "El panel te avisa y te ofrece suscribirte. Si no lo haces, la copia de señales se para y no se te cobra nada. Tu cuenta y tu configuración se guardan por si vuelves.":
-      "The panel lets you know and offers you the subscription. If you do not subscribe, signal copying stops and you are not charged anything. Your account and settings are kept in case you come back.",
+    "Si no has cancelado, empieza tu suscripción y la copia de señales sigue sin cortes. Si cancelaste antes, la copia se para y no se te cobra nada; tu cuenta y tu configuración se guardan por si vuelves.":
+      "If you have not cancelled, your subscription starts and signal copying carries on without a break. If you cancelled before, copying stops and you are not charged anything; your account and settings are kept in case you come back.",
     "7 días gratis · cancela cuando quieras. Si prefieres tenerlo en tu equipo, más abajo tienes la versión de escritorio.":
       "7 days free · cancel whenever you like. If you would rather run it on your own machine, the desktop version is below.",
     "Antes de que pagues, esto es lo que no vas a obtener. Tan importante como lo que sí damos, y todo comprobable por ti.":
@@ -264,7 +264,7 @@
     "FAQ": "FAQ",
     "Hoy": "Today",
     "Cuál elegir": "Which one to choose",
-    "Crea tu cuenta con tu correo: 7 días gratis, sin tarjeta": "Create your account with your email: 7 days free, no card",
+    "Crea tu cuenta con tu correo y activa los 7 días gratis: 0 € hoy": "Create your account with your email and start the 7 days free: €0 today",
     "Conecta tu Telegram: tu número y el código que te llega. Solo lectura": "Connect your Telegram: your number and the code you receive. Read-only",
     "Conecta tu bróker: se abre una página segura de MetaApi y escribes tu número de cuenta y tu contraseña principal": "Connect your broker: a secure MetaApi page opens and you enter your account number and main password",
     "Elige el canal que quieres copiar y tu lote. Desde ahí, cada señal se abre sola ✓": "Pick the channel you want to copy and your lot size. From then on, every signal opens by itself ✓",
@@ -360,8 +360,9 @@
 
   // Los botones del Cloud («Empezar gratis», «Probar el Cloud gratis», «Crear mi
   // cuenta»…) llevaban al PAGO de Whop, que pide tarjeta, y luego había que registrarse
-  // igual en el panel. Registrarse en el panel ya da los 7 días gratis sin tarjeta
-  // (TRIAL_DIAS en cloud/api/app.py), así que van ahí, en la misma pestaña. Sergio,
+  // igual en el panel. Ahora van primero al registro del panel, en la misma pestaña; desde
+  // el 17 dic los 7 días gratis se activan DESPUÉS en Whop con tarjeta o PayPal, por
+  // /pagar, que lleva el número de cuenta (prueba_gratis.sh tarjeta). Sergio,
   // 16 oct: «lo que hay que hacer, fácil la web para empezar». Se corrige también aquí
   // por si se reexporta el paquete de Base44 con el enlace viejo.
   var REGISTRO = "https://app.signalreplicator.com/auth?modo=registro";
