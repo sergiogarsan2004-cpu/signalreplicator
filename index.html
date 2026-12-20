@@ -42,6 +42,16 @@
   <!-- Build de Base44. Se descarga de su vista previa y se adapta a este dominio:
        se le quita el favicon que apuntaba a media.base44.com, su script de
        telemetría (que aquí daría 404) y el título de aplicación "HumanizeWeb". -->
+  <!-- 20 dic 2026: con «Software a medida» el menú de arriba son 6 enlaces y entre 768 y
+       1100 px no caben en una línea (ya iba justo con 5). En ese tramo se usa el menú de
+       hamburguesa del móvil. Las clases sr-nav-* las pone el paquete (index-BNzIyMFF.js). -->
+  <style>
+    @media (min-width:768px) and (max-width:1099px){
+      .sr-nav-desk{display:none!important}
+      .sr-nav-mob{display:flex!important}
+      .sr-nav-mobpanel{display:flex!important}
+    }
+  </style>
   <script type="module" crossorigin="" src="/assets/index-BNzIyMFF.js"></script>
   <link rel="stylesheet" crossorigin="" href="/assets/index-Bv-utRXG.css"/>
 
@@ -191,10 +201,10 @@
         <span style="color:#a7b3ab">Sí. Introduces tu tarjeta al empezar, pero no se te cobra
         nada durante los 7 días. Si cancelas antes de que terminen, no pagas.</span></p>
       <p style="margin:14px 0 0"><b>¿Le doy mis claves del bróker a alguien?</b><br>
-        <span style="color:#a7b3ab">A nosotros no. Tus credenciales las escribes directamente
-        en MetaApi, que es el servicio que se conecta a tu bróker, y no pasan por nuestros
-        servidores en ningún momento. La cuenta de MetaApi la ponemos y la pagamos nosotros,
-        así que tú no tienes que registrarte allí ni dar ninguna tarjeta. Y esas credenciales
+        <span style="color:#a7b3ab">Las escribes una vez en tu panel: viajan cifradas y se las
+        pasamos a MetaApi, el servicio que mantiene tu cuenta conectada día y noche, que las
+        guarda cifradas. Nosotros no guardamos tu contraseña. MetaApi va incluido y lo pagamos
+        nosotros, así que no tienes que registrarte allí ni dar ninguna tarjeta. Y esas credenciales
         sirven para operar, no para sacar dinero: los brókers mantienen separada la contraseña
         de retirada.</span></p>
       <p style="margin:14px 0 0"><b>¿Y mi cuenta de Telegram?</b><br>

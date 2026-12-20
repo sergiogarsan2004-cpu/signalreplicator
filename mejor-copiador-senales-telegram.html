@@ -107,13 +107,13 @@ footer a{color:var(--muted);margin:0 10px}
 
 <p><strong>El proveedor monta un terminal con tus credenciales.</strong> Le das usuario, contraseña y servidor, y ellos abren tu MetaTrader en sus máquinas. Es la forma más barata de montar el negocio —un cliente más casi no cuesta nada— y por eso estos servicios son los que menos cobran. También significa que <strong>una persona que no conoces tiene la llave de tu cuenta</strong>, y que si les entran a ellos, te entran a ti.</p>
 
-<p><strong>Conexión por API a nombre del cliente.</strong> Tú creas tu propia cuenta en el intermediario (MetaApi, normalmente), metes ahí tus credenciales, y le das al copiador un permiso que puedes revocar cuando quieras. El copiador nunca ve tu contraseña. Cuesta más, porque hay un tercero cobrando por cada cuenta conectada.</p>
+<p><strong>Conexión por API a través de un intermediario</strong> (MetaApi, normalmente). La contraseña la guarda el intermediario, no el copiador. A veces creas tú la cuenta allí y le das al copiador un permiso que puedes revocar; otras, como con nosotros, escribes tu número de cuenta y tu contraseña en el panel del copiador, que se los pasa una vez al intermediario sin guardarlos. Cuesta más, porque hay un tercero cobrando por cada cuenta conectada.</p>
 
 <p><strong>Un programa en tu propio ordenador.</strong> La contraseña no sale de tu equipo porque el programa habla directamente con tu MetaTrader instalado. A cambio, si apagas el ordenador, no se ejecuta nada.</p>
 
 <div class="notice">
-  <p>Hay comparativas por ahí que afirman que <em>«todos los copiadores exigen compartir las credenciales del bróker con terceros»</em>. Es falso para las dos últimas formas. Y ninguna empresa del primer grupo va a escribir en su web que guarda tu contraseña.</p>
-  <p><strong>Cómo comprobarlo tú:</strong> busca en su web o en su alta si te piden <em>contraseña del bróker</em> o un <em>token de API</em>. Si te piden la contraseña, la tienen.</p>
+  <p>Hay comparativas por ahí que afirman que <em>«todos los copiadores exigen compartir las credenciales del bróker con terceros»</em>. Es verdad a medias: en la segunda forma la guarda un intermediario especializado, no el copiador, y en la tercera no sale de tu equipo. Y ninguna empresa del primer grupo va a escribir en su web que guarda tu contraseña.</p>
+  <p><strong>Cómo comprobarlo tú:</strong> busca en su web o en su política de privacidad <em>quién guarda la contraseña del bróker</em>. Si no lo dice claro, pregúntalo antes de pagar: si la guardan ellos, la tienen.</p>
 </div>
 
 <h2 id="nube">2. ¿Nube o tu propio ordenador?</h2>
@@ -184,7 +184,7 @@ objetivos 4370 y 4360</div>
 
 <ul>
   <li><strong>Si tu canal manda las señales en imágenes.</strong> Nuestro lector es de texto. No las va a leer.</li>
-  <li><strong>Si quieres pagar lo mínimo posible.</strong> Conectamos por API a tu nombre, y ese intermediario cobra aparte. Los servicios que guardan tu contraseña salen más baratos. Es una decisión tuya, no nuestra.</li>
+  <li><strong>Si quieres pagar lo mínimo posible.</strong> Conectamos a través de un intermediario (MetaApi) que cobra por cada cuenta, y eso va en nuestro precio. Los servicios que guardan tu contraseña en sus propios servidores salen más baratos. Es una decisión tuya, no nuestra.</li>
   <li><strong>Si tu bróker va por cTrader, DXtrade o TradeLocker.</strong> Nosotros hacemos MetaTrader 4 y 5, nada más.</li>
   <li><strong>Si operas con una cuenta de fondeo</strong>, mira primero qué dicen ellos de las herramientas de terceros. Algunas prop firms lo prohíben y te pueden cerrar la cuenta. Eso no depende de nosotros.</li>
 </ul>

@@ -43,8 +43,8 @@
     "Privacidad": "Privacy",
     "Reembolso": "Refunds",
     "© 2026 SignalReplicator · Sergio García Santos · El trading de CFDs conlleva riesgo de pérdida. Las señales son informativas y no constituyen asesoramiento financiero.": "© 2026 SignalReplicator · Sergio García Santos · CFD trading carries a risk of loss. Signals are informational and do not constitute financial advice.",
-    "A nosotros no. Tus credenciales las escribes directamente en MetaApi, que es el servicio que se conecta a tu bróker, y no pasan por nuestros servidores en ningún momento. La cuenta de MetaApi la ponemos y la pagamos nosotros, así que tú no tienes que registrarte allí ni dar ninguna tarjeta. Y esas credenciales sirven para operar, no para sacar dinero: los brokers mantienen separada la contraseña de retirada.":
-      "Not to us. You type your credentials straight into MetaApi, the service that connects to your broker, and they never pass through our servers at any point. The MetaApi account is ours and we pay for it, so you do not have to sign up there or give a card. And those credentials are for trading, not for withdrawing: brokers keep the withdrawal password separate.",
+    "Las escribes una vez en tu panel: viajan cifradas y se las pasamos a MetaApi, el servicio que mantiene tu cuenta conectada día y noche, que las guarda cifradas. Nosotros no guardamos tu contraseña. MetaApi va incluido y lo pagamos nosotros, así que no tienes que registrarte allí ni dar ninguna tarjeta. Y esas credenciales sirven para operar, no para sacar dinero: los brokers mantienen separada la contraseña de retirada.":
+      "You type them once in your panel: they travel encrypted and we pass them to MetaApi, the service that keeps your account connected around the clock, which stores them encrypted. We don't store your password. MetaApi is included and we pay for it, so you do not have to sign up there or give a card. And those credentials are for trading, not for withdrawing: brokers keep the withdrawal password separate.",
     "El parser reconoce los formatos habituales de los canales de señales: símbolo, dirección, entrada, stop loss y varios take profits, escritos de muchas maneras distintas y en cinco idiomas. Si un canal escribe de una forma muy poco convencional, escríbenos y lo miramos: añadir un formato nuevo es trabajo nuestro, no tuyo.":
       "The parser recognises the formats signal channels normally use: symbol, direction, entry, stop loss and several take profits, written in many different ways and in five languages. If a channel writes in a very unusual way, write to us and we will look at it: adding a new format is our job, not yours.",
     "Al terminar los 7 días de prueba, si no la has cancelado: 35 € al mes. Puedes cancelar cuando quieras desde tu cuenta y sigues teniendo servicio hasta el final del periodo que ya pagaste.":
@@ -107,8 +107,8 @@
       "Yes. Any broker that supports MetaTrader 4 or MetaTrader 5.",
     "Para nada. Está pensado para que cualquiera lo ponga en marcha en minutos, sin tocar una línea de código.":
       "Not at all. It's built so anyone can get it running in minutes without touching a line of code.",
-    "Tu dinero se queda en tu bróker, bajo tu control. Nunca vemos tu contraseña y nunca tocamos tus fondos.":
-      "Your money stays with your broker, under your control. We never see your password and we never touch your funds.",
+    "Tu dinero se queda en tu bróker, bajo tu control. No guardamos tu contraseña y nunca tocamos tus fondos.":
+      "Your money stays with your broker, under your control. We don't store your password and we never touch your funds.",
     "Tú mantienes el control total de tu capital. Nosotros nunca tocamos tu dinero ni tus claves de broker.":
       "You keep full control of your capital. We never touch your money or your broker credentials.",
     "Ejecuta en MT4 y en MT5 con cualquier broker.":
@@ -274,10 +274,10 @@
     "Cuál elegir": "Which one to choose",
     "Crea tu cuenta con tu correo y activa los 7 días gratis: 0 € hoy": "Create your account with your email and start the 7 days free: €0 today",
     "Conecta tu Telegram: tu número y el código que te llega. Solo lectura": "Connect your Telegram: your number and the code you receive. Read-only",
-    "Conecta tu bróker: se abre una página segura de MetaApi y escribes tu número de cuenta y tu contraseña principal": "Connect your broker: a secure MetaApi page opens and you enter your account number and main password",
+    "Conecta tu bróker: eliges tu servidor y escribes tu número de cuenta y tu contraseña principal en el propio panel": "Connect your broker: pick your server and enter your account number and main password right in the panel",
     "Elige el canal que quieres copiar y tu lote. Desde ahí, cada señal se abre sola ✓": "Pick the channel you want to copy and your lot size. From then on, every signal opens by itself ✓",
     "Elige el canal que quieres copiar": "Pick the channel you want to copy",
-    "Conecta tu bróker: se abre una página segura de MetaApi y escribes tu número de cuenta y tu contraseña principal. Desde ahí, cada señal se abre sola ✓": "Connect your broker: a secure MetaApi page opens and you enter your account number and main password. From then on, every signal opens by itself ✓",
+    "Conecta tu bróker: eliges tu servidor y escribes tu número de cuenta y tu contraseña principal en el propio panel. Desde ahí, cada señal se abre sola ✓": "Connect your broker: pick your server and enter your account number and main password right in the panel. From then on, every signal opens by itself ✓",
     "Empieza en": "Start in",
     "Crear mi cuenta gratis": "Create my free account",
     "5 minutos.": "5 minutes.",
@@ -346,6 +346,7 @@
     "/copiar-senales-telegram-metatrader.html": "/how-to-copy-telegram-signals-to-metatrader.html",
     "/comparativa.html": "/comparison.html",
     "/afiliados.html": "/partners.html",
+    "/a-medida.html": "/custom-software.html",
     "/terminos.html": "/terms.html",
     "/privacidad.html": "/privacy.html",
     "/reembolso.html": "/refunds.html",
