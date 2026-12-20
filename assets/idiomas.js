@@ -38,6 +38,7 @@
     "Cómo copiar señales": "How to copy signals",
     "Comparativa de copiadores": "Copier comparison",
     "Para dueños de canal": "For channel owners",
+    "Software a medida": "Custom software",
     "Descargar": "Download",
     "Privacidad": "Privacy",
     "Reembolso": "Refunds",
@@ -48,14 +49,14 @@
       "The parser recognises the formats signal channels normally use: symbol, direction, entry, stop loss and several take profits, written in many different ways and in five languages. If a channel writes in a very unusual way, write to us and we will look at it: adding a new format is our job, not yours.",
     "Al terminar los 7 días de prueba, si no la has cancelado: 35 € al mes. Puedes cancelar cuando quieras desde tu cuenta y sigues teniendo servicio hasta el final del periodo que ya pagaste.":
       "When the 7-day trial ends, if you have not cancelled it: €35 a month. You can cancel whenever you like from your account and keep the service until the end of the period you already paid for.",
-    "Con el plan Cloud no. Funciona en nuestros servidores las 24 horas: puedes apagar el portátil, cerrar la tapa o irte de viaje, y las señales se siguen copiando. Con la versión de escritorio sí, porque el programa corre en tu equipo.":
-      "Not on the Cloud plan. It runs on our servers 24 hours a day: you can shut the laptop, close the lid or go away on a trip, and the signals keep being copied. On the desktop version you do, because the program runs on your machine.",
+    "No. Funciona en nuestros servidores las 24 horas: puedes apagar el portátil, cerrar la tapa o irte de viaje, y las señales se siguen copiando.":
+      "No. It runs on our servers 24 hours a day: you can shut the laptop, close the lid or go away on a trip, and the signals keep being copied.",
     "Lee símbolo, dirección, entrada, stop loss y varios take profits, escritos como los escribe cada canal. Si tu grupo usa un formato poco habitual, escríbenos y lo miramos: añadir un formato nuevo es trabajo nuestro, no tuyo.":
       "It reads symbol, direction, entry, stop loss and several take profits, written the way each channel writes them. If your group uses an unusual format, write to us and we will look at it: adding a new format is our job, not yours.",
     "Puedes abrir una segunda cuenta de Telegram con otro número sólo para SignalReplicator: esa cuenta es la que lee los canales y tu cuenta personal no participa en nada. Telegram permite varias cuentas desde la misma app.":
       "You can open a second Telegram account with another number just for SignalReplicator: that account is the one that reads the channels, and your personal account takes no part in it. Telegram allows several accounts in the same app.",
-    "Con el plan Cloud, sí: ejecuta tanto en MetaTrader 4 como en MetaTrader 5, con cualquier broker. La versión de escritorio es sólo MetaTrader 5. Si tu cuenta es de MT4, el plan que necesitas es el Cloud.":
-      "On the Cloud plan, yes: it executes on both MetaTrader 4 and MetaTrader 5, with any broker. The desktop version is MetaTrader 5 only. If your account is MT4, the Cloud plan is the one you need.",
+    "Sí: ejecuta tanto en MetaTrader 4 como en MetaTrader 5, con cualquier broker.":
+      "Yes: it executes on both MetaTrader 4 and MetaTrader 5, with any broker.",
     "Se conecta como cuando inicias sesión en un móvil nuevo: tu número y el código que te llega. La sesión sólo lee los canales que tú elijas. Nunca enviamos, respondemos ni publicamos nada desde tu cuenta.":
       "It connects the same way as signing in on a new phone: your number and the code you receive. The session only reads the channels you choose. We never send, reply or post anything from your account.",
     "Sí, una tarjeta o PayPal, pero hoy no se cobra nada. Tienes los 7 días gratis completos y sin límites de uso; si cancelas antes de que terminen, no pagas nada.":
@@ -66,8 +67,8 @@
       "SignalReplicator reads the signals in your group and places them on MetaTrader 4 and 5. No human in the middle. The time of every signal and every execution is recorded in your panel.",
     "Sigues teniendo el servicio hasta el día en que acaba el periodo que ya habías pagado. No devolvemos la parte proporcional, y así está dicho en las condiciones antes de pagar.":
       "You keep the service until the day the period you already paid for ends. We do not refund the unused part, and that is stated in the terms before you pay.",
-    "La versión de escritorio es para Windows. Si usas Mac, la opción que te interesa es el plan Cloud, que funciona desde el navegador en cualquier sistema operativo.":
-      "The desktop version is for Windows. If you use a Mac, the one you want is the Cloud plan, which runs in the browser on any operating system.",
+    "Sí. Funciona desde el navegador en cualquier sistema operativo: Mac, Windows o el móvil. No instalas nada.":
+      "Yes. It works from the browser on any operating system: Mac, Windows or your phone. Nothing to install.",
     "Están en la Unión Europea, con copias de seguridad diarias y cifradas. Si el servicio se interrumpe por causa nuestra, se compensa con días de servicio gratis.":
       "They are in the European Union, with daily encrypted backups. If the service goes down because of us, you are compensated with free days of service.",
     "Hay una página de estado pública en status.signalreplicator.com, abierta a cualquiera y sin necesidad de tener cuenta. Ahí se ve si el servicio está en marcha.":
@@ -102,22 +103,22 @@
       "If you have two-step verification, that password goes straight to Telegram and is discarded: it is not stored anywhere.",
     "Vigilancia externa con avisos automáticos. El estado del servicio es público en status.signalreplicator.com.":
       "External monitoring with automatic alerts. Service status is public at status.signalreplicator.com.",
-    "Sí. Cualquier broker que soporte MetaTrader: en el plan Cloud, MT4 o MT5; en la versión de escritorio, MT5.":
-      "Yes. Any broker that supports MetaTrader: on the Cloud plan, MT4 or MT5; on the desktop version, MT5.",
+    "Sí. Cualquier broker que soporte MetaTrader 4 o MetaTrader 5.":
+      "Yes. Any broker that supports MetaTrader 4 or MetaTrader 5.",
     "Para nada. Está pensado para que cualquiera lo ponga en marcha en minutos, sin tocar una línea de código.":
       "Not at all. It's built so anyone can get it running in minutes without touching a line of code.",
     "Tu dinero se queda en tu bróker, bajo tu control. Nunca vemos tu contraseña y nunca tocamos tus fondos.":
       "Your money stays with your broker, under your control. We never see your password and we never touch your funds.",
     "Tú mantienes el control total de tu capital. Nosotros nunca tocamos tu dinero ni tus claves de broker.":
       "You keep full control of your capital. We never touch your money or your broker credentials.",
-    "Ejecuta en MT4 y en MT5 con cualquier broker. La versión de escritorio es sólo MetaTrader 5.":
-      "Executes on MT4 and MT5 with any broker. The desktop version is MetaTrader 5 only.",
+    "Ejecuta en MT4 y en MT5 con cualquier broker.":
+      "Executes on MT4 and MT5 with any broker.",
     "Estas son las razones reales por las que merece la pena, y cada una se puede comprobar.":
       "These are the real reasons it is worth it, and every one of them can be checked.",
     "Desde €23/mes con 7 días gratis. Sin permanencia, sin letra pequeña, cancelas cuando quieras.":
       "From €23/month with 7 days free. No lock-in, no small print, cancel whenever you like.",
-    "Compatible con cualquier broker MT5 · Escritorio en Windows · Cloud desde el navegador":
-      "Works with any MT5 broker · Desktop on Windows · Cloud from your browser",
+    "MetaTrader 4 y 5 · Cualquier broker · Desde el navegador, sin instalar nada":
+      "MetaTrader 4 and 5 · Any broker · From your browser, nothing to install",
     "La versión de escritorio corre en tu ordenador con MetaTrader 5 abierto. Sólo Windows.":
       "The desktop version runs on your computer with MetaTrader 5 open. Windows only.",
     "Entras desde el navegador, también desde el móvil. No hay programa que actualizar.":
@@ -191,7 +192,8 @@
     "Panel web y desde el móvil": "Web panel and from your phone",
     "idiomas en que lee señales": "languages it reads signals in",
     "¿Necesito saber programar?": "Do I need to know how to code?",
-    "MT4 sólo en el plan Cloud": "MT4 on the Cloud plan only",
+    "No abrimos lo que tu bróker rechaza": "We don't open what your broker rejects",
+    "Si tu bróker no acepta una orden (sin margen, mercado cerrado o un stop mal puesto por el canal), no se abre. Te avisamos con el motivo.": "If your broker refuses an order (no margin, market closed or a stop the channel got wrong), it isn't opened. We tell you why.",
     "Panel de SignalReplicator": "SignalReplicator panel",
     "¿Y mi cuenta de Telegram?": "What about my Telegram account?",
     "1 dispositivo (Windows)": "1 device (Windows)",
@@ -203,7 +205,7 @@
     "Probar el Cloud gratis": "Try the Cloud free",
     "Avisos en tu Telegram": "Alerts in your Telegram",
     "Tu grupo de Telegram.": "Your Telegram group.",
-    "Versión de escritorio": "Desktop version",
+    "Ver precios": "See pricing",
     "Cualquier broker MT5": "Any MT5 broker",
     "Parser · procesando…": "Parser · processing…",
     "Preguntas frecuentes": "Frequently asked questions",
@@ -226,6 +228,9 @@
     "Configurado en": "Set up in",
     "Empezar gratis": "Start free",
     "Empieza por el": "Start with the",
+    "Un plan,": "One plan,",
+    "todo incluido": "everything included",
+    "7 días gratis": "7 days free",
     "Nunca se apaga": "Never switches off",
     "Precio honesto": "Honest pricing",
     "activo (Cloud)": "running (Cloud)",
