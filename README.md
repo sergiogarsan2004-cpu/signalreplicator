@@ -20,28 +20,28 @@ can have its own risk settings.
 Every signal is logged with the time it arrived and the time your broker executed
 it, so you can check it yourself in your panel.
 
-## The two ways to run it
+## How it runs
 
-| | Cloud | Desktop |
-|---|---|---|
-| Runs on | our servers, 24/7 | your own Windows PC |
-| Platforms | **MetaTrader 4 and 5** | MetaTrader 5 only |
-| Computer switched on? | not needed | yes, with MT5 open |
-| Price | €35/month | €23/month, or €299 once |
+It runs on our servers, 24 hours a day, so your computer does not need to be on.
+It works with **MetaTrader 4 and MetaTrader 5**, and costs **€35 a month** with the
+broker connection included.
 
-Both come with **7 days free**. You enter your card when you subscribe, nothing is
-charged during those 7 days, and you can cancel from your account at any time.
-
-If your account is MT4, the Cloud plan is the one you need — the desktop expert
-advisor is written in MQL5.
+It comes with **7 days free**. You enter your card or PayPal when you start,
+nothing is charged during those 7 days, and you can cancel from your account at
+any time.
 
 ## About your credentials
 
-**Your broker password never passes through our servers.** You type it straight
-into MetaApi, the service that connects to your broker. MetaApi does store it,
-because that is the only way anything can trade on your behalf — but we never see
-it and we never hold it. The MetaApi account is ours and we pay for it, so you do
-not sign up anywhere else and you do not give a card to anyone but us.
+You enter your broker account number and your main password in our panel. They
+travel encrypted and we pass them **once** to the connection provider that keeps
+your MetaTrader logged in. That provider stores them, encrypted, because that is
+the only way anything can trade on your behalf. **We do not store your broker
+password, and it never appears in our logs.** The connection is ours and we pay
+for it, so you do not sign up anywhere else and you do not give a card to anyone
+but us.
+
+Those credentials let the account trade; they cannot withdraw money. Brokers keep
+withdrawals behind a separate login.
 
 Your Telegram connects the same way as signing in on a new phone: your number and
 the code you receive. The session is **read-only by design** — we never send,
@@ -69,8 +69,7 @@ answers.
 ## About this repository
 
 This repository holds the **public website** at signalreplicator.com, published
-with GitHub Pages. The trading engine, the cloud backend and the MQL5 expert
-advisor are not here.
+with GitHub Pages. The trading engine and the cloud backend are not here.
 
 ---
 
