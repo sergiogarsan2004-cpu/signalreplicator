@@ -57,6 +57,10 @@ a:hover{text-decoration:underline}
 footer{text-align:center;padding:36px 6%;color:var(--faint);font-size:13px;border-top:1px solid var(--border);margin-top:72px}
 footer a{color:var(--muted)}
 footer a:hover{color:var(--green)}
+/* ejemplo visual con una marca INVENTADA (Corval FX): nunca la marca de un canal real */
+.muestra{width:min(1120px,94vw);margin:8px 0 0 50%;transform:translateX(-50%)}
+.muestra img{display:block;width:100%;height:auto;border-radius:14px;background:#DCE4E1}
+.muestra figcaption{max-width:640px;margin:12px auto 0;padding:0 8px;font-size:14px;line-height:1.6;color:var(--muted);text-align:center}
 </style>
 <script>/* Pixel de Whop DIFERIDO: su fingerprint.js se comia 2,5 s de CPU en movil y congelaba la pagina al abrirla (Lighthouse movil 50/100). El snippet de Whop va INTACTO dentro de cargar(); solo se ejecuta 4 s despues de que la pagina haya cargado y el navegador este libre. */(function(){var hecho=!1;function cargar(){if(hecho)return;hecho=!0;!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_iqmhpJFP93GDsv");whop.track("page");}function luego(){"requestIdleCallback"in window?requestIdleCallback(cargar,{timeout:3000}):cargar()}function tras(){setTimeout(luego,4000)}document.readyState==="complete"?tras():addEventListener("load",tras)})();</script>
 <script src="/assets/socio.js" defer></script>
@@ -85,6 +89,11 @@ footer a:hover{color:var(--green)}
   <h1>Tu propio copiador, con la marca de tu canal.</h1>
   <p class="lead">Hacemos software para canales de señales: un copiador de Telegram a MT4 y MT5 con <strong>tu nombre y tu logo</strong>, o lo que tu VIP necesite. Lo construimos, lo alojamos y lo mantenemos nosotros. Tus miembros lo usan como algo tuyo.</p>
 
+  <figure class="muestra">
+    <img src="assets/a-medida/copiador-marca-hoy.webp" srcset="assets/a-medida/copiador-marca-hoy-900.webp 900w, assets/a-medida/copiador-marca-hoy.webp 1600w" sizes="(max-width: 1190px) 94vw, 1120px" width="1600" height="845" decoding="async" alt="Ejemplo de copiador con una marca inventada, Corval FX, en ordenador y móvil: a la izquierda lo que publica el canal y a la derecha lo que hizo el copiador en la cuenta MT5 del miembro.">
+    <figcaption>Ejemplo con una marca inventada («Corval FX»). A la izquierda, lo que publica el canal; a la derecha, lo que hizo el copiador en la cuenta del miembro. El tuyo lleva tu nombre, tus colores, tu dominio y el idioma de tus miembros.</figcaption>
+  </figure>
+
   <h2>Por qué un copiador propio</h2>
 
   <p>Tus miembros quieren que tus entradas se ejecuten solas y a tiempo, aunque estén trabajando o durmiendo. Si los mandas al copiador de otra empresa, los mandas a otra marca, con otro precio y otro soporte.</p>
@@ -101,6 +110,11 @@ footer a:hover{color:var(--green)}
   </ul>
 
   <p>No empezamos de cero: va sobre el mismo copiador que ya ejecuta señales de canales reales cada día en SignalReplicator.</p>
+
+  <figure class="muestra">
+    <img src="assets/a-medida/copiador-marca-seguridad.webp" srcset="assets/a-medida/copiador-marca-seguridad-900.webp 900w, assets/a-medida/copiador-marca-seguridad.webp 1600w" sizes="(max-width: 1190px) 94vw, 1120px" width="1600" height="845" loading="lazy" decoding="async" alt="Pantalla de protecciones del mismo ejemplo: pérdida del día, peor caso si salta el stop loss, límite diario y operaciones abiertas.">
+    <figcaption>Cada miembro ve sus protecciones: pérdida máxima del día, operaciones abiertas a la vez y stop loss obligatorio. Qué se enseña, y cómo, lo decidimos contigo.</figcaption>
+  </figure>
 
   <h2>Cómo trabajamos</h2>
 

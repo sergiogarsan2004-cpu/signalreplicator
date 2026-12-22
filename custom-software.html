@@ -57,6 +57,10 @@ a:hover{text-decoration:underline}
 footer{text-align:center;padding:36px 6%;color:var(--faint);font-size:13px;border-top:1px solid var(--border);margin-top:72px}
 footer a{color:var(--muted)}
 footer a:hover{color:var(--green)}
+/* ejemplo visual con una marca INVENTADA (Corval FX): nunca la marca de un canal real */
+.muestra{width:min(1120px,94vw);margin:8px 0 0 50%;transform:translateX(-50%)}
+.muestra img{display:block;width:100%;height:auto;border-radius:14px;background:#DCE4E1}
+.muestra figcaption{max-width:640px;margin:12px auto 0;padding:0 8px;font-size:14px;line-height:1.6;color:var(--muted);text-align:center}
 </style>
 <script>/* Pixel de Whop DIFERIDO: su fingerprint.js se comia 2,5 s de CPU en movil y congelaba la pagina al abrirla (Lighthouse movil 50/100). El snippet de Whop va INTACTO dentro de cargar(); solo se ejecuta 4 s despues de que la pagina haya cargado y el navegador este libre. */(function(){var hecho=!1;function cargar(){if(hecho)return;hecho=!0;!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_iqmhpJFP93GDsv");whop.track("page");}function luego(){"requestIdleCallback"in window?requestIdleCallback(cargar,{timeout:3000}):cargar()}function tras(){setTimeout(luego,4000)}document.readyState==="complete"?tras():addEventListener("load",tras)})();</script>
 <script src="/assets/socio.js" defer></script>
@@ -85,6 +89,11 @@ footer a:hover{color:var(--green)}
   <h1>Your own copier, under your channel's brand.</h1>
   <p class="lead">We build software for signal channels: a Telegram to MT4 and MT5 copier with <strong>your name and your logo</strong>, or whatever your VIP needs. We build it, host it and maintain it. Your members use it as yours.</p>
 
+  <figure class="muestra">
+    <img src="assets/a-medida/copiador-marca-hoy.webp" srcset="assets/a-medida/copiador-marca-hoy-900.webp 900w, assets/a-medida/copiador-marca-hoy.webp 1600w" sizes="(max-width: 1190px) 94vw, 1120px" width="1600" height="845" decoding="async" alt="Example of a copier with a made-up brand, Corval FX, on desktop and mobile: on the left what the channel posts, on the right what the copier did in the member's MT5 account.">
+    <figcaption>An example with a made-up brand (“Corval FX”). On the left, what the channel posts; on the right, what the copier did in the member’s account. Yours carries your name, your colours, your domain and your members’ language.</figcaption>
+  </figure>
+
   <h2>Why your own copier</h2>
 
   <p>Your members want your entries executed on their own, on time, even while they are at work or asleep. Send them to another company's copier and you send them to another brand, with another price and another support team.</p>
@@ -101,6 +110,11 @@ footer a:hover{color:var(--green)}
   </ul>
 
   <p>We don't start from zero: it runs on the same copier that already executes signals from real channels every day at SignalReplicator.</p>
+
+  <figure class="muestra">
+    <img src="assets/a-medida/copiador-marca-seguridad.webp" srcset="assets/a-medida/copiador-marca-seguridad-900.webp 900w, assets/a-medida/copiador-marca-seguridad.webp 1600w" sizes="(max-width: 1190px) 94vw, 1120px" width="1600" height="845" loading="lazy" decoding="async" alt="Protections screen of the same example: today's result, worst case if the stop loss is hit, daily limit and open trades.">
+    <figcaption>Each member sees their protections: maximum daily loss, trades open at once and a required stop loss. What it shows, and how, we decide with you.</figcaption>
+  </figure>
 
   <h2>How we work</h2>
 
