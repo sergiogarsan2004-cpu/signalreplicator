@@ -1,29 +1,356 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SignalReplicator — Telegram signals, executed on your own MetaTrader</title>
-
-<!-- Esta página YA NO es una web aparte.
-     Lo era, y ese fue el problema: se escribió a mano antes del rediseño y se
-     quedó atrás mientras la española avanzaba, así que el botón EN llevaba a un
-     sitio distinto, con otro titular, otra estructura y otros precios.
-     Ahora hay UNA sola web y el idioma sólo cambia el texto, así que esta
-     dirección lleva a la portada en inglés. Se mantiene viva porque está
-     enlazada desde partners.html, desde correos ya enviados y desde Google. -->
-<link rel="canonical" href="https://signalreplicator.com/?lang=en">
-<meta name="robots" content="noindex,follow">
-<meta http-equiv="refresh" content="0; url=/?lang=en">
-<script>var m=location.search.match(/[?&]a=([^&#]*)/);location.replace("/?lang=en"+(m?"&a="+m[1]:""));</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- GENERADO por cloud/portada/generar.py. No editar a mano: el siguiente cambio lo pisaría. -->
+<script>(function(){try{var p=new URLSearchParams(location.search),q=p.get("lang");if(q==="es"){location.replace("/?lang=es"+location.hash);return}if(q)localStorage.setItem("sr_lang",q)}catch(e){}})();</script>
+<title>SignalReplicator — Telegram signal copier for MT4 and MT5</title>
+<meta name="description" content="Telegram signal copier for MetaTrader 4 and 5: it reads your channel&#x27;s signals and opens them in your account, with your lot size and your limits. 7 days free.">
+<link rel="canonical" href="https://signalreplicator.com/en.html">
+<link rel="alternate" hreflang="es" href="https://signalreplicator.com/">
+<link rel="alternate" hreflang="en" href="https://signalreplicator.com/en.html">
+<link rel="alternate" hreflang="x-default" href="https://signalreplicator.com/">
+<meta name="theme-color" content="#08261D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SignalReplicator">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://signalreplicator.com/en.html">
+<meta property="og:title" content="SignalReplicator — Telegram signal copier for MT4 and MT5">
+<meta property="og:description" content="Telegram signal copier for MetaTrader 4 and 5: it reads your channel&#x27;s signals and opens them in your account, with your lot size and your limits. 7 days free.">
+<meta property="og:image" content="https://signalreplicator.com/assets/og/en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Trustpilot: demuestra que el dominio es nuestro. Se puede borrar cuando la ficha esté verificada. -->
+<meta name="trustpilot-one-time-domain-verification-id" content="178e9f79-a9e1-457a-b45a-1b3146948a75">
+<!-- Google solo acepta como icono un cuadrado de lado múltiplo de 48: 180 no lo es, y por eso va el último. -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+<link rel="preload" href="/assets/fonts/bricolage-titulares.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  body{background:#0B0D12;color:#B6BCC6;font-family:system-ui,-apple-system,sans-serif;
-       display:flex;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center}
-  a{color:#6EE7B7}
+@font-face{font-family:Bricolage;font-weight:600 800;font-display:swap;src:url(/assets/fonts/bricolage-titulares.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin.woff2) format("woff2")}
+:root{--botella:#08261D;--botella-2:#0F382B;--botella-l:#1F5141;--rayo:#10B981;--menta:#7EF0C2;--verde:#04694B;
+--tinta:#0B1613;--cuerpo:#3B4945;--suave:#596762;--niebla:#EDF3F0;--linea:#D3DED9;--azul:#2F6FDB;--rojo:#C53A3A;
+--titular:Bricolage,Inter,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:67px;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--cuerpo);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:clip}
+ul,ol{list-style:none}a{color:inherit}img{display:block;max-width:100%;height:auto}button{font:inherit;color:inherit;cursor:pointer}
+.ancho{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2{font-family:var(--titular);font-weight:750;letter-spacing:-.025em;color:var(--tinta);text-wrap:balance}
+h2{font-size:clamp(2rem,3.9vw,3.25rem);line-height:1.04}
+h3{font-size:1.125rem;line-height:1.35;font-weight:650;color:var(--tinta);letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--rayo);outline-offset:3px;border-radius:6px}
+.saltar{position:absolute;left:-999px;top:8px;background:#fff;padding:12px 18px;z-index:99;border-radius:8px}.saltar:focus{left:12px}
+
+.boton{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:12px 24px;border-radius:12px;background:var(--rayo);color:#03180F;font-weight:650;text-decoration:none;transition:background .15s,transform .15s}
+.boton:hover{background:#2ED39B}.boton:active{transform:translateY(1px)}
+.boton.linea{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px var(--botella-l)}.boton.linea:hover{background:var(--botella-2)}
+.boton.tinta{background:var(--tinta);color:#fff}.boton.tinta:hover{background:#1D3029}
+.boton.telegram{background:#E5F3FC;color:#0A4B73}.boton.telegram:hover{background:#D2EAF9}.boton svg{width:18px;height:18px;fill:currentColor}
+.boton.peq{min-height:44px;padding:8px 18px;border-radius:10px;font-size:.9375rem}
+.botones{display:flex;flex-wrap:wrap;gap:12px}
+
+.cab{position:sticky;top:0;z-index:20;background:var(--botella);color:#CFE3DA}
+.cab .ancho{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:inline-flex;align-items:center;gap:8px;font-weight:750;font-size:1.125rem;letter-spacing:-.02em;color:#fff;text-decoration:none}
+.logo b{color:var(--menta);font-weight:inherit}.rayo{width:22px;height:22px;fill:var(--rayo)}
+.nav{margin-right:auto}.nav ul{display:flex;gap:4px}
+.nav a,.idioma,.entrar{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:.9375rem;text-decoration:none;border-radius:8px}
+.nav a:hover,.idioma:hover,.entrar:hover{color:#fff;background:var(--botella-2)}
+.cab-d{display:flex;align-items:center;gap:4px}.cab-d .boton{margin-left:8px}.entrar{color:#fff}
+.menu{display:none}
+
+.hero{background:var(--botella);color:#CFE3DA;padding:56px 0 72px}
+.rejilla{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:20px 64px;align-items:start}
+.hero-t{padding-top:44px}
+h1{font-size:clamp(2.6rem,5.5vw,4.9rem);line-height:1;color:#fff}h1 span{display:block}h1 span+span{margin-top:.16em}
+.sub{font-size:1.25rem;line-height:1.55;margin:28px 0 32px;max-width:33em}
+.nota{margin-top:18px;font-size:.9375rem;color:#A9C8BB}
+.lector-t{font-weight:600;color:#fff;margin-bottom:10px}
+.fichas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.fichas button{min-height:40px;padding:0 14px;border:0;border-radius:10px;background:var(--botella-2);color:#CFE3DA;font-size:.9375rem;font-weight:500}
+.fichas button:hover{background:var(--botella-l);color:#fff}
+.fichas button[aria-selected=true]{background:var(--menta);color:#03180F;font-weight:650}
+.lector{min-height:660px}.hoja{position:relative}.hoja[hidden]{display:none}
+.chat{width:84%;background:#17222D;border-radius:18px 18px 18px 5px;padding:16px 20px 34px;color:#EAF2F8}
+.chat figcaption{display:flex;align-items:center;gap:8px;font-size:.875rem;font-weight:600;color:#6CC1F2;margin-bottom:8px}
+.chat figcaption svg{width:16px;height:16px;fill:currentColor}
+.chat p{font-size:1.0625rem;line-height:1.62}
+mark{background:none;color:inherit;border-radius:4px;padding:1px 4px;margin:0 -1px;font-weight:600;font-variant-numeric:tabular-nums}
+.chat .dir{background:#2B4A7E;color:#DCE8FF}.chat .ent{background:#38485A}.chat .sl{background:#6B2A33;color:#FFE1E1}.chat .tp{background:#14604A;color:#D3FBEA}
+.paso{position:relative;z-index:2;width:46px;height:46px;margin:-23px 0 -23px 57%;border-radius:50%;background:var(--menta);display:grid;place-items:center}
+.paso .rayo{fill:#08261D;width:24px;height:24px}
+.mt{width:90%;margin-left:auto;background:#fff;border-radius:18px;padding:20px 22px 20px;color:var(--cuerpo)}
+.mt h3{font-size:.875rem;font-weight:600;color:var(--suave);margin-bottom:6px;letter-spacing:0}
+.orden{padding:12px 0;border-bottom:1px solid var(--linea);display:grid;grid-template-columns:1fr auto;gap:2px 16px;font-variant-numeric:tabular-nums}
+.orden>div:first-child{white-space:nowrap}.orden b{color:var(--tinta);font-size:1.0625rem}.buy{color:var(--azul);font-weight:600}.sell{color:var(--rojo);font-weight:600}
+.precios{display:flex;align-items:center;gap:8px}.precios i{width:18px;height:2px;background:var(--linea);position:relative}
+.precios i:after{content:"";position:absolute;right:0;top:-3px;border:4px solid transparent;border-left-color:#9FB2AA;border-right:0}
+.precios span,.orden .sl{padding:1px 6px;border-radius:4px;font-weight:600}
+.mt .ent{background:#E8EDF2;color:#25323E}.mt .sl{background:#FBE6E6;color:#9C2424}.mt .tp{background:#D9F5E9;color:#04573E}
+.orden .pie{grid-column:1/-1;display:flex;justify-content:space-between;font-size:.875rem;color:var(--suave)}
+.riesgo{margin-top:12px;font-size:.9375rem;line-height:1.5}
+.hace{padding-top:4px}.hace li{position:relative;padding:12px 0 12px 32px;color:var(--tinta);font-weight:500}.hace li+li{border-top:1px solid var(--linea)}
+.hace li:before,.incluye li:before{content:"";position:absolute;left:4px;top:1.15em;width:14px;height:7px;border:solid var(--rayo);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.nada{padding:10px 0 6px}.nada b{font:700 1.5rem/1.2 var(--titular);color:var(--tinta);letter-spacing:-.02em}.nada p{margin-top:8px}
+.lector-pie{margin-top:20px;font-size:.875rem;line-height:1.55;color:#A9C8BB}
+@media (prefers-reduced-motion:no-preference){.entra .mt{animation:llega .38s cubic-bezier(.2,.8,.3,1)}.entra .paso{animation:golpe .38s ease-out}
+@keyframes llega{from{transform:translateY(-14px);opacity:.2}}@keyframes golpe{40%{transform:scale(1.18)}}}
+
+.sec{padding:104px 0}.niebla{background:var(--niebla)}
+.titular{display:grid;grid-template-columns:1.1fr .9fr;gap:20px 64px;align-items:end;margin-bottom:48px}.titular .boton{margin-top:20px}
+.vistas{display:grid;grid-template-columns:270px minmax(0,1fr);gap:36px;align-items:start}
+.indice{display:grid;gap:4px}
+.indice button{text-align:left;background:none;border:0;border-radius:12px;padding:16px 18px;line-height:1.45}
+.indice b{display:block;color:var(--tinta);font-weight:650;margin-bottom:2px}.indice span{font-size:.9375rem;color:var(--suave)}
+.indice button:hover{background:var(--niebla)}.indice [aria-selected=true]{background:var(--botella)}
+.indice [aria-selected=true] b{color:#fff}.indice [aria-selected=true] span{color:#BCD6CA}
+.marco{border-radius:16px;overflow:hidden;background:#0B0D12;border:1px solid var(--linea)}.v-mv{display:none}
+
+.lados{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:40px 80px;align-items:start}
+.lados h2+p{margin-top:20px;font-size:1.125rem}.fijo{position:sticky;top:108px}
+.prueba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 56px;align-items:start}
+.prueba h3{margin-bottom:14px}.sw{display:grid;gap:8px}
+.sw button{width:100%;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 18px;background:#fff;border:0;border-radius:12px;text-align:left;line-height:1.35}
+.sw b{display:block;color:var(--tinta);font-weight:600}.sw small{font-size:.9375rem;color:var(--suave)}
+.sw i{flex:none;width:52px;height:30px;border-radius:30px;background:#8FA39B;position:relative;transition:background .18s}
+.sw i:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .18s}
+.sw [aria-checked=true] i{background:var(--verde)}.sw [aria-checked=true] i:after{transform:translateX(22px)}
+.dia{background:#fff;border-radius:18px;padding:22px 26px 10px}
+.dia li{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;min-height:63px;border-top:1px solid var(--linea);font-variant-numeric:tabular-nums}
+.dia time{color:var(--suave)}.dia .que b{color:var(--tinta)}.est{text-align:right;line-height:1.35}.est b{color:var(--verde);font-weight:600}.est small{display:block;font-size:.875rem;color:var(--suave)}
+.dia .no .est b{color:var(--rojo)}.dia .no .que{opacity:.62;text-decoration:line-through;text-decoration-thickness:1px}
+.mas{margin-top:28px;max-width:62em;font-size:1rem}
+.pasos{counter-reset:p;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:52px}
+.pasos li{counter-increment:p;border-top:3px solid var(--tinta);padding-top:18px}
+.pasos li:before{content:counter(p);display:block;font:750 2.75rem/1 var(--titular);color:var(--verde);margin-bottom:20px}
+.pasos p,.tres p{margin-top:6px;font-size:1rem}
+.raya{padding-top:0}.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin:44px 0 72px}
+.numero{background:var(--niebla);border-radius:20px;padding:44px 48px}.numero h3{font:750 1.75rem/1.15 var(--titular);letter-spacing:-.02em}.numero div p{margin-top:12px}
+.numero li{padding:14px 0;border-top:1px solid #C5D3CD}.numero li:first-child{border:0;padding-top:4px}
+.xray{background:var(--menta);padding:72px 0}.xray .ancho{display:grid;grid-template-columns:1fr 1fr;gap:20px 64px;align-items:center}
+.xray p{color:#123A2D;font-size:1.125rem;margin-bottom:22px}
+.precio .cifra{margin:28px 0 4px;font-size:1.25rem;color:var(--tinta)}.cifra b{font:750 clamp(5rem,11vw,8.5rem)/.9 var(--titular);letter-spacing:-.05em;margin-right:.06em}
+.precio .botones{margin-top:28px}
+.incluye li{position:relative;padding:14px 0 14px 36px;border-top:1px solid var(--linea);color:var(--tinta)}.incluye li:first-child{border:0}
+.duenos{margin-top:32px;background:var(--niebla);border-radius:16px;padding:26px 28px}.duenos a{display:inline-flex;min-height:44px;align-items:center;margin-right:24px;font-weight:600;color:var(--verde);text-underline-offset:4px}
+#preguntas{padding-top:0}.fijo .boton{margin-top:28px}
+.faq details{border-top:1px solid var(--linea)}.faq details:last-child{border-bottom:1px solid var(--linea)}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
+.faq summary{position:relative;padding:20px 48px 20px 0;font-weight:600;font-size:1.125rem;color:var(--tinta)}
+.faq summary:before,.faq summary:after{content:"";position:absolute;right:6px;top:50%;width:16px;height:2.5px;background:var(--verde);transition:transform .2s}.faq summary:after{transform:rotate(90deg)}
+.faq [open] summary:after{transform:none}.faq p{padding:0 48px 24px 0}.faq a{color:var(--verde)}
+.fin{background:var(--botella);padding:96px 0}.fin .ancho{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:center;justify-content:space-between}.fin h2{color:#fff;font-size:clamp(2.25rem,5vw,4.25rem);max-width:12em}
+.pie{color:#A9C8BB}footer.pie{background:var(--botella);border-top:1px solid var(--botella-2);padding:56px 0 48px;font-size:.9375rem}
+.pie-c{display:grid;grid-template-columns:1.4fr 1fr 1.3fr 1fr 1fr;gap:32px;margin-bottom:40px}.pie-c .logo{align-self:start}
+.pie-c h2{font:600 .9375rem/1.4 Inter,sans-serif;color:#fff;letter-spacing:0;margin-bottom:6px}.pie-c li a{display:inline-block;padding:7px 0;text-decoration:none}.pie-c a:hover{color:#fff}
+footer.pie p{font-size:.875rem;max-width:62em;margin-top:10px}
+
+@media (max-width:1120px){.nav,.entrar,.idioma{display:none}.logo{margin-right:auto}
+.menu{display:block;position:relative;margin-left:4px}.menu summary{width:48px;height:48px;display:grid;place-items:center;border-radius:10px}
+.menu span,.menu span:before,.menu span:after{display:block;width:22px;height:2px;background:#fff;border-radius:2px;position:relative;content:"";transition:transform .2s}
+.menu span:before{position:absolute;top:-7px}.menu span:after{position:absolute;top:7px}
+.menu[open] span{background:none}.menu[open] span:before{transform:translateY(7px) rotate(45deg)}.menu[open] span:after{transform:translateY(-7px) rotate(-45deg)}
+.menu ul{position:absolute;right:0;top:56px;width:min(300px,calc(100vw - 40px));background:#fff;border-radius:16px;padding:10px;box-shadow:0 18px 50px rgba(3,24,15,.35)}
+.menu li a{display:flex;align-items:center;min-height:48px;padding:0 14px;color:var(--tinta);font-weight:500;text-decoration:none;border-radius:10px}.menu li a:hover{background:var(--niebla)}
+.vistas{grid-template-columns:1fr;gap:20px}.indice{grid-template-columns:repeat(4,1fr)}
+.lados{grid-template-columns:minmax(0,1fr);gap:36px}.fijo{position:static}.pasos{grid-template-columns:1fr 1fr}.pie-c{grid-template-columns:1fr 1fr 1fr}}
+@media (max-width:900px){.rejilla{grid-template-columns:minmax(0,1fr);gap:40px}.hero{padding:28px 0 56px}.hero-t{padding-top:16px}.lector{min-height:0}
+.titular,.xray .ancho{grid-template-columns:1fr}.prueba{gap:32px}.tres{grid-template-columns:1fr;gap:28px}.sec{padding:72px 0}}
+@media (max-width:640px){body{font-size:1rem}.ancho{padding:0 20px}.cab .ancho{gap:8px;padding-right:10px}.cab-d{gap:2px}.cab .boton.peq{padding:8px 14px}.sub{font-size:1.125rem;margin:20px 0 26px}.hero .botones .boton{width:100%}
+.fichas{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 18px;padding:2px 20px;scrollbar-width:none}.fichas::-webkit-scrollbar{display:none}.fichas button{flex:none;min-height:44px}
+.chat{width:92%}.mt{width:96%;padding:18px 18px 16px}
+.indice{display:flex;overflow-x:auto;margin:0 -20px;padding:2px 20px;scrollbar-width:none;gap:8px}.indice::-webkit-scrollbar{display:none}
+.indice button{flex:none;min-height:44px;padding:0 16px;background:var(--niebla)}.indice span{display:none}.indice b{margin:0}
+.marco{max-width:340px;margin:0 auto;border-radius:28px;border:7px solid var(--tinta)}.v-pc{display:none}.v-mv{display:block}
+.prueba{grid-template-columns:minmax(0,1fr)}.dia{padding:20px 18px 6px;margin:0 -4px}.dia li{grid-template-columns:50px 1fr auto;gap:8px}.precios{gap:5px}.precios i{width:12px}.precios span{padding:1px 5px}.pasos{grid-template-columns:1fr;gap:0;margin-top:32px}
+.pasos li{display:grid;grid-template-columns:44px 1fr;border-top:1px solid var(--linea);padding:18px 0}.pasos li:before{font-size:2rem;margin:0;grid-row:1/3}
+.numero{padding:30px 22px;margin:0 -8px}.titular{margin-bottom:28px}.xray{padding:56px 0}.fin{padding:72px 0}.fin .boton,.titular .boton,.xray .boton,.precio .boton{width:100%}
+.pie-c{grid-template-columns:1fr 1fr}.pie-c .logo{grid-column:1/-1}.pie-c li a{padding:10px 0}}
+@media (max-width:380px){.boton{white-space:normal;text-align:center}.orden>div:first-child{white-space:normal}.orden b{display:block}.mt{width:100%}.cab .boton{display:none}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://signalreplicator.com/#org", "name": "SignalReplicator", "url": "https://signalreplicator.com/", "logo": "https://signalreplicator.com/favicon-512.png"}, {"@type": "SoftwareApplication", "name": "SignalReplicator", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "url": "https://signalreplicator.com/en.html", "description": "Telegram signal copier for MetaTrader 4 and 5: it reads your channel's signals and opens them in your account, with your lot size and your limits. 7 days free.", "inLanguage": "en", "publisher": {"@id": "https://signalreplicator.com/#org"}, "offers": {"@type": "Offer", "price": "35", "priceCurrency": "EUR"}}, {"@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Does it work with my broker?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with any broker that uses MetaTrader 4 or MetaTrader 5."}}, {"@type": "Question", "name": "Do I have to leave my computer on?", "acceptedAnswer": {"@type": "Answer", "text": "No. It runs on our servers 24 hours a day. You log in from the browser, on Mac, Windows or your phone, and install nothing."}}, {"@type": "Question", "name": "What if my channel writes in an odd way?", "acceptedAnswer": {"@type": "Answer", "text": "The reader knows the usual formats in five languages: Spanish, English, French, German and Portuguese. If yours gets past it, write to us: adding it is our job."}}, {"@type": "Question", "name": "Who keeps my broker password?", "acceptedAnswer": {"@type": "Answer", "text": "You type it once in your dashboard, it travels encrypted and MetaApi, the service that keeps your account connected, stores it encrypted. We don't store it. It's for trading, not for taking money out: brokers use a different password for withdrawals."}}, {"@type": "Question", "name": "Do I need a card to try it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, a card or PayPal, but nothing is charged today. If you cancel before the 7 days end, you pay nothing."}}, {"@type": "Question", "name": "What happens when the 7 days end?", "acceptedAnswer": {"@type": "Answer", "text": "If you haven't cancelled, your subscription starts and copying carries on. If you cancelled, it stops, nothing is charged and your settings are kept in case you come back."}}, {"@type": "Question", "name": "What if I cancel mid-month?", "acceptedAnswer": {"@type": "Answer", "text": "You keep the service until the month you already paid for ends. We don't refund the part that's left."}}, {"@type": "Question", "name": "What if your server goes down?", "acceptedAnswer": {"@type": "Answer", "text": "If it stops because of us, we make up for it with free days. The status is always public, with no account needed, at status.signalreplicator.com."}}, {"@type": "Question", "name": "Will you recommend channels to me?", "acceptedAnswer": {"@type": "Answer", "text": "No. We don't sell signals or recommend channels. To see how one has been doing, use X-Ray."}}]}]}</script>
+<script src="/assets/socio.js" defer></script>
+<script>/* Pixel de Whop DIFERIDO: su fingerprint.js se comia 2,5 s de CPU en movil y congelaba la pagina al abrirla (Lighthouse movil 50/100). El snippet de Whop va INTACTO dentro de cargar(); solo se ejecuta 4 s despues de que la pagina haya cargado y el navegador este libre. */(function(){var hecho=!1;function cargar(){if(hecho)return;hecho=!0;!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_iqmhpJFP93GDsv");whop.track("page");}function luego(){"requestIdleCallback"in window?requestIdleCallback(cargar,{timeout:3000}):cargar()}function tras(){setTimeout(luego,4000)}document.readyState==="complete"?tras():addEventListener("load",tras)})();</script>
 </head>
 <body>
-  <p>Taking you to SignalReplicator in English…<br>
-     <a href="/?lang=en">Continue</a></p>
+<a class="saltar" href="#contenido">Skip to content</a>
+<header class="cab"><div class="ancho">
+<a class="logo" href="/en.html"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a>
+<nav class="nav" aria-label="Menu"><ul><li><a href="#panel">The dashboard</a></li><li><a href="#limites">Your limits</a></li><li><a href="#precio">Pricing</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">Free X-Ray</a></li><li><a href="/custom-software.html">Custom software</a></li><li><a href="#preguntas">Questions</a></li></ul></nav>
+<div class="cab-d"><a class="idioma" href="/?lang=es" hreflang="es" lang="es">Español</a>
+<a class="entrar" href="https://app.signalreplicator.com/">Log in</a><a class="boton peq" href="https://app.signalreplicator.com/auth?modo=registro">Try it free</a>
+<details class="menu"><summary aria-label="Menu"><span></span></summary><ul><li><a href="#panel">The dashboard</a></li><li><a href="#limites">Your limits</a></li><li><a href="#precio">Pricing</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">Free X-Ray</a></li><li><a href="/custom-software.html">Custom software</a></li><li><a href="#preguntas">Questions</a></li>
+<li><a href="/?lang=es">Español</a></li></ul></details></div>
+</div></header>
+
+<main id="contenido">
+<section class="hero" id="top"><div class="ancho rejilla">
+<div class="hero-t">
+<h1><span>Your channel posts the signal.</span> <span>Your MetaTrader opens it.</span></h1>
+<p class="sub">Telegram signal copier for MT4 and MT5. It runs on our servers, with your lot size and your limits, even when your computer is off.</p>
+<p class="botones"><a class="boton" href="https://app.signalreplicator.com/auth?modo=registro">Try it free for 7 days</a><a class="boton linea" href="https://app.signalreplicator.com/demo">Look inside the dashboard</a></p>
+<p class="nota">You pay €0 today. Then it&#x27;s €35 a month, unless you cancel first.</p>
+</div>
+<div class="lector" data-pestanas>
+<p class="lector-t" id="lector-t">Pick how your channel writes</p>
+<div class="fichas" role="tablist" aria-labelledby="lector-t"><button type="button" role="tab" id="c-en" aria-controls="h-en" aria-selected="true">English</button><button type="button" role="tab" id="c-es" aria-controls="h-es" aria-selected="false" tabindex=-1>Spanish</button><button type="button" role="tab" id="c-fr" aria-controls="h-fr" aria-selected="false" tabindex=-1>French</button><button type="button" role="tab" id="c-de" aria-controls="h-de" aria-selected="false" tabindex=-1>German</button><button type="button" role="tab" id="c-pt" aria-controls="h-pt" aria-selected="false" tabindex=-1>Portuguese</button><button type="button" role="tab" id="c-gestion_en" aria-controls="h-gestion_en" aria-selected="false" tabindex=-1>Partial close</button><button type="button" role="tab" id="c-charla_en" aria-controls="h-charla_en" aria-selected="false" tabindex=-1>Just a comment</button><button type="button" role="tab" id="c-sin_sl" aria-controls="h-sin_sl" aria-selected="false" tabindex=-1>No stop loss</button></div>
+<div class="hojas"><div class="hoja" role="tabpanel" id="h-en" aria-labelledby="c-en">
+  <figure class="chat"><figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 2 9.5l7 3.3zM22 2l-8 20-3.6-8z"/></svg>Your signal channel</figcaption><p dir="auto">GOLD <mark class="dir">BUY</mark> NOW <mark class="ent">3614</mark><br><br>SL <mark class="sl">3605</mark><br>TP1 <mark class="tp">3620</mark><br>TP2 <mark class="tp">3626</mark></p></figure>
+  <div class="paso" aria-hidden="true"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg></div>
+  <div class="mt"><h3>Your MetaTrader</h3><ul class="ordenes"><li class="orden"><div><b>XAUUSD</b> <span class="buy">buy 0.01</span></div><div class="precios"><span class="ent">3614.2</span><i aria-hidden="true"></i><span class="tp">3620</span></div><div class="pie"><span>Stop <span class="sl">3605</span></span><span>Target 1</span></div></li><li class="orden"><div><b>XAUUSD</b> <span class="buy">buy 0.01</span></div><div class="precios"><span class="ent">3614.2</span><i aria-hidden="true"></i><span class="tp">3626</span></div><div class="pie"><span>Stop <span class="sl">3605</span></span><span>Target 2</span></div></li></ul><p class="riesgo">If the stop is hit you lose $18.40, 0.9% of a $2,000 account.</p></div>
+</div><div class="hoja" role="tabpanel" id="h-es" aria-labelledby="c-es" hidden>
+  <figure class="chat"><figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 2 9.5l7 3.3zM22 2l-8 20-3.6-8z"/></svg>Your signal channel</figcaption><p dir="auto">🟢 <mark class="dir">COMPRA</mark> ORO<br>Entrada: <mark class="ent">3614</mark><br>Stop loss: <mark class="sl">3605</mark><br>Objetivo 1: <mark class="tp">3620</mark><br>Objetivo 2: <mark class="tp">3626</mark></p></figure>
+  <div class="paso" aria-hidden="true"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg></div>
+  <div class="mt"><h3>Your MetaTrader</h3><ul class="ordenes"><li class="orden"><div><b>XAUUSD</b> <span class="buy">buy 0.01</span></div><div class="precios"><span class="ent">3614.2</span><i aria-hidden="true"></i><span class="tp">3620</span></div><div class="pie"><span>Stop <span class="sl">3605</span></span><span>Target 1</span></div></li><li class="orden"><div><b>XAUUSD</b> <span class="buy">buy 0.01</span></div><div class="precios"><span class="ent">3614.2</span><i aria-hidden="true"></i><span class="tp">3626</span></div><div class="pie"><span>Stop <span class="sl">3605</span></span><span>Target 2</span></div></li></ul><p class="riesgo">If the stop is hit you lose $18.40, 0.9% of a $2,000 account.</p></div>
+</div><div class="hoja" role="tabpanel" id="h-fr" aria-labelledby="c-fr" hidden>
+  <figure class="chat"><figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 2 9.5l7 3.3zM22 2l-8 20-3.6-8z"/></svg>Your signal channel</figcaption><p dir="auto">XAUUSD <mark class="dir">ACHAT</mark> <mark class="ent">3614</mark><br>Perte max : <mark class="sl">3605</mark><br>Objectif 1 : <mark class="tp">3620</mark><br>Objectif 2 : <mark class="tp">3626</mark></p></figure>
+  <div class="paso" aria-hidden="true"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg></div>
+  <div class="mt"><h3>Your MetaTrader</h3><ul class="ordenes"><li class="orden"><div><b>XAUUSD</b> <span class="buy">buy 0.01</span></div><div class="precios"><span class="ent">3614.2</span><i aria-hidden="true"></i><span class="tp">3620</span></div><div class="pie"><span>Stop <span class="sl">3605</span></span><span>Target 1</span></div></li><li class="orden"><div><b>XAUUSD</b> <span class="buy">buy 0.01</span></div><div class="precios"><span class="ent">3614.2</span><i aria-hidden="true"></i><span class="tp">3626</span></div><div class="pie"><span>Stop <span class="sl">3605</span></span><span>Target 2</span></div></li></ul><p class="riesgo">If the stop is hit you lose $18.40, 0.9% of a $2,000 account.</p></div>
+</div><div class="hoja" role="tabpanel" id="h-de" aria-labelledby="c-de" hidden>
+  <figure class="chat"><figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 2 9.5l7 3.3zM22 2l-8 20-3.6-8z"/></svg>Your signal channel</figcaption><p dir="auto">XAUUSD <mark class="dir">Verkaufen</mark><br>Einstieg: <mark class="ent">3614</mark><br>Stopp: <mark class="sl">3623</mark><br>Ziel 1: <mark class="tp">3608</mark><br>Ziel 2: <mark class="tp">3602</mark></p></figure>
+  <div class="paso" aria-hidden="true"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg></div>
+  <div class="mt"><h3>Your MetaTrader</h3><ul class="ordenes"><li class="orden"><div><b>XAUUSD</b> <span class="sell">sell 0.01</span></div><div class="precios"><span class="ent">3614</span><i aria-hidden="true"></i><span class="tp">3608</span></div><div class="pie"><span>Stop <span class="sl">3623</span></span><span>Target 1</span></div></li><li class="orden"><div><b>XAUUSD</b> <span class="sell">sell 0.01</span></div><div class="precios"><span class="ent">3614</span><i aria-hidden="true"></i><span class="tp">3602</span></div><div class="pie"><span>Stop <span class="sl">3623</span></span><span>Target 2</span></div></li></ul><p class="riesgo">If the stop is hit you lose $18.00, 0.9% of a $2,000 account.</p></div>
+</div><div class="hoja" role="tabpanel" id="h-pt" aria-labelledby="c-pt" hidden>
+  <figure class="chat"><figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 2 9.5l7 3.3zM22 2l-8 20-3.6-8z"/></svg>Your signal channel</figcaption><p dir="auto"><mark class="dir">VENDA</mark> XAUUSD <mark class="ent">3614</mark><br>Perda: <mark class="sl">3623</mark><br>Alvo 1: <mark class="tp">3608</mark><br>Alvo 2: <mark class="tp">3602</mark></p></figure>
+  <div class="paso" aria-hidden="true"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg></div>
+  <div class="mt"><h3>Your MetaTrader</h3><ul class="ordenes"><li class="orden"><div><b>XAUUSD</b> <span class="sell">sell 0.01</span></div><div class="precios"><span class="ent">3614</span><i aria-hidden="true"></i><span class="tp">3608</span></div><div class="pie"><span>Stop <span class="sl">3623</span></span><span>Target 1</span></div></li><li class="orden"><div><b>XAUUSD</b> <span class="sell">sell 0.01</span></div><div class="precios"><span class="ent">3614</span><i aria-hidden="true"></i><span class="tp">3602</span></div><div class="pie"><span>Stop <span class="sl">3623</span></span><span>Target 2</span></div></li></ul><p class="riesgo">If the stop is hit you lose $18.00, 0.9% of a $2,000 account.</p></div>
+</div><div class="hoja" role="tabpanel" id="h-gestion_en" aria-labelledby="c-gestion_en" hidden>
+  <figure class="chat"><figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 2 9.5l7 3.3zM22 2l-8 20-3.6-8z"/></svg>Your signal channel</figcaption><p dir="auto">TP1 ✅ Close half and move SL to entry</p></figure>
+  <div class="paso" aria-hidden="true"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg></div>
+  <div class="mt"><h3>Your MetaTrader</h3><ul class="hace"><li>Closes half of what is open from that signal</li><li>Moves the stop on the rest to your entry price</li></ul></div>
+</div><div class="hoja" role="tabpanel" id="h-charla_en" aria-labelledby="c-charla_en" hidden>
+  <figure class="chat"><figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 2 9.5l7 3.3zM22 2l-8 20-3.6-8z"/></svg>Your signal channel</figcaption><p dir="auto">Gold looks strong today, I like 3600 as support 👀</p></figure>
+  <div class="paso" aria-hidden="true"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg></div>
+  <div class="mt"><h3>Your MetaTrader</h3><div class="nada"><b>Opens nothing.</b><p>It&#x27;s a comment, not an order.</p></div></div>
+</div><div class="hoja" role="tabpanel" id="h-sin_sl" aria-labelledby="c-sin_sl" hidden>
+  <figure class="chat"><figcaption><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 2 9.5l7 3.3zM22 2l-8 20-3.6-8z"/></svg>Your signal channel</figcaption><p dir="auto">GOLD <mark class="dir">BUY</mark> NOW <mark class="ent">3614</mark><br>TP1 <mark class="tp">3620</mark><br>TP2 <mark class="tp">3626</mark></p></figure>
+  <div class="paso" aria-hidden="true"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg></div>
+  <div class="mt"><h3>Your MetaTrader</h3><div class="nada"><b>Opens nothing.</b><p>You asked for a mandatory stop loss and this signal has none. You get a notice with the reason.</p></div></div>
+</div></div>
+<p class="lector-pie">Example with made-up prices and 0.01 lots per target. The result is what our engine gives for each message. In your dashboard you can paste one from your channel and see what it would do, without opening anything.</p>
+</div>
+</div></section>
+
+<section class="sec" id="panel"><div class="ancho">
+<div class="titular"><h2>This is what you see when you log in</h2><div><p>It&#x27;s the real dashboard with sample data. Open it now and look around, no sign-up needed.</p><a class="boton tinta" href="https://app.signalreplicator.com/demo">Open the demo</a></div></div>
+<div class="vistas" data-pestanas><div class="indice" role="tablist" aria-label="This is what you see when you log in"><button type="button" role="tab" id="v-resumen" aria-controls="p-resumen" aria-selected="true"><b>Overview</b><span>Your balance, what&#x27;s open, and one button to close it all.</span></button><button type="button" role="tab" id="v-senales" aria-controls="p-senales" aria-selected="false" tabindex=-1><b>Signals</b><span>What was copied, what wasn&#x27;t, and the reason for each one.</span></button><button type="button" role="tab" id="v-calendario" aria-controls="p-calendario" aria-selected="false" tabindex=-1><b>Calendar</b><span>What you made and what you lost, day by day.</span></button><button type="button" role="tab" id="v-canales" aria-controls="p-canales" aria-selected="false" tabindex=-1><b>Channels</b><span>Every channel has its own lot size and its own limits.</span></button></div><div class="marco"><div class="vista" role="tabpanel" id="p-resumen" aria-labelledby="v-resumen">
+<img class="v-pc" src="/assets/portada/en-resumen-pc.webp" width="1440" height="900" loading="lazy" decoding="async" alt="“Overview” screen of the SignalReplicator dashboard with sample data">
+<img class="v-mv" src="/assets/portada/en-resumen-mv.webp" width="390" height="800" loading="lazy" decoding="async" alt="“Overview” screen of the SignalReplicator dashboard with sample data">
+</div><div class="vista" role="tabpanel" id="p-senales" aria-labelledby="v-senales" hidden>
+<img class="v-pc" src="/assets/portada/en-senales-pc.webp" width="1440" height="900" loading="lazy" decoding="async" alt="“Signals” screen of the SignalReplicator dashboard with sample data">
+<img class="v-mv" src="/assets/portada/en-senales-mv.webp" width="390" height="800" loading="lazy" decoding="async" alt="“Signals” screen of the SignalReplicator dashboard with sample data">
+</div><div class="vista" role="tabpanel" id="p-calendario" aria-labelledby="v-calendario" hidden>
+<img class="v-pc" src="/assets/portada/en-calendario-pc.webp" width="1440" height="900" loading="lazy" decoding="async" alt="“Calendar” screen of the SignalReplicator dashboard with sample data">
+<img class="v-mv" src="/assets/portada/en-calendario-mv.webp" width="390" height="800" loading="lazy" decoding="async" alt="“Calendar” screen of the SignalReplicator dashboard with sample data">
+</div><div class="vista" role="tabpanel" id="p-canales" aria-labelledby="v-canales" hidden>
+<img class="v-pc" src="/assets/portada/en-canales-pc.webp" width="1440" height="900" loading="lazy" decoding="async" alt="“Channels” screen of the SignalReplicator dashboard with sample data">
+<img class="v-mv" src="/assets/portada/en-canales-mv.webp" width="390" height="800" loading="lazy" decoding="async" alt="“Channels” screen of the SignalReplicator dashboard with sample data">
+</div></div></div>
+</div></section>
+
+<section class="sec niebla" id="limites"><div class="ancho">
+<div class="titular"><h2>Your limits come before the signal</h2><div><p>If a signal breaks them, it isn&#x27;t opened and we tell you why. In your account they all start switched off: you turn on the ones you want, channel by channel.</p></div></div>
+<div class="prueba" data-prueba="{&quot;si&quot;: &quot;Copied&quot;, &quot;no&quot;: &quot;Not copied&quot;, &quot;m&quot;: {&quot;sl&quot;: &quot;It has no stop loss&quot;, &quot;hora&quot;: &quot;Outside your hours&quot;, &quot;spread&quot;: &quot;Spread of 62 points&quot;, &quot;simbolo&quot;: &quot;Not on your list&quot;, &quot;riesgo&quot;: &quot;Risks 7%&quot;, &quot;dia&quot;: &quot;3 already today&quot;}}">
+<div><h3>Turn on a limit and see what changes</h3><ul class="sw"><li><button type="button" role="switch" aria-checked="true" data-lim="sl">
+<span><b>Mandatory stop loss</b><small>No stop, no entry</small></span><i aria-hidden="true"></i></button></li><li><button type="button" role="switch" aria-checked="false" data-lim="hora">
+<span><b>Trading hours</b><small>8:00 to 22:00</small></span><i aria-hidden="true"></i></button></li><li><button type="button" role="switch" aria-checked="false" data-lim="spread">
+<span><b>Maximum spread</b><small>30 points</small></span><i aria-hidden="true"></i></button></li><li><button type="button" role="switch" aria-checked="false" data-lim="simbolo">
+<span><b>Only these symbols</b><small>XAUUSD</small></span><i aria-hidden="true"></i></button></li><li><button type="button" role="switch" aria-checked="false" data-lim="riesgo">
+<span><b>Risk per signal</b><small>5% of the account</small></span><i aria-hidden="true"></i></button></li><li><button type="button" role="switch" aria-checked="false" data-lim="dia">
+<span><b>Trades per day</b><small>3 at most</small></span><i aria-hidden="true"></i></button></li></ul></div>
+<div class="dia"><h3>One day&#x27;s signals</h3><ol aria-live="polite"><li data-falla=""><time>08:12</time><span class="que"><b>XAUUSD</b> <span class="buy">buy</span></span><span class="est"><b>Copied</b><small></small></span></li><li data-falla="sl" class=no><time>09:40</time><span class="que"><b>XAUUSD</b> <span class="sell">sell</span></span><span class="est"><b>Not copied</b><small>It has no stop loss</small></span></li><li data-falla="spread"><time>13:30</time><span class="que"><b>XAUUSD</b> <span class="buy">buy</span></span><span class="est"><b>Copied</b><small></small></span></li><li data-falla="simbolo riesgo"><time>15:05</time><span class="que"><b>BTCUSD</b> <span class="buy">buy</span></span><span class="est"><b>Copied</b><small></small></span></li><li data-falla="simbolo"><time>16:20</time><span class="que"><b>GBPUSD</b> <span class="sell">sell</span></span><span class="est"><b>Copied</b><small></small></span></li><li data-falla=""><time>18:02</time><span class="que"><b>XAUUSD</b> <span class="sell">sell</span></span><span class="est"><b>Copied</b><small></small></span></li><li data-falla="hora"><time>23:48</time><span class="que"><b>XAUUSD</b> <span class="buy">buy</span></span><span class="est"><b>Copied</b><small></small></span></li></ol></div>
+</div><p class="mas">You also get maximum daily loss, maximum lot per signal, open positions at once, a pause after several losses in a row, minimum balance and a closing time. Signals made up for the example.</p>
+</div></section>
+
+<section class="sec" id="como"><div class="ancho">
+<h2>Set up in a few minutes</h2>
+<ol class="pasos"><li><h3>Create your account</h3><p>With your email. You add a card or PayPal and nothing is charged today.</p></li><li><h3>Connect your Telegram</h3><p>Your number and the code you receive, like on a new phone.</p></li><li><h3>Choose the channel</h3><p>Tick the ones you want to copy and set your lot size.</p></li><li><h3>Connect your broker</h3><p>Pick your server and type your account number and password.</p></li></ol>
+</div></section>
+
+<section class="sec raya"><div class="ancho">
+<h2>What we don&#x27;t do</h2>
+<div class="tres"><div><h3>We don&#x27;t read images</h3><p>If your channel posts the signal as a screenshot, we can&#x27;t see it. We read text.</p></div><div><h3>We don&#x27;t open what your broker rejects</h3><p>Not enough margin, market closed or an impossible stop: the order doesn&#x27;t get in. We tell you the reason.</p></div><div><h3>We don&#x27;t promise profit</h3><p>We copy the signal as it arrives. What you make or lose depends on the channel you choose.</p></div></div>
+<div class="numero lados"><div><h3>Why we ask for your Telegram number</h3><p>Reading your channels means signing in, just like on a new phone. You can check all of this yourself:</p></div><ul><li>The session shows up in your Telegram as “SignalReplicator”, under Settings, Devices.</li><li>You close it whenever you like, from your own Telegram. At that moment we stop reading.</li><li>It only reads the channels you choose. It never writes or posts anything from your account.</li><li>If you have two-step verification, that password goes straight to Telegram and isn&#x27;t stored.</li><li>Rather not use your number? Open another Telegram account just for this.</li></ul></div>
+</div></section>
+
+<section class="xray"><div class="ancho"><h2>Does your channel really win?</h2><div><p>Look before you copy it. X-Ray takes the last 30 days of a public channel and measures every signal against the real price. It&#x27;s free, with no sign-up.</p>
+<a class="boton tinta" href="https://xray.signalreplicator.com/">Analyse a channel</a></div></div></section>
+
+<section class="sec precio" id="precio"><div class="ancho lados">
+<div><h2>One plan, everything included</h2><p class="cifra"><b>€35</b> a month</p><p>The first 7 days are not charged.</p>
+<p class="botones"><a class="boton" href="https://app.signalreplicator.com/auth?modo=registro">Try it free for 7 days</a></p></div>
+<div><ul class="incluye"><li>MetaTrader 4 and 5, with any broker</li><li>Several channels at once, each with its own settings</li><li>Runs 24 hours a day on servers in the European Union</li><li>Telegram notices when it opens, when it closes and if something fails</li><li>The connection to your broker, with no other sign-up</li><li>No lock-in: cancel from your account</li></ul>
+<div class="duenos"><h3>Is the channel yours?</h3><p>Earn a share of what each member pays, or have your own copier under your brand.</p><p><a href="/partners.html">Channel programme</a><a href="/custom-software.html">Copier with your brand</a></p></div></div>
+</div></section>
+
+<section class="sec" id="preguntas"><div class="ancho lados">
+<div class="fijo"><h2>Questions</h2><a class="boton telegram" href="https://t.me/SignalReplicatorSupport_bot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 2 9.5l7 3.3zM22 2l-8 20-3.6-8z"/></svg>Something else? Ask us on Telegram</a></div>
+<div class="faq"><details><summary>Does it work with my broker?</summary><p>Yes, with any broker that uses MetaTrader 4 or MetaTrader 5.</p></details><details><summary>Do I have to leave my computer on?</summary><p>No. It runs on our servers 24 hours a day. You log in from the browser, on Mac, Windows or your phone, and install nothing.</p></details><details><summary>What if my channel writes in an odd way?</summary><p>The reader knows the usual formats in five languages: Spanish, English, French, German and Portuguese. If yours gets past it, write to us: adding it is our job.</p></details><details><summary>Who keeps my broker password?</summary><p>You type it once in your dashboard, it travels encrypted and MetaApi, the service that keeps your account connected, stores it encrypted. We don't store it. It's for trading, not for taking money out: brokers use a different password for withdrawals.</p></details><details><summary>Do I need a card to try it?</summary><p>Yes, a card or PayPal, but nothing is charged today. If you cancel before the 7 days end, you pay nothing.</p></details><details><summary>What happens when the 7 days end?</summary><p>If you haven't cancelled, your subscription starts and copying carries on. If you cancelled, it stops, nothing is charged and your settings are kept in case you come back.</p></details><details><summary>What if I cancel mid-month?</summary><p>You keep the service until the month you already paid for ends. We don't refund the part that's left.</p></details><details><summary>What if your server goes down?</summary><p>If it stops because of us, we make up for it with free days. The status is always public, with no account needed, at <a href="https://status.signalreplicator.com">status.signalreplicator.com</a>.</p></details><details><summary>Will you recommend channels to me?</summary><p>No. We don't sell signals or recommend channels. To see how one has been doing, use <a href="https://xray.signalreplicator.com/">X-Ray</a>.</p></details></div>
+</div></section>
+
+<section class="fin"><div class="ancho"><h2>The next signal, without you watching.</h2><a class="boton" href="https://app.signalreplicator.com/auth?modo=registro">Try it free for 7 days</a></div></section>
+</main>
+
+<footer class="pie"><div class="ancho">
+<div class="pie-c"><a class="logo" href="/en.html"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a><div><h2>Product</h2><ul><li><a href="https://app.signalreplicator.com/demo" target="_blank" rel="noopener">Dashboard demo</a></li><li><a href="#precio">Pricing</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">Channel X-Ray</a></li><li><a href="/calculadora.html">What being late costs</a></li><li><a href="https://status.signalreplicator.com" target="_blank" rel="noopener">Service status</a></li></ul></div><div><h2>Guides</h2><ul><li><a href="/how-to-copy-telegram-signals-to-metatrader.html">How to copy signals</a></li><li><a href="/comparison.html">Copier comparison</a></li><li><a href="/cornix-alternative-mt4-mt5.html">Cornix for MT4 and MT5</a></li><li><a href="/telegramfxcopier-alternative.html">TelegramFxCopier alternative</a></li><li><a href="/trade2sync-alternative.html">Trade2Sync alternative</a></li></ul></div><div><h2>Channels</h2><ul><li><a href="/partners.html">Channel programme</a></li><li><a href="/custom-software.html">Custom software</a></li></ul></div><div><h2>Legal</h2><ul><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refunds.html">Refunds</a></li><li><a href="https://www.trustpilot.com/evaluate/signalreplicator.com" target="_blank" rel="noopener">Leave a review</a></li></ul></div></div>
+<p>CFD trading carries a risk of loss. Signals are published by third parties and are informational: SignalReplicator doesn&#x27;t create them, doesn&#x27;t analyse the market and is not a financial adviser.</p><p>© 2026 SignalReplicator · Sergio García Santos</p>
+</div></footer>
+<script>(function(){
+  // Pestañas: clic y flechas. Sirve para el ejemplo de arriba y para las pantallas del panel.
+  document.querySelectorAll("[data-pestanas]").forEach(function(caja){
+    var b=[].slice.call(caja.querySelectorAll("[role=tab]"));
+    function abre(i,foco){
+      b.forEach(function(x,j){
+        var on=i===j,h=document.getElementById(x.getAttribute("aria-controls"));
+        x.setAttribute("aria-selected",on?"true":"false");x.tabIndex=on?0:-1;h.hidden=!on;
+        h.classList.toggle("entra",on);
+      });
+      if(foco)b[i].focus({preventScroll:true});
+      var l=b[i].parentNode;
+      if(l.scrollWidth>l.clientWidth)l.scrollTo({left:b[i].offsetLeft-l.offsetLeft-20,behavior:"smooth"});
+    }
+    b.forEach(function(x,i){
+      x.addEventListener("click",function(){abre(i)});
+      x.addEventListener("keydown",function(ev){
+        var d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[ev.key];
+        if(d){ev.preventDefault();abre((i+d+b.length)%b.length,true)}
+      });
+    });
+  });
+  // Los límites: cada señal pasa por los que estén encendidos, en orden, como en el motor.
+  var pr=document.querySelector("[data-prueba]");
+  if(pr){
+    var tx=JSON.parse(pr.getAttribute("data-prueba")),sw=[].slice.call(pr.querySelectorAll("[role=switch]"));
+    var pinta=function(){
+      var on={},n=0;sw.forEach(function(x){if(x.getAttribute("aria-checked")==="true")on[x.dataset.lim]=1});
+      pr.querySelectorAll("li[data-falla]").forEach(function(li){
+        var por=li.dataset.falla.split(" ").filter(function(k){return on[k]})[0];
+        if(!por&&on.dia&&n>=3)por="dia";
+        if(!por)n++;
+        li.className=por?"no":"";
+        li.querySelector(".est b").textContent=por?tx.no:tx.si;
+        li.querySelector(".est small").textContent=por?tx.m[por]:"";
+      });
+    };
+    sw.forEach(function(x){x.addEventListener("click",function(){
+      x.setAttribute("aria-checked",x.getAttribute("aria-checked")==="true"?"false":"true");pinta();
+    })});
+  }
+  // El menú del móvil se cierra al elegir y al tocar fuera.
+  var m=document.querySelector(".menu");
+  document.addEventListener("click",function(ev){
+    if(m&&m.open&&(!m.contains(ev.target)||ev.target.closest("a")))m.open=false;
+  });
+})();
+</script>
 </body>
 </html>

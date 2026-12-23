@@ -73,8 +73,8 @@
       "They are in the European Union, with daily encrypted backups. If the service goes down because of us, you are compensated with free days of service.",
     "Hay una página de estado pública en status.signalreplicator.com, abierta a cualquiera y sin necesidad de tener cuenta. Ahí se ve si el servicio está en marcha.":
       "There is a public status page at status.signalreplicator.com, open to anyone and with no account needed. It shows whether the service is running.",
-    "La versión Cloud corre en nuestros servidores, 24 horas al día. Apagas el portátil, cierras la tapa, te vas de viaje — y tus señales se siguen ejecutando.":
-      "The Cloud version runs on our servers, 24 hours a day. Shut the laptop, close the lid, go away — and your signals keep being copied.",
+    "Todo corre en nuestros servidores, 24 horas al día. Apagas el portátil, cierras la tapa, te vas de viaje y tus señales se siguen ejecutando.":
+      "Everything runs on our servers, 24 hours a day. Shut the laptop, close the lid, go away, and your signals keep being copied.",
     "La versión de escritorio es sólo MetaTrader 5, porque el asesor experto está escrito en MQL5. Si tu cuenta es de MT4, el plan que necesitas es el Cloud.":
       "The desktop version is MetaTrader 5 only, because the expert advisor is written in MQL5. If your account is MT4, the Cloud plan is the one you need.",
     "El parser lee texto. Si un canal manda la señal en una captura o un sticker, no la vemos. Te avisamos para que la pongas en texto o la ejecutes tú.":
@@ -115,8 +115,8 @@
       "Executes on MT4 and MT5 with any broker.",
     "Estas son las razones reales por las que merece la pena, y cada una se puede comprobar.":
       "These are the real reasons it is worth it, and every one of them can be checked.",
-    "Desde €23/mes con 7 días gratis. Sin permanencia, sin letra pequeña, cancelas cuando quieras.":
-      "From €23/month with 7 days free. No lock-in, no small print, cancel whenever you like.",
+    "35 € al mes, todo incluido, y los 7 primeros días gratis. Sin permanencia: cancelas cuando quieras.":
+      "€35 a month, everything included, and the first 7 days are free. No lock-in: cancel whenever you like.",
     "MetaTrader 4 y 5 · Cualquier broker · Desde el navegador, sin instalar nada":
       "MetaTrader 4 and 5 · Any broker · From your browser, nothing to install",
     "La versión de escritorio corre en tu ordenador con MetaTrader 5 abierto. Sólo Windows.":
@@ -133,8 +133,8 @@
       "Symbol, direction, entry, SL and targets. If something isn't clear, nothing is traded: it's logged in your dashboard.",
     "Lo leemos. Lo validamos. Lo registramos.":
       "We read it. We validate it. We log it.",
-    "Todo se empaqueta en un archivo que tu MT5 lee al instante.":
-      "It is all packed into a file your MT5 reads instantly.",
+    "Se aplican tu lote y los límites que tengas puestos. Si la señal los incumple, no se abre y te avisamos con el motivo.":
+      "Your lot size and the limits you have set are applied. If the signal breaks them, nothing opens and we tell you why.",
     "La señal aparece en tu grupo y la detectamos al instante.":
       "The signal appears in your group and we pick it up instantly.",
     "7 días gratis. Cancela cuando quieras, sin permanencia.":
@@ -151,8 +151,8 @@
       "How do I know the service is running right now?",
     "Trading automatizado · Sin código · Sin esfuerzo":
       "Automated trading · No code · No effort",
-    "¿Y si no quieres tener el ordenador encendido?":
-      "And if you don't want to leave your computer on?",
+    "Funciona aunque apagues el ordenador":
+      "It keeps running with your computer off",
     "La app se abre automáticamente al terminar ✓":
       "The app opens by itself when it finishes ✓",
     "Sigue el asistente de instalación (3 pasos)": "Follow the installer (3 steps)",
@@ -175,7 +175,9 @@
     "Funciona con el ordenador apagado": "Works with your computer switched off",
     "Panel web, también desde el móvil": "Web panel, also from your phone",
     "¿Prefieres tenerlo en tu equipo?": "Would you rather run it on your own machine?",
-    "La orden está lista. Impecable.": "The order is ready. Flawless.",
+    "Tus reglas van antes que la orden.": "Your rules come before the order.",
+    "Fase 03 · Tus límites": "Step 03 · Your limits",
+    "orden · XAUUSD": "order · XAUUSD",
     "Parser probado en cinco idiomas": "Parser proven in five languages",
     "¿Funciona con cualquier broker?": "Does it work with any broker?",
     "Ejecutado. Tú no tocaste nada.": "Executed. You did not touch a thing.",
@@ -267,7 +269,7 @@
     "Broker": "Broker",
     "eligen": "choose us",
     "Cloud": "Cloud",
-    "Nuevo": "New",
+    "En la nube": "In the cloud",
     "/mes": "/month",
     "FAQ": "FAQ",
     "Hoy": "Today",
