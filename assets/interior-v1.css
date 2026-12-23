@@ -66,6 +66,6 @@ body.embed .cab,body.embed .pie{display:none}
 .cab .menu ul{position:absolute;right:0;top:56px;width:min(300px,calc(100vw - 40px));background:#fff;border-radius:16px;padding:10px;box-shadow:0 18px 50px rgba(3,24,15,.35)}
 .cab .menu li a{display:flex;align-items:center;min-height:48px;padding:0 14px;color:#0B1613;font-weight:500;border-radius:10px}.cab .menu li a:hover{background:#EDF3F0}
 .pie-c{grid-template-columns:1fr 1fr 1fr}}
-@media (max-width:640px){.cab .ancho,.pie .ancho,.container{padding-left:20px;padding-right:20px}.cab .ancho{gap:8px;padding-right:10px}.cab-d{gap:2px}.cab .boton{padding:8px 14px}
+@media (max-width:640px){.cab .ancho,.pie .ancho,.container{padding-left:20px;padding-right:20px}.cab .ancho{gap:8px;padding-right:10px}.cab-d{gap:2px}.cab .boton{padding:8px 11px;font-size:.9rem;margin-left:0}.menu .m-entrar a{font-weight:700}
 .entrada{padding:36px 0 40px;margin-bottom:36px}.pie-c{grid-template-columns:1fr 1fr}.pie-c .logo{grid-column:1/-1}.pie li a{padding:10px 0}.container .cta{padding:36px 20px}}
 @media (max-width:380px){.cab .boton{display:none}}
