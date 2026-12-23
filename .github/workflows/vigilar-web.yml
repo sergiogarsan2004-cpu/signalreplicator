@@ -35,18 +35,24 @@ jobs:
               fallos=1
             fi
           done
-          if grep -l "fonts.googleapis.com/css\|fonts.gstatic.com" *.html | grep -v "^index.html$"; then
+          if grep -l "fonts.googleapis.com/css\|fonts.gstatic.com" *.html; then
             echo "::error::Hay páginas pidiendo la fuente a Google Fonts. Usar /assets/fonts/inter-latin.woff2."
             fallos=1
           fi
-          if ! grep -q "sr-trad" index.html; then
-            echo "::error file=index.html::Falta el tapado de idioma (clase sr-trad). Se ha reexportado index.html desde Base44: volver a añadirlo."
+          for f in index.html en.html; do
+            if ! grep -q "GENERADO por cloud/portada/generar.py" "$f"; then
+              echo "::error file=$f::La portada no es la generada. Se ha pisado a mano o desde Base44: volver a escribirla con cloud/portada/generar.py."
+              fallos=1
+            fi
+          done
+          if ! grep -q "navigator.languages" index.html; then
+            echo "::error file=index.html::La portada ya no elige el idioma por el navegador."
             fallos=1
           fi
-          if ! grep -q "navigator.languages" assets/idiomas.js; then
-            echo "::error file=assets/idiomas.js::idiomas.js ya no elige el idioma por el navegador."
-            fallos=1
-          fi
+          # Toda imagen, hoja o guion que pida una página tiene que estar en el repo.
+          for r in $(grep -oh '\(src\|href\|content\)="\(https://signalreplicator.com\)\?/assets/[^"?]*' *.html | sed 's/.*\/assets/assets/' | sort -u); do
+            [ -f "$r" ] || { echo "::error::Falta $r y alguna página lo pide."; fallos=1; }
+          done
           exit $fallos
 
       - name: Esperar a que GitHub Pages publique este cambio
@@ -89,7 +95,7 @@ jobs:
           (async () => {
             const b = await puppeteer.launch({ args: ['--no-sandbox'] });
             let mal = 0;
-            for (const [lang, espera] of [['en-US', /Your Telegram/], ['es-ES', /Tu grupo de Telegram/]]) {
+            for (const [lang, espera] of [['en-US', /Your channel/], ['es-ES', /Tu canal manda/]]) {
               const p = await b.newPage();
               await p.setExtraHTTPHeaders({ 'Accept-Language': lang });
               await p.evaluateOnNewDocument(l => {

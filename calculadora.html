@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>¿Cuánto te cuesta entrar tarde a una señal? — Calculadora | SignalReplicator</title>
+<title>¿Cuánto te cuesta entrar tarde a una señal? Calculadora — SignalReplicator</title>
 <meta name="description" content="Pon la hora a la que tu canal publicó la señal y te decimos el precio real que había y el que había un minuto después. Con datos de mercado, sin registro.">
 <link rel="icon" href="favicon.ico">
 <link rel="canonical" href="https://signalreplicator.com/calculadora.html">
@@ -25,17 +25,10 @@
 body{background:var(--bg);color:var(--body);font-family:'Inter',-apple-system,system-ui,sans-serif;
      line-height:1.65;-webkit-font-smoothing:antialiased}
 .wrap{max-width:640px;margin:0 auto;padding:0 22px}
-nav{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
 /* Incrustada dentro de un artículo (?embed=1): sobra su propia barra —ocupa
    sitio y su «Volver» metería la web dentro de sí misma— y sobra el margen
    inferior, porque la altura la fija el artículo. */
-body.embed nav{display:none}
 body.embed .wrap{padding-top:26px}
-body.embed footer,body.embed .pie-legal{display:none}
-.logo{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;color:var(--ink);text-decoration:none}
-.logo .mark{width:28px;height:28px;background:var(--green);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#0B0D12}
-.logo b{color:var(--green-l)}
-nav a.volver{color:var(--muted);text-decoration:none;font-size:14px}
 
 h1{font-size:clamp(27px,6.5vw,40px);font-weight:800;letter-spacing:-1.4px;color:var(--ink);
    line-height:1.14;margin:46px 0 12px;text-align:center}
@@ -87,20 +80,31 @@ details[open] summary::after{content:"−"}
 details p{font-size:14.5px;margin-top:12px}
 details strong{color:var(--ink)}
 .aviso{font-size:12.5px;color:var(--faint);text-align:center;margin:26px 0 50px}
-footer{border-top:1px solid var(--border);padding:28px 22px;text-align:center;color:var(--faint);font-size:13px}
-footer a{color:var(--muted);text-decoration:none;margin:0 8px}
 </style>
+<link rel="stylesheet" href="/assets/interior-v1.css">
 <script src="/assets/socio.js" defer></script>
+<meta name="theme-color" content="#08261D">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SignalReplicator">
+<meta property="og:url" content="https://signalreplicator.com/calculadora.html">
+<meta property="og:title" content="¿Cuánto te cuesta entrar tarde a una señal? Calculadora">
+<meta property="og:description" content="Pon la hora a la que tu canal publicó la señal y te decimos el precio real que había y el que había un minuto después. Con datos de mercado, sin registro.">
+<meta property="og:image" content="https://signalreplicator.com/assets/og/calculadora.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
-
-<nav>
-  <a href="/" class="logo">
-    <span class="mark"><svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px"><path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12z"/></svg></span>
-    <span>Signal<b>Replicator</b></span>
-  </a>
-  <a href="/" class="volver">Volver</a>
-</nav>
+<body class="oscura">
+<!-- cabecera -->
+<header class="cab"><div class="ancho">
+<a class="logo" href="/"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a>
+<nav class="nav" aria-label="Menú"><ul><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li></ul></nav>
+<div class="cab-d"><a class="idioma" href="/en.html?lang=en" hreflang="en" lang="en">English</a>
+<a class="entrar" href="https://app.signalreplicator.com/">Entrar</a><a class="boton peq" href="https://app.signalreplicator.com/auth?modo=registro">Probar gratis</a>
+<details class="menu"><summary aria-label="Menú"><span></span></summary><ul><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li>
+<li><a href="/en.html?lang=en">English</a></li></ul></details></div>
+</div></header>
+<!-- /cabecera -->
 
 <div class="wrap">
 
@@ -118,7 +122,7 @@ footer a{color:var(--muted);text-decoration:none;margin:0 8px}
     <div class="titulo">¿Qué operas?</div>
     <div class="opciones" id="inst">
       <div class="op on" data-s="XAUUSD" data-c="100"    data-d="2" data-u="$"><span class="emo">🥇</span><span class="nom">Oro</span></div>
-      <div class="op"    data-s="EURUSD" data-c="100000" data-d="5" data-u=""><span class="emo">💱</span><span class="nom">EUR/USD</span></div>
+      <div class="op"    data-s="EURUSD" data-c="100000" data-d="5" data-u=""><span class="emo">💶</span><span class="nom">EUR/USD</span></div>
       <div class="op"    data-s="US30"   data-c="1"      data-d="1" data-u="pts"><span class="emo">📈</span><span class="nom">US30</span></div>
     </div>
   </div>
@@ -172,15 +176,12 @@ footer a{color:var(--muted);text-decoration:none;margin:0 8px}
 
 </div>
 
-<footer>
-  <p>
-    <a href="/">Inicio</a> ·
-    <a href="/comparativa.html">Comparativa de copiadores</a> ·
-    <a href="/terminos.html">Términos</a> ·
-    <a href="/privacidad.html">Privacidad</a>
-  </p>
-  <p style="margin-top:8px">© 2026 SignalReplicator · El trading de CFDs conlleva riesgo de pérdida.</p>
-</footer>
+<!-- pie -->
+<footer class="pie"><div class="ancho">
+<div class="pie-c"><a class="logo" href="/"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a><div><h2>Producto</h2><ul><li><a href="https://app.signalreplicator.com/demo" target="_blank" rel="noopener">Demo del panel</a></li><li><a href="/#precio">Precio</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray de canales</a></li><li><a href="/calculadora.html">Lo que cuesta llegar tarde</a></li><li><a href="https://status.signalreplicator.com" target="_blank" rel="noopener">Estado del servicio</a></li></ul></div><div><h2>Guías</h2><ul><li><a href="/copiar-senales-telegram-metatrader.html">Cómo copiar señales</a></li><li><a href="/comparativa.html">Comparativa de copiadores</a></li><li><a href="/mejor-copiador-senales-telegram.html">Cuál elegir</a></li><li><a href="/alternativa-cornix-mt4-mt5.html">Cornix para MT4 y MT5</a></li><li><a href="/alternativa-telegramfxcopier.html">Alternativa a TelegramFxCopier</a></li><li><a href="/alternativa-trade2sync.html">Alternativa a Trade2Sync</a></li></ul></div><div><h2>Canales</h2><ul><li><a href="/afiliados.html">Programa para canales</a></li><li><a href="/a-medida.html">Software a medida</a></li></ul></div><div><h2>Legal</h2><ul><li><a href="/terminos.html">Términos</a></li><li><a href="/privacidad.html">Privacidad</a></li><li><a href="/reembolso.html">Reembolso</a></li><li><a href="https://es.trustpilot.com/evaluate/signalreplicator.com" target="_blank" rel="noopener">Deja tu opinión</a></li></ul></div></div>
+<p>El trading de CFD conlleva riesgo de pérdida. Las señales las publican terceros y son informativas: SignalReplicator no las genera, no analiza el mercado y no es un asesor financiero.</p><p>© 2026 SignalReplicator · Sergio García Santos</p>
+</div></footer>
+<!-- /pie -->
 
 <script>
 (function(){

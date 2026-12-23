@@ -19,12 +19,6 @@
 }
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--body);font-family:'Inter',-apple-system,system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 6%;height:68px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.85);border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}
-.nav-logo{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;letter-spacing:-.3px;text-decoration:none;color:var(--ink)}
-.nav-logo .mark{width:30px;height:30px;background:var(--green);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
-.nav-logo b{color:var(--green);font-weight:700}
-.nav-back{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s}
-.nav-back:hover{color:var(--green)}
 .container{max-width:740px;margin:0 auto;padding:132px 6% 96px}
 h1{font-size:clamp(30px,4.5vw,44px);font-weight:800;letter-spacing:-1.2px;color:var(--ink);margin-bottom:10px;line-height:1.1}
 .subtitle{color:var(--muted);font-size:14px;margin-bottom:48px;padding-bottom:28px;border-bottom:1px solid var(--border)}
@@ -38,34 +32,37 @@ a{color:var(--green-d);text-decoration:none;font-weight:500}
 a:hover{text-decoration:underline}
 .notice{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--ink);border-radius:10px;padding:16px 18px;margin:22px 0}
 .notice p{margin:0;color:var(--ink);font-size:15px}
-footer{text-align:center;padding:36px 6%;color:var(--faint);font-size:13px;border-top:1px solid var(--border);margin-top:72px}
-footer a{color:var(--muted)}
-footer a:hover{color:var(--green)}
 </style>
+<link rel="stylesheet" href="/assets/interior-v1.css">
 <script>/* Pixel de Whop DIFERIDO: su fingerprint.js se comia 2,5 s de CPU en movil y congelaba la pagina al abrirla (Lighthouse movil 50/100). El snippet de Whop va INTACTO dentro de cargar(); solo se ejecuta 4 s despues de que la pagina haya cargado y el navegador este libre. */(function(){var hecho=!1;function cargar(){if(hecho)return;hecho=!0;!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_iqmhpJFP93GDsv");whop.track("page");}function luego(){"requestIdleCallback"in window?requestIdleCallback(cargar,{timeout:3000}):cargar()}function tras(){setTimeout(luego,4000)}document.readyState==="complete"?tras():addEventListener("load",tras)})();</script>
 <script src="/assets/socio.js" defer></script>
+<meta name="theme-color" content="#08261D">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SignalReplicator">
+<meta property="og:url" content="https://signalreplicator.com/reembolso.html">
+<meta property="og:title" content="Política de Reembolso">
+<meta property="og:image" content="https://signalreplicator.com/assets/og/reembolso.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<div style="position:fixed;bottom:16px;right:16px;z-index:9999;display:flex;gap:2px;
-            background:rgba(13,15,20,.82);backdrop-filter:blur(8px);
-            border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:4px;
-            font-family:system-ui,-apple-system,sans-serif;font-size:12px;font-weight:600">
-  <span style="color:#0D0F14;background:#7BE495;border-radius:999px;padding:4px 11px">ES</span>
-  <a href="/refunds.html" hreflang="en" style="color:#a7b3ab;text-decoration:none;border-radius:999px;padding:4px 11px">EN</a>
-</div>
-
-
-<nav>
-  <a href="/" class="nav-logo">
-    <span class="mark"><svg viewBox="0 0 24 24" fill="currentColor" style="width:17px;height:17px"><path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12z"/></svg></span>
-    <span>Signal<b>Replicator</b></span>
-  </a>
-  <a href="/" class="nav-back">← Volver</a>
-</nav>
+<!-- cabecera -->
+<header class="cab"><div class="ancho">
+<a class="logo" href="/"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a>
+<nav class="nav" aria-label="Menú"><ul><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li></ul></nav>
+<div class="cab-d"><a class="idioma" href="/refunds.html" hreflang="en" lang="en">English</a>
+<a class="entrar" href="https://app.signalreplicator.com/">Entrar</a><a class="boton peq" href="https://app.signalreplicator.com/auth?modo=registro">Probar gratis</a>
+<details class="menu"><summary aria-label="Menú"><span></span></summary><ul><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li>
+<li><a href="/refunds.html">English</a></li></ul></details></div>
+</div></header>
+<!-- /cabecera -->
 
 <div class="container">
-  <h1>Política de Reembolso</h1>
+  <div class="entrada">
+<h1>Política de Reembolso</h1>
   <p class="subtitle">Última actualización: diciembre de 2026</p>
+</div>
 
   <h2>1. Prueba gratuita previa</h2>
   <p>Puedes probar SignalReplicator <strong>7 días gratis</strong>. Para empezar la prueba se pide una tarjeta o PayPal, pero durante esos 7 días no se realiza ningún cargo. Si no te convence, <strong>cancela antes de que terminen</strong> y no se te cobrará nada.</p>
@@ -104,7 +101,12 @@ footer a:hover{color:var(--green)}
   <p><a href="mailto:signalreplicatorsupport@gmail.com">signalreplicatorsupport@gmail.com</a></p>
 </div>
 
-<footer>© 2026 SignalReplicator · <a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a> · <a href="reembolso.html">Reembolsos</a></footer>
+<!-- pie -->
+<footer class="pie"><div class="ancho">
+<div class="pie-c"><a class="logo" href="/"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a><div><h2>Producto</h2><ul><li><a href="https://app.signalreplicator.com/demo" target="_blank" rel="noopener">Demo del panel</a></li><li><a href="/#precio">Precio</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray de canales</a></li><li><a href="/calculadora.html">Lo que cuesta llegar tarde</a></li><li><a href="https://status.signalreplicator.com" target="_blank" rel="noopener">Estado del servicio</a></li></ul></div><div><h2>Guías</h2><ul><li><a href="/copiar-senales-telegram-metatrader.html">Cómo copiar señales</a></li><li><a href="/comparativa.html">Comparativa de copiadores</a></li><li><a href="/mejor-copiador-senales-telegram.html">Cuál elegir</a></li><li><a href="/alternativa-cornix-mt4-mt5.html">Cornix para MT4 y MT5</a></li><li><a href="/alternativa-telegramfxcopier.html">Alternativa a TelegramFxCopier</a></li><li><a href="/alternativa-trade2sync.html">Alternativa a Trade2Sync</a></li></ul></div><div><h2>Canales</h2><ul><li><a href="/afiliados.html">Programa para canales</a></li><li><a href="/a-medida.html">Software a medida</a></li></ul></div><div><h2>Legal</h2><ul><li><a href="/terminos.html">Términos</a></li><li><a href="/privacidad.html">Privacidad</a></li><li><a href="/reembolso.html">Reembolso</a></li><li><a href="https://es.trustpilot.com/evaluate/signalreplicator.com" target="_blank" rel="noopener">Deja tu opinión</a></li></ul></div></div>
+<p>El trading de CFD conlleva riesgo de pérdida. Las señales las publican terceros y son informativas: SignalReplicator no las genera, no analiza el mercado y no es un asesor financiero.</p><p>© 2026 SignalReplicator · Sergio García Santos</p>
+</div></footer>
+<!-- /pie -->
 
 </body>
 </html>

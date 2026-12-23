@@ -1,0 +1,71 @@
+/* Páginas interiores: la misma cara que la portada. Va detrás del <style> de cada página y lo
+   corrige; el contenido no se toca. Sale de cloud/portada/interior.css (interiores.py la copia). */
+@font-face{font-family:Bricolage;font-weight:600 800;font-display:swap;src:url(/assets/fonts/bricolage-titulares.woff2) format("woff2")}
+:root{--botella:#08261D;--botella-2:#0F382B;--botella-l:#1F5141;--rayo:#10B981;--menta:#7EF0C2;--titular:Bricolage,Inter,system-ui,sans-serif;
+--ink:#0B1613;--body:#3B4945;--muted:#596762;--faint:#596762;--green:#10B981;--green-d:#04694B;--green-bg:#E4F5ED;--green-bd:#B4DFCE;
+--border:#D3DED9;--surface:#EDF3F0;--amber-d:#8A4B04}
+html{scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{line-height:1.65;overflow-x:clip}
+:focus-visible{outline:3px solid var(--rayo);outline-offset:3px;border-radius:6px}
+
+.cab,.pie{font-size:1rem;line-height:1.6}
+.cab .ancho,.pie .ancho{max-width:1240px;margin:0 auto;padding:0 24px}
+.cab ul,.pie ul{list-style:none;padding:0;margin:0}.cab li,.pie li{margin:0}.cab li::marker,.pie li::marker{content:none}
+.cab a,.pie a,.cab a:hover,.pie a:hover{text-decoration:none}
+.cab{position:sticky;top:0;z-index:100;background:var(--botella);color:#CFE3DA}
+.cab .ancho{display:flex;align-items:center;gap:28px;height:68px}
+.cab .logo,.pie .logo{display:inline-flex;align-items:center;gap:8px;font-weight:750;font-size:1.125rem;letter-spacing:-.02em;color:#fff;text-decoration:none}
+.logo b{color:var(--menta);font-weight:inherit}.logo .rayo{width:22px;height:22px;fill:var(--rayo)}
+.cab .nav{position:static;height:auto;padding:0;border:0;background:none;backdrop-filter:none;display:block;margin-right:auto}.cab .nav ul{display:flex;gap:4px}
+.cab .nav a,.cab .idioma,.cab .entrar{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:.9375rem;font-weight:400;color:#CFE3DA;border-radius:8px}
+.cab .nav a:hover,.cab .idioma:hover,.cab .entrar:hover{color:#fff;background:var(--botella-2)}
+.cab-d{display:flex;align-items:center;gap:4px}.cab .entrar{color:#fff}.menu{display:none}
+.cab .boton{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0 0 0 8px;padding:8px 18px;border-radius:10px;font-size:.9375rem;white-space:nowrap}
+
+.boton{background:var(--rayo);color:#03180F;border-radius:12px;font-weight:650}.boton:hover{background:#2ED39B;color:#03180F}
+.pie{text-align:left;margin:0;background:var(--botella);color:#A9C8BB;border-top:1px solid var(--botella-2);padding:56px 0 48px;font-size:.9375rem}
+.pie-c{display:grid;grid-template-columns:1.4fr 1fr 1.3fr 1fr 1fr;gap:32px;margin-bottom:40px}.pie-c .logo{align-self:start}
+.pie h2{font:600 .9375rem/1.4 Inter,sans-serif;color:#fff;letter-spacing:0;margin:0 0 6px}
+.pie li a{display:inline-block;padding:7px 0;margin:0;color:#A9C8BB;font-weight:400}.pie a:hover{color:#fff}
+.pie p{font-size:.875rem;color:#A9C8BB;max-width:62em;margin:10px 0 0}
+
+/* La entrada: titular y resumen sobre verde, de lado a lado de la pantalla. */
+.container{padding:0 24px 96px}
+.entrada{background:var(--botella);box-shadow:0 0 0 100vmax var(--botella);clip-path:inset(0 -100vmax);padding:64px 0 56px;margin-bottom:48px}
+.entrada h1{font-family:var(--titular);font-weight:750;font-size:clamp(2.3rem,5vw,3.7rem);line-height:1.03;letter-spacing:-.025em;color:#fff;margin:0;text-wrap:balance}
+.entrada .subtitle,.entrada .lead{color:#CFE3DA;border:0;padding:0;margin:20px 0 0;font-size:1.125rem;line-height:1.55;max-width:36em}.entrada strong{color:#fff}
+.container h2{font-family:var(--titular);font-weight:750;font-size:clamp(1.55rem,2.6vw,1.95rem);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+.container h3{font-size:1.125rem;line-height:1.35}
+.container p,.container ul,.container ol{font-size:1.0625rem}
+.container li a,.container p a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.container a.boton{text-decoration:none}
+.container .indice{font-size:1rem;border:0;border-radius:14px;padding:18px 20px 18px 40px}
+.container .notice,.container .aviso{border-width:0;border-radius:14px;padding:20px 22px}.container .notice p,.container .aviso p{font-size:1rem}
+.container .aviso{background:#FBF1DC}
+.container .cta{background:var(--botella);border:0;border-radius:20px;padding:44px 28px}
+.container .cta h2,.container .cta h3{font-family:var(--titular);font-weight:750;font-size:clamp(1.55rem,3vw,2.1rem);line-height:1.1;letter-spacing:-.02em;color:#fff}
+.container .cta p,.container .contacto{color:#CFE3DA}.container .cta p{max-width:36em;margin-left:auto;margin-right:auto}.container .cta a:not(.boton){color:#fff}
+.container .dato{border:0;border-radius:20px}.container .dato .cifra{font-family:var(--titular);font-weight:750;font-size:clamp(2.6rem,6vw,3.6rem);letter-spacing:-.03em}
+.container .fuente,.container .apunte{color:var(--muted)}
+.container .senal{border:0;border-radius:14px;background:#17222D;color:#EAF2F8}
+.container .pasos li::before{border:0;background:var(--botella);color:var(--menta)}
+.tabla-scroll{border-radius:14px}
+
+/* La calculadora ya era oscura: solo cambia el negro por el verde de la casa. */
+.wrap{--bg:#08261D;--panel:#0F382B;--body:#CFE3DA;--muted:#A9C8BB;--faint:#A9C8BB;--border:#1F5141;--ink:#fff;--green-bg:#14513E;--green-bd:#2B7A60;color:var(--body)}
+.oscura{background:var(--botella)}
+.oscura .wrap h1{font-family:var(--titular);font-weight:750;letter-spacing:-.025em;font-size:clamp(2.1rem,6.5vw,3.2rem);line-height:1.04;text-wrap:balance}
+.oscura .wrap .b1,.oscura .wrap .b1:hover{color:#03180F}.oscura input[type=datetime-local]{background:var(--botella);border-color:#5E8F7D}
+body.embed .cab,body.embed .pie{display:none}
+
+@media (max-width:1120px){.cab .nav,.cab .entrar,.cab .idioma{display:none}.cab .logo{margin-right:auto}
+.menu{display:block;position:relative;margin-left:4px}.cab .menu{padding:0;border:0;margin-top:0}
+.cab .menu summary{width:48px;height:48px;display:grid;place-items:center;border-radius:10px;cursor:pointer;list-style:none}.cab .menu summary::-webkit-details-marker{display:none}.cab .menu summary::after{content:none}
+.menu span,.menu span:before,.menu span:after{display:block;width:22px;height:2px;background:#fff;border-radius:2px;position:relative;content:"";transition:transform .2s}
+.menu span:before{position:absolute;top:-7px}.menu span:after{position:absolute;top:7px}
+.menu[open] span{background:none}.menu[open] span:before{transform:translateY(7px) rotate(45deg)}.menu[open] span:after{transform:translateY(-7px) rotate(-45deg)}
+.cab .menu ul{position:absolute;right:0;top:56px;width:min(300px,calc(100vw - 40px));background:#fff;border-radius:16px;padding:10px;box-shadow:0 18px 50px rgba(3,24,15,.35)}
+.cab .menu li a{display:flex;align-items:center;min-height:48px;padding:0 14px;color:#0B1613;font-weight:500;border-radius:10px}.cab .menu li a:hover{background:#EDF3F0}
+.pie-c{grid-template-columns:1fr 1fr 1fr}}
+@media (max-width:640px){.cab .ancho,.pie .ancho,.container{padding-left:20px;padding-right:20px}.cab .ancho{gap:8px;padding-right:10px}.cab-d{gap:2px}.cab .boton{padding:8px 14px}
+.entrada{padding:36px 0 40px;margin-bottom:36px}.pie-c{grid-template-columns:1fr 1fr}.pie-c .logo{grid-column:1/-1}.pie li a{padding:10px 0}.container .cta{padding:36px 20px}}
+@media (max-width:380px){.cab .boton{display:none}}
