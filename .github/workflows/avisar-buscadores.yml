@@ -1,0 +1,33 @@
+# Avisa a Bing (y con él a DuckDuckGo y Copilot) de las páginas que cambian.
+#
+# POR QUÉ EXISTE (23 dic 2026): la respuesta con IA de Bing recomendaba SignalReplicator
+# para «copiar señales de telegram a mt5», pero describía el programa de escritorio, que
+# ya no se vende. Bing tarda semanas en volver a mirar una web pequeña; con IndexNow se
+# le dice al momento qué ha cambiado. Google no usa IndexNow: allí, Search Console.
+#
+# La clave NO es un secreto: el protocolo pide que esté publicada en la raíz de la web
+# (/4d82f8cd233d01f463448dd503699540.txt) para demostrar que el dominio es nuestro.
+# A mano (Actions > Run workflow) manda el sitemap entero.
+name: Avisar a los buscadores
+
+on:
+  push:
+    branches: [main]
+    paths: ["*.html"]
+  workflow_dispatch:
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Esperar a que GitHub Pages publique este cambio
+        if: github.event_name == 'push'
+        run: sleep 120
+      - name: Mandar las páginas cambiadas
+        env:
+          ANTES: ${{ github.event.before }}
+        run: python3 .github/indexnow.py
