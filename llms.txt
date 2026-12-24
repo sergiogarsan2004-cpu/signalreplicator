@@ -1,0 +1,37 @@
+# SignalReplicator
+
+> Telegram signal copier for MetaTrader 4 and 5: it reads your channel's signals and opens them in your account, with your lot size and your limits. 7 days free.
+
+SignalReplicator is a web service that copies to both MetaTrader 4 and MetaTrader 5. The desktop version (a Windows program with an EA for MetaTrader 5) was retired in December 2026 and is no longer offered.
+
+- Works with: any broker that offers MetaTrader 4 or MetaTrader 5
+- Needs: A browser and a MetaTrader 4 or 5 account. Nothing to install.
+- Price: 35 EUR a month, 7 days free (card or PayPal needed, nothing charged during the trial)
+- It does not sell signals, recommend channels or manage money
+- Languages: Spanish and English site; dashboard in five languages
+
+## Questions
+
+- **Does it work with my broker?** Yes, with any broker that uses MetaTrader 4 or MetaTrader 5.
+- **Do I have to leave my computer on?** No. It runs on our servers 24 hours a day. You log in from the browser, on Mac, Windows or your phone, and install nothing.
+- **I read that it needs a Windows program. Does it?** Not any more. There was a desktop version, a program plus an EA for MetaTrader 5, and we retired it in December 2026. Today there is one SignalReplicator: you use it from the browser, with MetaTrader 4 or 5.
+- **What if my channel writes in an odd way?** The reader knows the usual formats in five languages: Spanish, English, French, German and Portuguese. If yours gets past it, write to us: adding it is our job.
+- **Who keeps my broker password?** You type it once in your dashboard, it travels encrypted and MetaApi, the service that keeps your account connected, stores it encrypted. We don't store it. It's for trading, not for taking money out: brokers use a different password for withdrawals.
+- **Do I need a card to try it?** Yes, a card or PayPal, but nothing is charged today. If you cancel before the 7 days end, you pay nothing.
+- **What happens when the 7 days end?** If you haven't cancelled, your subscription starts and copying carries on. If you cancelled, it stops, nothing is charged and your settings are kept in case you come back.
+- **What if I cancel mid-month?** You keep the service until the month you already paid for ends. We don't refund the part that's left.
+- **What if your server goes down?** If it stops because of us, we make up for it with free days. The status is always public, with no account needed, at status.signalreplicator.com.
+- **Will you recommend channels to me?** No. We don't sell signals or recommend channels. To see how one has been doing, use X-Ray.
+
+## Pages
+
+- [Home (English)](https://signalreplicator.com/en.html)
+- [Inicio (español)](https://signalreplicator.com/)
+- [How to copy Telegram signals to MetaTrader](https://signalreplicator.com/how-to-copy-telegram-signals-to-metatrader.html)
+- [Cómo copiar señales de Telegram a MetaTrader](https://signalreplicator.com/copiar-senales-telegram-metatrader.html)
+- [Is a Telegram signal channel reliable? 32 channels measured](https://signalreplicator.com/fake-telegram-trading-signals.html)
+- [¿Es fiable un canal de señales? 32 canales medidos](https://signalreplicator.com/canal-senales-telegram-fiable.html)
+- [Comparison of Telegram signal copiers](https://signalreplicator.com/comparison.html)
+- [Copier under your own brand, for channel owners](https://signalreplicator.com/custom-software.html)
+- [Free channel X-Ray](https://xray.signalreplicator.com/)
+- [Service status](https://status.signalreplicator.com)
