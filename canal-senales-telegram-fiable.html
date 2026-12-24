@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Es fiable un canal de señales de Telegram? 32 medidos — SignalReplicator</title>
+<meta name="description" content="La prueba de los 3 segundos para saber si un canal de señales publica operaciones ya ganadas. Medimos 32 canales y 5 lo hacen.">
+<link rel="icon" href="favicon.ico">
+<link rel="canonical" href="https://signalreplicator.com/canal-senales-telegram-fiable.html">
+<link rel="alternate" hreflang="es" href="https://signalreplicator.com/canal-senales-telegram-fiable.html">
+<link rel="alternate" hreflang="en" href="https://signalreplicator.com/fake-telegram-trading-signals.html">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Inter AUTOALOJADA (antes Google Fonts: manda la IP del visitante a Google y hacia saltar el texto al cargar) */@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#FFFFFF;--ink:#0F1115;--body:#3A414D;--muted:#6B7280;--faint:#9AA0AB;
+  --green:#10B981;--green-d:#059669;--green-bg:#ECFDF5;--green-bd:#A7F3D0;
+  --amber-bg:#FFFBEB;--amber-bd:#FDE68A;--amber-d:#B45309;
+  --border:#E6E8EB;--surface:#F7F9FA;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--body);font-family:'Inter',-apple-system,system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.container{max-width:920px;margin:0 auto;padding:132px 6% 96px}
+h1{font-size:clamp(30px,4.5vw,44px);font-weight:800;letter-spacing:-1.2px;color:var(--ink);margin-bottom:10px;line-height:1.15}
+.subtitle{color:var(--muted);font-size:14px;margin-bottom:40px;padding-bottom:28px;border-bottom:1px solid var(--border)}
+h2{font-size:22px;font-weight:700;color:var(--ink);margin:52px 0 14px;letter-spacing:-.4px;scroll-margin-top:90px}
+h3{font-size:17px;font-weight:650;color:var(--ink);margin:30px 0 10px}
+p{color:var(--body);margin-bottom:16px;font-size:15.5px}
+strong{color:var(--ink);font-weight:650}
+ul,ol{color:var(--body);font-size:15.5px;padding-left:22px;margin-bottom:16px}
+li{margin-bottom:9px}
+ul li::marker{color:var(--green)}
+ol li::marker{color:var(--green);font-weight:700}
+a{color:var(--green-d);text-decoration:none;font-weight:500}
+a:hover{text-decoration:underline}
+.notice{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--ink);border-radius:10px;padding:16px 18px;margin:24px 0}
+.notice p{margin:0;color:var(--ink);font-size:15px}
+.notice p + p{margin-top:10px}
+.aviso{background:var(--amber-bg);border:1px solid var(--amber-bd);border-left:3px solid var(--amber-d);border-radius:10px;padding:16px 18px;margin:24px 0}
+.aviso p{margin:0;font-size:15px;color:var(--ink)}
+.tabla-scroll{overflow-x:auto;margin:24px 0;border:1px solid var(--border);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface);color:var(--ink);font-weight:650;font-size:13px;letter-spacing:.2px;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.senal{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:18px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:var(--ink);line-height:1.7;white-space:pre-wrap}
+.indice{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px 16px 38px;margin:0 0 30px;font-size:15px}
+.indice li{margin-bottom:6px}
+.indice li:last-child{margin-bottom:0}
+.faq{border-top:1px solid var(--border);padding-top:6px;margin-top:6px}
+.faq h3{margin:22px 0 6px}
+.cta{background:var(--green-bg);border:1px solid var(--green-bd);border-radius:14px;padding:26px;margin:44px 0 0;text-align:center}
+.cta h3{margin-top:0}
+.boton{display:inline-block;background:var(--green);color:#fff;padding:13px 26px;border-radius:10px;font-weight:650;font-size:15px;margin-top:8px}
+.boton:hover{background:var(--green-d);text-decoration:none}
+</style>
+<link rel="stylesheet" href="/assets/interior-v1.css">
+<script>/* Pixel de Whop DIFERIDO: su fingerprint.js se comia 2,5 s de CPU en movil y congelaba la pagina al abrirla (Lighthouse movil 50/100). El snippet de Whop va INTACTO dentro de cargar(); solo se ejecuta 4 s despues de que la pagina haya cargado y el navegador este libre. */(function(){var hecho=!1;function cargar(){if(hecho)return;hecho=!0;!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_iqmhpJFP93GDsv");whop.track("page");}function luego(){"requestIdleCallback"in window?requestIdleCallback(cargar,{timeout:3000}):cargar()}function tras(){setTimeout(luego,4000)}document.readyState==="complete"?tras():addEventListener("load",tras)})();</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "¿Cómo sé si un canal de señales de Telegram es una estafa?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Una prueba rápida es comparar la hora de la señal con la hora del mensaje que celebra su resultado. Si coinciden en varias señales, se publicaron cuando ya habían ganado. Mira también si editan los stops, si faltan las pérdidas y si te piden dinero para operar por ti: eso último es una señal de alarma por sí sola."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Que un canal haga esto significa que sus señales son malas?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Significa que no puedes copiarlas al precio que anuncian. Puede que su grupo de pago las reciba en vivo y le vayan bien, pero eso no lo demuestra el canal gratuito."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Un copiador automático evita el problema?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No por ser rápido, porque la señal ya sale tarde. Lo que ayuda es un tope de desvío: si el precio se ha alejado más de lo que tú aceptas, no se abre la operación."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Sirve la prueba para canales privados?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sí, si estás dentro: solo necesitas ver la hora de los mensajes. Nuestro X-Ray, en cambio, solo analiza canales públicos."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Por qué 3 segundos?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Porque nadie escribe una señal, espera a que el precio llegue al objetivo y publica el resultado en 3 segundos. Con un margen tan corto no se confunde a un canal que va en vivo."
+   }
+  }
+ ]
+}
+</script>
+<script src="/assets/socio.js" defer></script>
+<meta name="theme-color" content="#08261D">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SignalReplicator">
+<meta property="og:url" content="https://signalreplicator.com/canal-senales-telegram-fiable.html">
+<meta property="og:title" content="¿Es fiable un canal de señales de Telegram? 32 medidos">
+<meta property="og:description" content="La prueba de los 3 segundos para saber si un canal de señales publica operaciones ya ganadas. Medimos 32 canales y 5 lo hacen.">
+<meta property="og:image" content="https://signalreplicator.com/assets/og/canal-senales-telegram-fiable.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<!-- cabecera -->
+<header class="cab"><div class="ancho">
+<a class="logo" href="/"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a>
+<nav class="nav" aria-label="Menú"><ul><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li></ul></nav>
+<div class="cab-d"><a class="idioma" href="/fake-telegram-trading-signals.html" hreflang="en" lang="en">English</a>
+<a class="entrar" href="https://app.signalreplicator.com/">Acceder</a><a class="boton peq" href="https://app.signalreplicator.com/auth?modo=registro">Empezar gratis</a>
+<details class="menu"><summary aria-label="Menú"><span></span></summary><ul><li class="m-entrar"><a href="https://app.signalreplicator.com/">Acceder</a></li><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li>
+<li><a href="/fake-telegram-trading-signals.html">English</a></li></ul></details></div>
+</div></header>
+<!-- /cabecera -->
+
+<div class="container">
+
+  <div class="entrada">
+<h1>Cómo saber si un canal de señales de Telegram es fiable</h1>
+  <p class="subtitle">La prueba de los 3 segundos, lo que salió al medir 32 canales y qué hacer si el tuyo falla · Diciembre de 2026</p>
+</div>
+
+  <div class="notice">
+    <p><strong>Vendemos un copiador de señales, no señales.</strong> No nombramos ningún canal ni cobramos por recomendar uno. La prueba de abajo la haces tú, gratis, en cinco minutos.</p>
+  </div>
+
+  <ul class="indice">
+    <li><a href="#prueba">La prueba de los 3 segundos</a></li>
+    <li><a href="#medido">Lo que salió al medir 32 canales</a></li>
+    <li><a href="#cuesta">Por qué te cuesta dinero aunque la señal gane</a></li>
+    <li><a href="#mas">Otras cuatro cosas que mirar</a></li>
+    <li><a href="#hacer">Qué hacer si tu canal lo hace</a></li>
+    <li><a href="#faq">Preguntas frecuentes</a></li>
+  </ul>
+
+  <p>Un canal puede enseñar un 90 % de aciertos sin mentir en ningún número y, aun así, ser imposible de copiar. Basta con publicar la señal <strong>cuando ya ha ganado</strong>.</p>
+
+  <h2 id="prueba">La prueba de los 3 segundos</h2>
+  <p>Abre el canal y busca una señal ganadora. Mira la hora del mensaje. Ahora mira la hora del mensaje donde celebran el resultado. Si es la misma, la operación ya estaba hecha cuando tú la leíste.</p>
+  <p>Así se ve. El ejemplo es inventado, pero el patrón es el real:</p>
+  <div class="senal">18:22  XAUUSD SELL NOW 3700 · TP 3688 · SL 3711
+18:22  Asegurad la entrada 🔥
+18:22  Running 90 pips 🔥🔥🔥
+18:22  TP1 ✅✅✅</div>
+  <p>El oro no se mueve 90 pips en el mismo minuto en que alguien escribe «vende ahora», asegura la operación y lo celebra. Es una operación de antes, vuelta a publicar de golpe.</p>
+  <ol>
+    <li>Coge las <strong>diez últimas señales</strong>, no la que el canal tiene fijada arriba.</li>
+    <li>Apunta la hora de cada una y la del primer mensaje que hable de su resultado.</li>
+    <li>Si en tres o más coinciden, el canal publica señales de escaparate.</li>
+  </ol>
+
+  <h2 id="medido">Lo que salió al medir 32 canales</h2>
+  <p>Lo miramos en los canales que nuestros clientes tenían conectados: 11.315 mensajes y 1.668 señales, de junio a diciembre de 2026. Contamos una señal como «de escaparate» si su propio resultado salía en los 3 segundos siguientes.</p>
+  <div class="tabla-scroll"><table>
+    <thead><tr><th>Canales</th><th>Señales publicadas junto con su resultado</th></tr></thead>
+    <tbody>
+      <tr><td><strong>27 de 32</strong></td><td>Entre el 0 % y el 3 %</td></tr>
+      <tr><td><strong>5 de 32</strong></td><td>Entre el 44 % y el 86 %</td></tr>
+    </tbody>
+  </table></div>
+  <p>No hay término medio: o no lo hacen casi nunca, o lo hacen con casi la mitad de sus señales o más. Son los canales de nuestros clientes, no una muestra de todo Telegram, así que no digas «uno de cada seis canales»: di que existe, que no es raro y que se ve en cinco minutos.</p>
+
+  <h2 id="cuesta">Por qué te cuesta dinero aunque la señal gane</h2>
+  <p>De esos 32 canales tenemos 172 señales copiadas de verdad en cuentas de MetaTrader, con el precio al que entró cada una. Medimos cuánto del camino hasta el primer objetivo estaba ya hecho al entrar:</p>
+  <div class="tabla-scroll"><table>
+    <thead><tr><th>Cómo se publicó la señal</th><th>Señales copiadas</th><th>Camino al primer objetivo ya hecho (mediana)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>En vivo</strong></td><td>115</td><td>7 %</td></tr>
+      <tr><td><strong>Junto con su resultado</strong></td><td>57</td><td>78 %</td></tr>
+    </tbody>
+  </table></div>
+  <p>Con la señal del ejemplo, el plan era arriesgar 11 dólares por onza para ganar 12. Si entras con el 78 % hecho, vendes a 3690,6: te quedan <strong>2,6 por ganar y 20,4 por perder</strong>. El canal apunta un acierto. Tú has asumido casi ocho veces más riesgo que premio.</p>
+  <div class="aviso"><p>Un copiador más rápido no lo arregla. La señal no llega tarde por tu conexión: se publicó tarde.</p></div>
+
+  <h2 id="mas">Otras cuatro cosas que mirar</h2>
+  <ul>
+    <li><strong>Señales editadas.</strong> Telegram pone «editado» junto a la hora. Corregir una errata es normal; cambiar el stop después de que salte, no.</li>
+    <li><strong>Saltos en la historia.</strong> Si celebran cinco ganadoras seguidas y no aparece ninguna perdedora en semanas, pregunta por ellas. Todo el que opera pierde a veces.</li>
+    <li><strong>Señales sin stop.</strong> Sin stop no se puede calcular el riesgo, y tampoco se puede comprobar si la señal perdió.</li>
+    <li><strong>Resultados en pips sin contar las pérdidas.</strong> «+2.400 pips este mes» no dice nada si no sabes cuántos se perdieron.</li>
+  </ul>
+
+  <h2 id="hacer">Qué hacer si tu canal lo hace</h2>
+  <p>No siempre es mala fe. Muchos canales gratuitos enseñan ahí lo que ya hizo su grupo de pago. Pero entonces es un anuncio, no un canal para copiar.</p>
+  <ol>
+    <li><strong>Pregunta al dueño</strong> si el canal gratuito va en vivo o con retraso. Uno serio te lo dice.</li>
+    <li><strong>No juzgues el de pago por el gratuito.</strong> Pide ver una semana del grupo de pago con sus horas antes de pagar.</li>
+    <li><strong>Pon un tope de desvío</strong> si usas un copiador. En SignalReplicator la casilla se llama «No entrar si el precio se ha ido»: si al llegar la señal el precio ya está a más pips de los que tú digas, no abre. Viene apagada; la enciendes tú.</li>
+    <li><strong>Mide el canal entero</strong> si es público. Nuestro <a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray</a> es gratis y repasa sus señales contra el precio real que había en ese momento.</li>
+  </ol>
+
+  <h2 id="faq">Preguntas frecuentes</h2>
+  <div class="faq">
+    <h3>¿Cómo sé si un canal de señales de Telegram es una estafa?</h3>
+    <p>Una prueba rápida es comparar la hora de la señal con la hora del mensaje que celebra su resultado. Si coinciden en varias señales, se publicaron cuando ya habían ganado. Mira también si editan los stops, si faltan las pérdidas y si te piden dinero para operar por ti: eso último es una señal de alarma por sí sola.</p>
+
+    <h3>¿Que un canal haga esto significa que sus señales son malas?</h3>
+    <p>No. Significa que no puedes copiarlas al precio que anuncian. Puede que su grupo de pago las reciba en vivo y le vayan bien, pero eso no lo demuestra el canal gratuito.</p>
+
+    <h3>¿Un copiador automático evita el problema?</h3>
+    <p>No por ser rápido, porque la señal ya sale tarde. Lo que ayuda es un tope de desvío: si el precio se ha alejado más de lo que tú aceptas, no se abre la operación.</p>
+
+    <h3>¿Sirve la prueba para canales privados?</h3>
+    <p>Sí, si estás dentro: solo necesitas ver la hora de los mensajes. Nuestro X-Ray, en cambio, solo analiza canales públicos.</p>
+
+    <h3>¿Por qué 3 segundos?</h3>
+    <p>Porque nadie escribe una señal, espera a que el precio llegue al objetivo y publica el resultado en 3 segundos. Con un margen tan corto no se confunde a un canal que va en vivo.</p>
+
+  </div>
+
+  <div class="cta">
+    <h3>Pasa tu canal por X-Ray</h3>
+    <p style="margin-bottom:6px">Es gratis y no hay que registrarse. Si el canal es público, te dice cómo habrían ido sus señales con el precio real.</p>
+    <a href="https://xray.signalreplicator.com/" class="boton" target="_blank" rel="noopener">Analizar un canal</a>
+  </div>
+
+</div>
+
+<!-- pie -->
+<footer class="pie"><div class="ancho">
+<div class="pie-c"><a class="logo" href="/"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a><div><h2>Producto</h2><ul><li><a href="https://app.signalreplicator.com/demo" target="_blank" rel="noopener">Demo del panel</a></li><li><a href="/#precio">Precio</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray de canales</a></li><li><a href="/calculadora.html">Lo que cuesta llegar tarde</a></li><li><a href="https://status.signalreplicator.com" target="_blank" rel="noopener">Estado del servicio</a></li></ul></div><div><h2>Guías</h2><ul><li><a href="/copiar-senales-telegram-metatrader.html">Cómo copiar señales</a></li><li><a href="/canal-senales-telegram-fiable.html">¿Es fiable tu canal?</a></li><li><a href="/comparativa.html">Comparativa de copiadores</a></li><li><a href="/mejor-copiador-senales-telegram.html">Cuál elegir</a></li><li><a href="/alternativa-cornix-mt4-mt5.html">Cornix para MT4 y MT5</a></li><li><a href="/alternativa-telegramfxcopier.html">Alternativa a TelegramFxCopier</a></li><li><a href="/alternativa-trade2sync.html">Alternativa a Trade2Sync</a></li></ul></div><div><h2>Canales</h2><ul><li><a href="/afiliados.html">Programa para canales</a></li><li><a href="/a-medida.html">Software a medida</a></li></ul></div><div><h2>Legal</h2><ul><li><a href="/terminos.html">Términos</a></li><li><a href="/privacidad.html">Privacidad</a></li><li><a href="/reembolso.html">Reembolso</a></li><li><a href="https://es.trustpilot.com/evaluate/signalreplicator.com" target="_blank" rel="noopener">Deja tu opinión</a></li></ul></div></div>
+<p>El trading de CFD conlleva riesgo de pérdida. Las señales las publican terceros y son informativas: SignalReplicator no las genera, no analiza el mercado y no es un asesor financiero.</p><p>© 2026 SignalReplicator · Sergio García Santos</p>
+</div></footer>
+<!-- /pie -->
+
+</body>
+</html>
