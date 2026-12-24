@@ -54,6 +54,7 @@ tr:last-child td{border-bottom:none}
 .cta h3{margin-top:0}
 .boton{display:inline-block;background:var(--green);color:#fff;padding:13px 26px;border-radius:10px;font-weight:650;font-size:15px;margin-top:8px}
 .boton:hover{background:var(--green-d);text-decoration:none}
+table.corta{min-width:0}table.corta th{white-space:normal}
 </style>
 <link rel="stylesheet" href="/assets/interior-v1.css">
 <script>/* Pixel de Whop DIFERIDO: su fingerprint.js se comia 2,5 s de CPU en movil y congelaba la pagina al abrirla (Lighthouse movil 50/100). El snippet de Whop va INTACTO dentro de cargar(); solo se ejecuta 4 s despues de que la pagina haya cargado y el navegador este libre. */(function(){var hecho=!1;function cargar(){if(hecho)return;hecho=!0;!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_iqmhpJFP93GDsv");whop.track("page");}function luego(){"requestIdleCallback"in window?requestIdleCallback(cargar,{timeout:3000}):cargar()}function tras(){setTimeout(luego,4000)}document.readyState==="complete"?tras():addEventListener("load",tras)})();</script>
@@ -167,7 +168,7 @@ tr:last-child td{border-bottom:none}
 
   <h2 id="measured">What we found in 32 channels</h2>
   <p>We checked the channels our customers had connected: 11,315 messages and 1,668 signals, from June to December 2026. We counted a signal as “showcase” if its own result was posted within the next 3 seconds.</p>
-  <div class="tabla-scroll"><table>
+  <div class="tabla-scroll"><table class="corta">
     <thead><tr><th>Channels</th><th>Signals posted together with their result</th></tr></thead>
     <tbody>
       <tr><td><strong>27 of 32</strong></td><td>Between 0% and 3%</td></tr>
@@ -178,7 +179,7 @@ tr:last-child td{border-bottom:none}
 
   <h2 id="cost">Why it costs you money even when the signal wins</h2>
   <p>We have 172 signals from those 32 channels that were really copied to MetaTrader accounts, with the price each one got. We measured how much of the way to the first target was already gone at entry:</p>
-  <div class="tabla-scroll"><table>
+  <div class="tabla-scroll"><table class="corta">
     <thead><tr><th>How the signal was posted</th><th>Signals copied</th><th>Way to the first target already gone (median)</th></tr></thead>
     <tbody>
       <tr><td><strong>Live</strong></td><td>115</td><td>7%</td></tr>
