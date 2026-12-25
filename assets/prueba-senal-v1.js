@@ -11,10 +11,16 @@
   function frase(k, v) { return F[k].replace(/\{(\w+)\}/g, function (_, n) { return v[n]; }); }
   // Los precios se escriben como los escribe el canal: con punto y sin separador de miles.
   function num(n) { return String(+n.toFixed(6)); }
+  // Un par de divisas se escribe con cuatro decimales (dos con el yen) y se mide en pips; el oro, los
+  // índices y las criptos no tienen un pip que signifique lo mismo en todas partes: van en precio.
+  var DIVISAS = /^(?:EUR|GBP|USD|JPY|CHF|CAD|AUD|NZD|SGD|NOK|SEK|PLN|HUF|CZK|TRY|ZAR|MXN|CNH|HKD|DKK){2}$/;
+  function pip(m) { return !DIVISAS.test(m || "") ? 0 : /JPY|HUF/.test(m) ? 0.01 : 0.0001; }
+  function dista(n, m) { var p = pip(m); return p ? num(+(n / p).toFixed(1)) + " pips" : num(n); }
   // Todos los precios de una señal, con los mismos decimales: 1.0920 junto a 1.0955.
   function decimales(r) {
-    return Math.max.apply(null, r.objetivos.map(function (o) { return o.precio; }).concat(r.entrada || 0, r.stop || 0)
-      .map(function (n) { return (num(n).split(".")[1] || "").length; }));
+    var p = pip(r.mercado);
+    return Math.max.apply(null, [p === 0.0001 ? 4 : p ? 2 : 0].concat(r.objetivos.map(function (o) { return o.precio; }).concat(r.entrada || 0, r.stop || 0)
+      .map(function (n) { return (num(n).split(".")[1] || "").length; })));
   }
   function veces(n) { return n.toLocaleString(D.idioma, { maximumFractionDigits: 1 }); }
   function el(tag, clase, texto) {
@@ -29,10 +35,10 @@
   function escala(r) {
     var niveles = r.objetivos.map(function (o, i) {
       return { p: o.precio, c: "sube", q: r.objetivos.length > 1 ? frase("objetivo", { n: i + 1 }) : F.objetivo1,
-               g: o.distancia == null ? "" : frase("gana", { d: num(o.distancia) }) + (o.veces == null ? "" : ", " + (veces(o.veces) === "1" ? F.igual : frase("veces", { v: veces(o.veces) }))) };
+               g: o.distancia == null ? "" : frase("gana", { d: dista(o.distancia, r.mercado) }) + (o.veces == null ? "" : ", " + (veces(o.veces) === "1" ? F.igual : frase("veces", { v: veces(o.veces) }))) };
     });
     if (r.entrada != null) niveles.push({ p: r.entrada, c: "entra", q: F.entrada, g: "" });
-    if (r.stop != null) niveles.push({ p: r.stop, c: "para", q: F.stop, g: r.riesgo == null ? "" : frase("arriesga", { d: num(r.riesgo) }) });
+    if (r.stop != null) niveles.push({ p: r.stop, c: "para", q: F.stop, g: r.riesgo == null ? "" : frase("arriesga", { d: dista(r.riesgo, r.mercado) }) });
     if (!niveles.length) return null;
     var dec = decimales(r);
     niveles.sort(function (a, b) { return b.p - a.p; });
