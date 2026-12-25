@@ -35,5 +35,7 @@ SignalReplicator is a web service that copies to both MetaTrader 4 and MetaTrade
 - [Copier under your own brand, for channel owners](https://signalreplicator.com/custom-software.html)
 - [Test your signal: paste a message, see what the copier would open](https://signalreplicator.com/test-your-signal.html)
 - [Prueba tu señal](https://signalreplicator.com/prueba-tu-senal.html)
+- [MT4 and MT5 server names by broker, with a spelling check](https://signalreplicator.com/metatrader-server-names.html)
+- [Servidores de MetaTrader por bróker](https://signalreplicator.com/servidores-metatrader.html)
 - [Free channel X-Ray](https://xray.signalreplicator.com/)
 - [Service status](https://status.signalreplicator.com)
