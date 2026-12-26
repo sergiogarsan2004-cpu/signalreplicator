@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Cuánto es un pip en el oro (XAUUSD)? Calculadora — SignalReplicator</title>
+<meta name="description" content="En las señales de Telegram 1 pip de oro son 0,10 $: 1 dólar, 10 pips. Calcula cuánto te juegas con tu lote y qué cuenta hace falta.">
+<link rel="icon" href="favicon.ico">
+<link rel="canonical" href="https://signalreplicator.com/cuanto-es-un-pip-en-oro.html">
+<link rel="alternate" hreflang="es" href="https://signalreplicator.com/cuanto-es-un-pip-en-oro.html">
+<link rel="alternate" hreflang="en" href="https://signalreplicator.com/how-much-is-a-pip-in-gold.html">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Inter AUTOALOJADA (antes Google Fonts: manda la IP del visitante a Google y hacia saltar el texto al cargar) */@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#FFFFFF;--ink:#0F1115;--body:#3A414D;--muted:#6B7280;--faint:#9AA0AB;
+  --green:#10B981;--green-d:#059669;--green-bg:#ECFDF5;--green-bd:#A7F3D0;
+  --amber-bg:#FFFBEB;--amber-bd:#FDE68A;--amber-d:#B45309;
+  --border:#E6E8EB;--surface:#F7F9FA;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--body);font-family:'Inter',-apple-system,system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.container{max-width:920px;margin:0 auto;padding:132px 6% 96px}
+h1{font-size:clamp(30px,4.5vw,44px);font-weight:800;letter-spacing:-1.2px;color:var(--ink);margin-bottom:10px;line-height:1.15}
+.subtitle{color:var(--muted);font-size:14px;margin-bottom:40px;padding-bottom:28px;border-bottom:1px solid var(--border)}
+h2{font-size:22px;font-weight:700;color:var(--ink);margin:52px 0 14px;letter-spacing:-.4px;scroll-margin-top:90px}
+h3{font-size:17px;font-weight:650;color:var(--ink);margin:30px 0 10px}
+p{color:var(--body);margin-bottom:16px;font-size:15.5px}
+strong{color:var(--ink);font-weight:650}
+ul,ol{color:var(--body);font-size:15.5px;padding-left:22px;margin-bottom:16px}
+li{margin-bottom:9px}
+ul li::marker{color:var(--green)}
+ol li::marker{color:var(--green);font-weight:700}
+a{color:var(--green-d);text-decoration:none;font-weight:500}
+a:hover{text-decoration:underline}
+.notice{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--ink);border-radius:10px;padding:16px 18px;margin:24px 0}
+.notice p{margin:0;color:var(--ink);font-size:15px}
+.notice p + p{margin-top:10px}
+.aviso{background:var(--amber-bg);border:1px solid var(--amber-bd);border-left:3px solid var(--amber-d);border-radius:10px;padding:16px 18px;margin:24px 0}
+.aviso p{margin:0;font-size:15px;color:var(--ink)}
+.tabla-scroll{overflow-x:auto;margin:24px 0;border:1px solid var(--border);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface);color:var(--ink);font-weight:650;font-size:13px;letter-spacing:.2px;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.senal{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:18px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:var(--ink);line-height:1.7;white-space:pre-wrap}
+.indice{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px 16px 38px;margin:0 0 30px;font-size:15px}
+.indice li{margin-bottom:6px}
+.indice li:last-child{margin-bottom:0}
+.faq{border-top:1px solid var(--border);padding-top:6px;margin-top:6px}
+.faq h3{margin:22px 0 6px}
+.cta{background:var(--green-bg);border:1px solid var(--green-bd);border-radius:14px;padding:26px;margin:44px 0 0;text-align:center}
+.cta h3{margin-top:0}
+.boton{display:inline-block;background:var(--green);color:#fff;padding:13px 26px;border-radius:10px;font-weight:650;font-size:15px;margin-top:8px}
+.boton:hover{background:var(--green-d);text-decoration:none}
+table.corta{min-width:0}table.corta th{white-space:normal}
+</style>
+<link rel="stylesheet" href="/assets/interior-v1.css">
+<style id="pip">
+/* ── pip del oro: regla, calculadora y puntos ── */
+.regla{margin:34px 0 0;color:#CFE3DA}
+.regla-b{position:relative;height:96px;border-bottom:2px solid #5E8F7D;background:repeating-linear-gradient(90deg,#5E8F7D 0 2px,transparent 2px 10%) 0 100%/calc(100% + 2px) 44px no-repeat,repeating-linear-gradient(90deg,#2B6450 0 1px,transparent 1px 1%) 0 100%/calc(100% + 1px) 18px no-repeat}
+.regla-b::before{content:"";position:absolute;left:0;bottom:0;width:10%;height:44px;background:var(--rayo)}
+.regla-b::after{content:"";position:absolute;left:50%;bottom:0;width:max(1%,4px);height:18px;background:#fff}
+.regla-b b{position:absolute;font:750 1.25rem/1.2 var(--titular);color:var(--menta);left:0;bottom:54px;white-space:nowrap}
+.regla-b i{position:absolute;font:600 1rem/1.2 Inter,system-ui,sans-serif;color:#fff;left:50%;bottom:54px;white-space:nowrap}
+.regla-e{display:flex;justify-content:space-between;font-weight:650;color:#fff;margin-top:8px;font-variant-numeric:tabular-nums}
+.pip{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border-radius:20px;overflow:hidden;background:var(--surface);margin:20px 0 14px}
+.pip form{padding:28px;display:grid;gap:20px;align-content:start}
+.pip .cam>label,.pip legend{display:block;font-weight:650;color:var(--ink);font-size:1rem;margin:0 0 8px;padding:0}
+.pip .fila-d{display:flex;gap:10px}.pip .fila-d>input{flex:1 1 110px}
+.pip input[inputmode]{width:100%;min-width:0;min-height:54px;padding:0 16px;border:2px solid var(--botella-l);border-radius:12px;font:600 1.1875rem/1.2 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:#fff}
+.pip fieldset{border:0;margin:0;padding:0;min-width:0}
+.pip .sel{display:flex;background:#fff;border:2px solid var(--border);border-radius:12px;padding:3px;min-height:54px}
+.pip .sel label{position:relative;flex:1;display:grid;font-weight:600;font-size:1rem;color:var(--body);margin:0}
+.pip .sel input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pip .sel span{display:grid;place-items:center;padding:0 14px;min-height:44px;border-radius:9px;text-align:center}
+.pip .sel input:checked+span{background:var(--botella);color:#fff}.pip .sel input:focus-visible+span{outline:3px solid var(--rayo);outline-offset:2px}
+.pip-r{background:var(--botella);color:#CFE3DA;padding:28px;display:flex;flex-direction:column;justify-content:center}
+.container .pip-r p{margin:0;font-size:1.0625rem;line-height:1.5;color:#CFE3DA}
+.container .pip-r #pip-g{font:750 clamp(3rem,8vw,4.6rem)/1.05 var(--titular);letter-spacing:-.03em;color:var(--menta);margin:4px 0 6px;overflow-wrap:anywhere}
+.container .pip-r.medio #pip-g{color:#FFC76B}.container .pip-r.alto #pip-g{color:#FF9C8A}
+.container .pip-r #pip-p{font-size:1.25rem;font-weight:650;color:#fff}
+.container .pip-r #pip-n{margin-top:18px}.container .pip-r #pip-m{margin-top:14px;padding-top:14px;border-top:1px solid var(--botella-l);font-size:1rem}
+.container .pip .pip-u{font-size:.9375rem;line-height:1.45;color:var(--body);margin:8px 0 0}.pip-u[hidden]{display:none}
+.container .pip-nota{font-size:.9375rem;color:var(--muted);margin:0 0 44px}
+.ptos{margin:26px 0 34px;padding:0}.ptos figcaption{font-weight:650;color:var(--ink);font-size:1.0625rem;line-height:1.45}
+.container .ptos .s{font-size:.9375rem;color:var(--muted);margin:4px 0 18px}
+.ptos .col{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));align-items:end;border-bottom:2px solid var(--ink)}
+.ptos .col>span{display:flex;flex-direction:column-reverse;align-items:center;gap:3px;padding-bottom:4px}
+.ptos .col i{width:min(14px,78%);aspect-ratio:1;border-radius:50%;background:#7C918A}.ptos .col .c i{background:#0B8A5F}
+.ptos .ej{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));font-size:.9375rem;color:var(--body);font-variant-numeric:tabular-nums;text-align:center;margin-top:6px}.ptos .ej span{white-space:nowrap;display:flex;justify-content:center}
+.ptos .ej.p{color:var(--muted);font-size:.8438rem;margin-top:0}
+.ptos .ej span:last-child{justify-content:flex-end}
+.ptos details{margin-top:14px}.ptos summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:var(--green-d);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.container .corta td,.container .corta th{padding-left:9px;padding-right:9px}.pip{grid-template-columns:minmax(0,1fr)}.pip form{padding:22px 18px}.pip-r{padding:24px 18px 26px}.regla-b b{font-size:1.125rem}.regla-b i{font-size:.9375rem}}
+@media (max-width:400px){.pip .sel span{padding:0 9px}}
+</style>
+<script>/* Pixel de Whop DIFERIDO: su fingerprint.js se comia 2,5 s de CPU en movil y congelaba la pagina al abrirla (Lighthouse movil 50/100). El snippet de Whop va INTACTO dentro de cargar(); solo se ejecuta 4 s despues de que la pagina haya cargado y el navegador este libre. */(function(){var hecho=!1;function cargar(){if(hecho)return;hecho=!0;!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_iqmhpJFP93GDsv");whop.track("page");}function luego(){"requestIdleCallback"in window?requestIdleCallback(cargar,{timeout:3000}):cargar()}function tras(){setTimeout(luego,4000)}document.readyState==="complete"?tras():addEventListener("load",tras)})();</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "¿Cuánto es un pip en el oro?",
+   "description": "Diez centavos de precio: si el oro se mueve 1 dólar, son 10 pips. Así cuentan los 33 canales de señales de Telegram en los que lo hemos comprobado. Algunos brókers cuentan diez veces distinto.",
+   "url": "https://signalreplicator.com/cuanto-es-un-pip-en-oro.html",
+   "inLanguage": "es",
+   "datePublished": "2026-12-26",
+   "dateModified": "2026-12-26",
+   "image": "https://signalreplicator.com/assets/og/cuanto-es-un-pip-en-oro.png",
+   "author": {
+    "@type": "Organization",
+    "name": "SignalReplicator",
+    "url": "https://signalreplicator.com/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "SignalReplicator",
+    "url": "https://signalreplicator.com/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "¿Cuántos pips son 1 dólar en el oro?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "10 pips, si cuentas como los canales de señales (0,10 $ cada uno). Si tu bróker o tu calculadora llama pip a 0,01 $, serían 100."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cuánto vale un pip de oro con 0,01 lotes?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "0,10 $. Con 0,10 lotes es 1 $ y con 1 lote, 10 $. Es así con contratos de 100 onzas, los de casi todas las cuentas normales."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Es igual que un pip del EUR/USD?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "El tamaño en el precio no: en el EUR/USD un pip es 0,0001. Pero con 1 lote los dos valen 10 $, así que la cuenta del dinero sale igual."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Puedo copiar señales de oro con 100 dólares?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "La operación se abre, pero con el stop más habitual, 10 dólares, cada fallo se lleva el 10 % de la cuenta. Es mejor empezar en demo o en una cuenta en centavos."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿De dónde salen estos datos?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "De los mensajes públicos de canales gratuitos de oro en Telegram, del 25 de noviembre al 25 de diciembre de 2026. Los canales que publican lo mismo que otro se cuentan una sola vez. No decimos cuáles son."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script src="/assets/socio.js" defer></script>
+<meta name="theme-color" content="#08261D">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SignalReplicator">
+<meta property="og:url" content="https://signalreplicator.com/cuanto-es-un-pip-en-oro.html">
+<meta property="og:title" content="¿Cuánto es un pip en el oro (XAUUSD)? Calculadora">
+<meta property="og:description" content="En las señales de Telegram 1 pip de oro son 0,10 $: 1 dólar, 10 pips. Calcula cuánto te juegas con tu lote y qué cuenta hace falta.">
+<meta property="og:image" content="https://signalreplicator.com/assets/og/cuanto-es-un-pip-en-oro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<!-- cabecera -->
+<header class="cab"><div class="ancho">
+<a class="logo" href="/"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a>
+<nav class="nav" aria-label="Menú"><ul><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li></ul></nav>
+<div class="cab-d"><a class="idioma" href="/how-much-is-a-pip-in-gold.html" hreflang="en" lang="en">English</a>
+<a class="entrar" href="https://app.signalreplicator.com/">Acceder</a><a class="boton peq" href="https://app.signalreplicator.com/auth?modo=registro">Empezar gratis</a>
+<details class="menu"><summary aria-label="Menú"><span></span></summary><ul><li class="m-entrar"><a href="https://app.signalreplicator.com/">Acceder</a></li><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li>
+<li><a href="/how-much-is-a-pip-in-gold.html">English</a></li></ul></details></div>
+</div></header>
+<!-- /cabecera -->
+
+<div class="container">
+
+  <div class="entrada">
+<h1>¿Cuánto es un pip en el oro?</h1>
+  <p class="subtitle">Diez centavos de precio: si el oro se mueve 1 dólar, son 10 pips. Así cuentan los 33 canales de señales de Telegram en los que lo hemos comprobado. Algunos brókers cuentan diez veces distinto.</p>
+  <div class="regla" role="img" aria-label="Entre 3650 y 3651 hay 1 dólar: 10 pips, o 100 puntos de MetaTrader"><div class="regla-b"><b>1 pip = 0,10 $</b><i>1 punto = 0,01 $</i></div><div class="regla-e"><span>3650</span><span>3651</span></div></div>
+</div>
+
+  <h2 id="calc">Cuánto te juegas en una señal</h2>
+  <div class="pip">
+    <form id="pip-f" novalidate>
+      <div class="cam"><label for="pip-d">Distancia hasta el stop</label><div class="fila-d"><input id="pip-d" inputmode="decimal" autocomplete="off" value="100"><div class="sel"><label><input type="radio" name="uni" value="pips" checked><span>pips</span></label><label><input type="radio" name="uni" value="usd"><span>dólares</span></label></div></div></div>
+      <div class="cam"><label for="pip-l">Lote</label><input id="pip-l" inputmode="decimal" autocomplete="off" value="0,01"></div>
+      <div class="cam"><label for="pip-c">Dinero en la cuenta, en dólares</label><input id="pip-c" inputmode="decimal" autocomplete="off" value="500" aria-describedby="pip-u"><p class="pip-u" id="pip-u" hidden>Tu cuenta sale en centavos (USC). Aquí ponla en dólares: 1.000 USC son 10 $.</p></div>
+      <fieldset><legend>Tipo de cuenta</legend><div class="sel"><label><input type="radio" name="tipo" value="normal" checked><span>Normal</span></label><label><input type="radio" name="tipo" value="cent"><span>En centavos</span></label></div></fieldset>
+    </form>
+    <div class="pip-r" id="pip-r" aria-live="polite">
+      <p>Si salta el stop pierdes</p>
+      <p id="pip-g">10 $</p>
+      <p id="pip-p">Es el 2 % de tu cuenta.</p>
+      <p id="pip-n">Para arriesgar el 1 % (5 $) ni el lote más pequeño, 0,01, te vale: harían falta 1.000 $ en la cuenta.</p>
+      <p id="pip-m">10 $ de distancia = 100 pips de señal = 1.000 puntos de MetaTrader.</p>
+    </div>
+  </div>
+  <p class="pip-nota">Sin contar el spread ni la comisión de tu bróker. En las cuentas en centavos hemos puesto 1 onza por lote, lo habitual; en las normales, 100.</p>
+
+  <h2 id="diez">Por qué unos dicen 0,10 $ y otros 0,01 $</h2>
+  <p>MetaTrader enseña el oro con dos decimales. Su paso más pequeño, 0,01 $, se llama punto. Los canales de señales agrupan diez puntos en un pip, igual que en el EUR/USD, y por eso para ellos 1 dólar son 10 pips.</p>
+  <p>Otros llaman pip a ese paso de 0,01 $, y entonces 1 dólar son 100 pips. Lo hace, por ejemplo, <a href="https://www.tmgm.com/en-in/academy/trading-academy/gold-pips" target="_blank" rel="noopener nofollow">la guía del bróker TMGM</a>.</p>
+  <p>El precio es el mismo; cambia el nombre. El peligro está en mezclarlos: si tu canal dice «stop de 50 pips» y lo metes en una calculadora que cuenta de la otra forma, te dará <strong>un lote diez veces más grande</strong> del que querías.</p>
+  <div class="tabla-scroll"><table class="corta"><thead><tr><th>El oro se mueve</th><th>Pips</th><th>Con 0,01 lotes</th><th>Con 0,10 lotes</th><th>Con 1 lote</th></tr></thead><tbody><tr><td><strong>0,10 $</strong></td><td>1</td><td>0,10 $</td><td>1 $</td><td>10 $</td></tr><tr><td><strong>1 $</strong></td><td>10</td><td>1 $</td><td>10 $</td><td>100 $</td></tr><tr><td><strong>5 $</strong></td><td>50</td><td>5 $</td><td>50 $</td><td>500 $</td></tr><tr><td><strong>10 $</strong></td><td>100</td><td>10 $</td><td>100 $</td><td>1.000 $</td></tr><tr><td><strong>20 $</strong></td><td>200</td><td>20 $</td><td>200 $</td><td>2.000 $</td></tr></tbody></table></div>
+
+  <h2 id="tu-canal">Cómo saber qué llama pip tu canal</h2>
+  <ol>
+    <li>Busca una señal con los precios escritos. Por ejemplo, compra en 3650 con el primer objetivo en 3653.</li>
+    <li>Mira cuántos pips celebra el canal cuando llega: «TP1 +30 pips».</li>
+    <li>Divide la distancia entre los pips: 3 dólares entre 30 son 0,10 $ por pip.</li>
+  </ol>
+  <p>Hicimos esa cuenta con 1.192 avisos de 33 canales distintos. En los 33 sale 0,10 $.</p>
+  <p>También vimos que muchos cantan más pips de los que verás tú. En 15 de 32 canales, lo que anuncian pasa en más de un 15 % de la distancia escrita en la señal. Casi siempre es porque cuentan desde el mejor precio de la zona: con «vende entre 3650 y 3655», empiezan a contar en 3655. Si tú vendes a 3650, ganas menos. Contando desde ese mejor precio, solo 5 siguen anunciando de más.</p>
+
+  <h2 id="stops">Qué stop llevan las señales de oro</h2>
+  <p>Medimos 2.663 señales de 61 canales. El del medio pone el stop a <strong>10 dólares, que son 100 pips</strong>. 47 de los 61 están entre 5 y 15 dólares.</p>
+<figure class="ptos">
+  <figcaption>Dónde ponen el stop 61 canales de oro</figcaption>
+  <p class="s">Cada punto es un canal, en su stop habitual (la mediana de sus señales). En verde, los que están en 10 dólares.</p>
+  <div aria-hidden="true"><div class="col"><span><i></i></span><span><i></i><i></i><i></i></span><span><i></i><i></i><i></i></span><span><i></i><i></i></span><span></span><span><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i></span><span class="c"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i></span><span><i></i><i></i></span><span><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i></span><span><i></i></span><span><i></i></span><span><i></i><i></i></span><span><i></i><i></i><i></i></span></div>
+  <div class="ej"><span></span><span></span><span>5 $</span><span></span><span></span><span></span><span></span><span>10 $</span><span></span><span></span><span></span><span></span><span>15 $</span><span></span><span></span><span></span><span></span><span>20 $</span></div><div class="ej p"><span></span><span></span><span>50 pips</span><span></span><span></span><span></span><span></span><span>100 pips</span><span></span><span></span><span></span><span></span><span>150 pips</span><span></span><span></span><span></span><span></span><span>200 pips</span></div></div>
+  <details><summary>Ver los números en una tabla</summary><div class="tabla-scroll"><table class="corta"><thead><tr><th>Distancia al stop, en dólares</th><th>En pips</th><th>Canales</th></tr></thead><tbody><tr><td>3 $</td><td>30</td><td>1</td></tr><tr><td>4 $</td><td>40</td><td>3</td></tr><tr><td>5 $</td><td>50</td><td>3</td></tr><tr><td>6 $</td><td>60</td><td>2</td></tr><tr><td>8 $</td><td>80</td><td>5</td></tr><tr><td>9 $</td><td>90</td><td>3</td></tr><tr><td>10 $</td><td>100</td><td>16</td></tr><tr><td>11 $</td><td>110</td><td>6</td></tr><tr><td>12 $</td><td>120</td><td>3</td></tr><tr><td>13 $</td><td>130</td><td>2</td></tr><tr><td>14 $</td><td>140</td><td>3</td></tr><tr><td>15 $</td><td>150</td><td>4</td></tr><tr><td>16 $</td><td>160</td><td>3</td></tr><tr><td>17 $</td><td>170</td><td>1</td></tr><tr><td>18 $</td><td>180</td><td>1</td></tr><tr><td>19 $</td><td>190</td><td>2</td></tr><tr><td>20 $</td><td>200</td><td>3</td></tr></tbody></table></div></details>
+</figure>
+
+  <h2 id="cuenta">Cuánto dinero hace falta para copiar señales de oro</h2>
+  <p>El lote más pequeño que deja casi cualquier bróker es 0,01. Con ese lote, cada dólar que se mueve el oro es un dólar tuyo. Así que el stop del canal decide cuánto necesitas:</p>
+  <div class="tabla-scroll"><table class="corta"><thead><tr><th>Stop del canal</th><th>Pierdes con 0,01 lotes</th><th>Cuenta para arriesgar el 1 %</th><th>Canales con ese stop o menos</th></tr></thead><tbody><tr><td><strong>50 pips</strong> (5 $)</td><td>5 $</td><td>500 $</td><td>7 de 61</td></tr><tr><td><strong>100 pips</strong> (10 $)</td><td>10 $</td><td>1.000 $</td><td>33 de 61</td></tr><tr><td><strong>150 pips</strong> (15 $)</td><td>15 $</td><td>1.500 $</td><td>51 de 61</td></tr><tr><td><strong>200 pips</strong> (20 $)</td><td>20 $</td><td>2.000 $</td><td>61 de 61</td></tr></tbody></table></div>
+  <p>Con 100 dólares y un stop normal, cada fallo se lleva el 10 % de la cuenta. Y los fallos vienen juntos: en <a href="/senales-oro-telegram-estudio.html">nuestro estudio de un mes</a>, 11 de 53 canales perdieron cinco señales seguidas o más.</p>
+  <p>Si no llegas a esa cantidad, hay dos salidas que no obligan a arriesgar de más:</p>
+  <ul>
+    <li><strong>Una cuenta demo.</strong> Mismos precios, dinero de mentira. Sirve para ver un mes entero del canal antes de poner nada.</li>
+    <li><strong>Una cuenta en centavos.</strong> El mismo 0,01 mueve cien veces menos. Para saber si la tuya lo es, mira en MetaTrader las especificaciones del oro: donde pone «tamaño de contrato», 100 es una cuenta normal y 1, una de centavos.</li>
+  </ul>
+  <p>Y cuidado con las señales de varios objetivos: si abres una operación por objetivo, tres de 0,01 son 0,03, y el stop cuesta el triple.</p>
+
+  <h2 id="faq">Preguntas frecuentes</h2>
+  <div class="faq">
+    <h3>¿Cuántos pips son 1 dólar en el oro?</h3>
+    <p>10 pips, si cuentas como los canales de señales (0,10 $ cada uno). Si tu bróker o tu calculadora llama pip a 0,01 $, serían 100.</p>
+
+    <h3>¿Cuánto vale un pip de oro con 0,01 lotes?</h3>
+    <p>0,10 $. Con 0,10 lotes es 1 $ y con 1 lote, 10 $. Es así con contratos de 100 onzas, los de casi todas las cuentas normales.</p>
+
+    <h3>¿Es igual que un pip del EUR/USD?</h3>
+    <p>El tamaño en el precio no: en el EUR/USD un pip es 0,0001. Pero con 1 lote los dos valen 10 $, así que la cuenta del dinero sale igual.</p>
+
+    <h3>¿Puedo copiar señales de oro con 100 dólares?</h3>
+    <p>La operación se abre, pero con el stop más habitual, 10 dólares, cada fallo se lleva el 10 % de la cuenta. Es mejor empezar en demo o en una cuenta en centavos.</p>
+
+    <h3>¿De dónde salen estos datos?</h3>
+    <p>De los mensajes públicos de canales gratuitos de oro en Telegram, del 25 de noviembre al 25 de diciembre de 2026. Los canales que publican lo mismo que otro se cuentan una sola vez. No decimos cuáles son.</p>
+
+  </div>
+
+  <div class="cta">
+    <h3>SignalReplicator lee el precio, no los pips</h3>
+    <p style="margin-bottom:6px">Abre la señal en tu MT4 o MT5 con el stop y los objetivos que escribe el canal. El lote lo eliges tú.</p>
+    <a href="/" class="boton">Ver cómo funciona</a>
+  </div>
+
+</div>
+
+<script type="application/json" id="pip-t">{"lang": "es", "parte": "Es el {p} de tu cuenta.", "toda": "Es más de lo que tienes: el bróker te cerraría antes.", "falta": "Rellena los tres números.", "cabe": "Para arriesgar el 1 % ({u}), el lote más grande es {l}.", "nocabe": "Para arriesgar el 1 % ({u}) ni el lote más pequeño, 0,01, te vale: harían falta {d} en la cuenta.", "misma": "{d} de distancia = {p} pips de señal = {k} puntos de MetaTrader."}</script>
+<script src="/assets/pip-oro-v1.js" defer></script>
+<!-- pie -->
+<footer class="pie"><div class="ancho">
+<div class="pie-c"><a class="logo" href="/"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a><div><h2>Producto</h2><ul><li><a href="https://app.signalreplicator.com/demo" target="_blank" rel="noopener">Demo del panel</a></li><li><a href="/#precio">Precio</a></li><li><a href="/prueba-tu-senal.html">Prueba tu señal</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray de canales</a></li><li><a href="/calculadora.html">Lo que cuesta llegar tarde</a></li><li><a href="https://status.signalreplicator.com" target="_blank" rel="noopener">Estado del servicio</a></li></ul></div><div><h2>Guías</h2><ul><li><a href="/copiar-senales-telegram-metatrader.html">Cómo copiar señales</a></li><li><a href="/canal-senales-telegram-fiable.html">¿Es fiable tu canal?</a></li><li><a href="/senales-oro-telegram-estudio.html">¿Ganan las señales de oro?</a></li><li><a href="/cuanto-es-un-pip-en-oro.html">Cuánto es un pip en el oro</a></li><li><a href="/comparativa.html">Comparativa de copiadores</a></li><li><a href="/mejor-copiador-senales-telegram.html">Cuál elegir</a></li><li><a href="/servidores-metatrader.html">Servidores de MetaTrader</a></li><li><a href="/alternativa-cornix-mt4-mt5.html">Cornix para MT4 y MT5</a></li><li><a href="/alternativa-telegramfxcopier.html">Alternativa a TelegramFxCopier</a></li><li><a href="/alternativa-trade2sync.html">Alternativa a Trade2Sync</a></li></ul></div><div><h2>Canales</h2><ul><li><a href="/afiliados.html">Programa para canales</a></li><li><a href="/a-medida.html">Software a medida</a></li></ul></div><div><h2>Legal</h2><ul><li><a href="/terminos.html">Términos</a></li><li><a href="/privacidad.html">Privacidad</a></li><li><a href="/reembolso.html">Reembolso</a></li><li><a href="https://es.trustpilot.com/evaluate/signalreplicator.com" target="_blank" rel="noopener">Deja tu opinión</a></li></ul></div></div>
+<p>El trading de CFD conlleva riesgo de pérdida. Las señales las publican terceros y son informativas: SignalReplicator no las genera, no analiza el mercado y no es un asesor financiero.</p><p>© 2026 SignalReplicator · Sergio García Santos</p>
+</div></footer>
+<!-- /pie -->
+
+</body>
+</html>

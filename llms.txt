@@ -33,6 +33,8 @@ SignalReplicator is a web service that copies to both MetaTrader 4 and MetaTrade
 - [¿Es fiable un canal de señales? 32 canales medidos](https://signalreplicator.com/canal-senales-telegram-fiable.html)
 - [Study: do Telegram gold signals make money? Free channels measured for 30 days, with data](https://signalreplicator.com/gold-signals-telegram-study.html)
 - [Estudio: ¿ganan dinero las señales de oro de Telegram?](https://signalreplicator.com/senales-oro-telegram-estudio.html)
+- [How much is a pip in gold: $0.10 in signal channels, with a risk calculator and the stops 61 channels use](https://signalreplicator.com/how-much-is-a-pip-in-gold.html)
+- [¿Cuánto es un pip en el oro? Con calculadora](https://signalreplicator.com/cuanto-es-un-pip-en-oro.html)
 - [Comparison of Telegram signal copiers](https://signalreplicator.com/comparison.html)
 - [Copier under your own brand, for channel owners](https://signalreplicator.com/custom-software.html)
 - [Test your signal: paste a message, see what the copier would open](https://signalreplicator.com/test-your-signal.html)
