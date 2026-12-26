@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operar en MT4 y MT5 desde Telegram, sin seguir a nadie — SignalReplicator</title>
+<meta name="description" content="Escribe «compra oro sl 3620 tp 3645» en tu canal privado de Telegram y se abre en tu MetaTrader. Las frases que valen y los límites que puedes poner.">
+<link rel="icon" href="favicon.ico">
+<link rel="canonical" href="https://signalreplicator.com/operar-metatrader-desde-telegram.html">
+<link rel="alternate" hreflang="es" href="https://signalreplicator.com/operar-metatrader-desde-telegram.html">
+<link rel="alternate" hreflang="en" href="https://signalreplicator.com/trade-metatrader-from-telegram.html">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Inter AUTOALOJADA (antes Google Fonts: manda la IP del visitante a Google y hacia saltar el texto al cargar) */@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#FFFFFF;--ink:#0F1115;--body:#3A414D;--muted:#6B7280;--faint:#9AA0AB;
+  --green:#10B981;--green-d:#059669;--green-bg:#ECFDF5;--green-bd:#A7F3D0;
+  --amber-bg:#FFFBEB;--amber-bd:#FDE68A;--amber-d:#B45309;
+  --border:#E6E8EB;--surface:#F7F9FA;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--body);font-family:'Inter',-apple-system,system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.container{max-width:920px;margin:0 auto;padding:132px 6% 96px}
+h1{font-size:clamp(30px,4.5vw,44px);font-weight:800;letter-spacing:-1.2px;color:var(--ink);margin-bottom:10px;line-height:1.15}
+.subtitle{color:var(--muted);font-size:14px;margin-bottom:40px;padding-bottom:28px;border-bottom:1px solid var(--border)}
+h2{font-size:22px;font-weight:700;color:var(--ink);margin:52px 0 14px;letter-spacing:-.4px;scroll-margin-top:90px}
+h3{font-size:17px;font-weight:650;color:var(--ink);margin:30px 0 10px}
+p{color:var(--body);margin-bottom:16px;font-size:15.5px}
+strong{color:var(--ink);font-weight:650}
+ul,ol{color:var(--body);font-size:15.5px;padding-left:22px;margin-bottom:16px}
+li{margin-bottom:9px}
+ul li::marker{color:var(--green)}
+ol li::marker{color:var(--green);font-weight:700}
+a{color:var(--green-d);text-decoration:none;font-weight:500}
+a:hover{text-decoration:underline}
+.notice{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--ink);border-radius:10px;padding:16px 18px;margin:24px 0}
+.notice p{margin:0;color:var(--ink);font-size:15px}
+.notice p + p{margin-top:10px}
+.aviso{background:var(--amber-bg);border:1px solid var(--amber-bd);border-left:3px solid var(--amber-d);border-radius:10px;padding:16px 18px;margin:24px 0}
+.aviso p{margin:0;font-size:15px;color:var(--ink)}
+.tabla-scroll{overflow-x:auto;margin:24px 0;border:1px solid var(--border);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface);color:var(--ink);font-weight:650;font-size:13px;letter-spacing:.2px;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.senal{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:18px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:var(--ink);line-height:1.7;white-space:pre-wrap}
+.indice{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px 16px 38px;margin:0 0 30px;font-size:15px}
+.indice li{margin-bottom:6px}
+.indice li:last-child{margin-bottom:0}
+.faq{border-top:1px solid var(--border);padding-top:6px;margin-top:6px}
+.faq h3{margin:22px 0 6px}
+.cta{background:var(--green-bg);border:1px solid var(--green-bd);border-radius:14px;padding:26px;margin:44px 0 0;text-align:center}
+.cta h3{margin-top:0}
+.boton{display:inline-block;background:var(--green);color:#fff;padding:13px 26px;border-radius:10px;font-weight:650;font-size:15px;margin-top:8px}
+.boton:hover{background:var(--green-d);text-decoration:none}
+table.corta{min-width:0}table.corta th{white-space:normal}
+</style>
+<link rel="stylesheet" href="/assets/interior-v1.css">
+<style id="canal-propio">
+.dic{margin:22px 0 16px;border-top:2px solid var(--ink)}
+.dic>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px;align-items:center;padding:16px 0;border-bottom:1px solid var(--border)}
+.dic .cabe{padding:12px 0;font-size:.9375rem;font-weight:650;color:var(--ink)}
+.dic dt{justify-self:start;padding:11px 16px;background:#17222D;color:#EAF2F8;border-radius:16px 16px 16px 4px;font-size:1.0625rem;font-weight:550;line-height:1.4;overflow-wrap:anywhere}
+.dic dd{margin:0;font-size:1.0625rem;line-height:1.5}
+.container .nota{font-size:.9375rem;color:var(--muted);margin:0 0 44px}
+.container ol.pasos{counter-reset:paso;list-style:none;padding:0}
+.container .pasos li{counter-increment:paso;position:relative;padding-left:48px;margin-bottom:20px}
+.container .pasos li::before{content:counter(paso);position:absolute;left:0;top:-1px;width:32px;height:32px;border-radius:50%;font-weight:700;font-size:15px;display:grid;place-items:center}
+@media (max-width:640px){.dic .cabe{display:none}.dic>div{grid-template-columns:minmax(0,1fr);gap:10px;padding:18px 0}}
+</style>
+<script>/* Pixel de Whop DIFERIDO: su fingerprint.js se comia 2,5 s de CPU en movil y congelaba la pagina al abrirla (Lighthouse movil 50/100). El snippet de Whop va INTACTO dentro de cargar(); solo se ejecuta 4 s despues de que la pagina haya cargado y el navegador este libre. */(function(){var hecho=!1;function cargar(){if(hecho)return;hecho=!0;!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_iqmhpJFP93GDsv");whop.track("page");}function luego(){"requestIdleCallback"in window?requestIdleCallback(cargar,{timeout:3000}):cargar()}function tras(){setTimeout(luego,4000)}document.readyState==="complete"?tras():addEventListener("load",tras)})();</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Opera en tu MetaTrader escribiendo en Telegram",
+   "description": "Crea un canal privado donde solo estés tú. La orden que escribas ahí se abre en tu MT4 o MT5, con tu stop, tu objetivo y los límites que pongas. No tienes que seguir a nadie.",
+   "url": "https://signalreplicator.com/operar-metatrader-desde-telegram.html",
+   "inLanguage": "es",
+   "datePublished": "2026-12-26",
+   "dateModified": "2026-12-26",
+   "image": "https://signalreplicator.com/assets/og/operar-metatrader-desde-telegram.png",
+   "author": {
+    "@type": "Organization",
+    "name": "SignalReplicator",
+    "url": "https://signalreplicator.com/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "SignalReplicator",
+    "url": "https://signalreplicator.com/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "¿Tiene que estar el ordenador encendido?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Funciona en la nube: escribes desde el móvil y tu ordenador puede estar apagado."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Puedo operar con bitcoin?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sí, si tu bróker lo ofrece en MetaTrader. Por ejemplo: «compra btc sl 44500 tp 47000»."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Y si apunto una idea en el canal?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Una nota como «mañana miro el oro» no abre nada. Hace falta una orden con compra o venta, instrumento, stop y objetivo."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Me vais a decir qué comprar?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. No damos señales ni consejos. Las órdenes son tuyas y el resultado también."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cuánto cuesta?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "35 € al mes, con 7 días de prueba. Durante la prueba no se cobra nada y puedes cancelar."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script src="/assets/socio.js" defer></script>
+<meta name="theme-color" content="#08261D">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SignalReplicator">
+<meta property="og:url" content="https://signalreplicator.com/operar-metatrader-desde-telegram.html">
+<meta property="og:title" content="Operar en MT4 y MT5 desde Telegram, sin seguir a nadie">
+<meta property="og:description" content="Escribe «compra oro sl 3620 tp 3645» en tu canal privado de Telegram y se abre en tu MetaTrader. Las frases que valen y los límites que puedes poner.">
+<meta property="og:image" content="https://signalreplicator.com/assets/og/operar-metatrader-desde-telegram.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<!-- cabecera -->
+<header class="cab"><div class="ancho">
+<a class="logo" href="/"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a>
+<nav class="nav" aria-label="Menú"><ul><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li></ul></nav>
+<div class="cab-d"><a class="idioma" href="/trade-metatrader-from-telegram.html" hreflang="en" lang="en">English</a>
+<a class="entrar" href="https://app.signalreplicator.com/">Acceder</a><a class="boton peq" href="https://app.signalreplicator.com/auth?modo=registro">Empezar gratis</a>
+<details class="menu"><summary aria-label="Menú"><span></span></summary><ul><li class="m-entrar"><a href="https://app.signalreplicator.com/">Acceder</a></li><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li>
+<li><a href="/trade-metatrader-from-telegram.html">English</a></li></ul></details></div>
+</div></header>
+<!-- /cabecera -->
+
+<div class="container">
+
+  <div class="entrada">
+<h1>Opera en tu MetaTrader escribiendo en Telegram</h1>
+  <p class="subtitle">Crea un canal privado donde solo estés tú. La orden que escribas ahí se abre en tu MT4 o MT5, con tu stop, tu objetivo y los límites que pongas. No tienes que seguir a nadie.</p>
+</div>
+
+  <h2 id="frases">Lo que escribes y lo que pasa</h2>
+  <dl class="dic">
+    <div class="cabe" aria-hidden="true"><span>Escribes</span><span>Qué pasa</span></div>
+    <div><dt>compra oro sl 3620 tp 3645</dt><dd>Compra oro al precio de ese momento. El stop queda en 3620 y el objetivo en 3645.</dd></div>
+    <div><dt>vende eurusd sl 1.0715 tp 1.0665</dt><dd>Vende euros contra dólares, también en el momento.</dd></div>
+    <div><dt>compra limit oro 3610 sl 3600 tp 3630</dt><dd>No compra todavía. Deja una orden esperando a que el oro baje a 3610.</dd></div>
+    <div><dt>compra oro sl 3620 tp 3645 tp 3660</dt><dd>Abre dos operaciones, una para cada objetivo. Son dos lotes, así que arriesgas el doble.</dd></div>
+    <div><dt>stop a entrada</dt><dd>Mueve el stop al precio al que entraste, en las operaciones que van ganando.</dd></div>
+    <div><dt>cierra oro</dt><dd>Cierra la última operación de oro. Las demás siguen.</dd></div>
+    <div><dt>cancelar</dt><dd>Quita las órdenes que siguen esperando. Lo que ya está abierto no se toca.</dd></div>
+    <div><dt>cerrar todo</dt><dd>Cierra todas las operaciones que abriste desde ese canal.</dd></div>
+  </dl>
+
+  <p class="nota">Los precios son de ejemplo: pon los tuyos. Puedes escribir en español o en inglés.</p>
+
+  <h2 id="como">Cómo se pone en marcha</h2>
+  <ol class="pasos">
+    <li>En Telegram, toca «Nuevo mensaje» y luego «Nuevo canal». Ponle un nombre, por ejemplo «Mis órdenes», y elige «Canal privado». No añadas a nadie.</li>
+    <li>Crea tu cuenta en SignalReplicator y conecta tu Telegram y tu cuenta de MetaTrader. Empieza con una cuenta demo.</li>
+    <li>Marca «Mis órdenes» en la lista de canales y elige tu lote.</li>
+    <li>Escribe tu primera orden desde el móvil y mira cómo aparece en MetaTrader.</li>
+  </ol>
+
+  <h2 id="limites">Un freno para cuando te calientas</h2>
+  <p>Cuando operas solo, quien se salta el plan eres tú. Estos límites los pones en frío y se cumplen solos:</p>
+  <ul>
+    <li><strong>Riesgo máximo por señal.</strong> Si la orden puede perder más del porcentaje que digas, no se abre.</li>
+    <li><strong>Stop diario.</strong> Si pierdes en el día lo que digas, se cierra lo abierto y no entra nada hasta mañana.</li>
+    <li><strong>Máximo de operaciones por día.</strong> Al llegar al número, se acabó por hoy.</li>
+    <li><strong>Pausa tras racha de pérdidas.</strong> Se detiene después de las pérdidas seguidas que elijas.</li>
+  </ul>
+  <p>Vienen apagados y los enciendes tú. Solo vigilan lo que abres desde Telegram: lo que hagas a mano en MetaTrader no lo tocamos.</p>
+
+  <h2 id="antes">Antes de empezar</h2>
+  <ul>
+    <li><strong>Pon siempre stop y objetivo.</strong> Sin objetivo la orden no se abre.</li>
+    <li><strong>Para esperar un precio, escribe «limit».</strong> Sin esa palabra se abre en el momento, aunque pongas un precio.</li>
+    <li><strong>El stop no es una garantía.</strong> Con una noticia fuerte, tu bróker puede cerrar a un precio peor.</li>
+    <li><strong>Quien pueda escribir en tu canal puede operar en tu cuenta.</strong> No nombres administradores y activa la verificación en dos pasos de Telegram.</li>
+    <li><strong>Quizá no te hace falta.</strong> Si abres una operación de vez en cuando y no quieres límites, la app de MetaTrader te basta y es gratis.</li>
+  </ul>
+
+  <h2 id="faq">Preguntas frecuentes</h2>
+  <div class="faq">
+    <h3>¿Tiene que estar el ordenador encendido?</h3>
+    <p>No. Funciona en la nube: escribes desde el móvil y tu ordenador puede estar apagado.</p>
+
+    <h3>¿Puedo operar con bitcoin?</h3>
+    <p>Sí, si tu bróker lo ofrece en MetaTrader. Por ejemplo: «compra btc sl 44500 tp 47000».</p>
+
+    <h3>¿Y si apunto una idea en el canal?</h3>
+    <p>Una nota como «mañana miro el oro» no abre nada. Hace falta una orden con compra o venta, instrumento, stop y objetivo.</p>
+
+    <h3>¿Me vais a decir qué comprar?</h3>
+    <p>No. No damos señales ni consejos. Las órdenes son tuyas y el resultado también.</p>
+
+    <h3>¿Cuánto cuesta?</h3>
+    <p>35 € al mes, con 7 días de prueba. Durante la prueba no se cobra nada y puedes cancelar.</p>
+
+  </div>
+
+  <div class="cta">
+    <h3>Prueba una frase sin registrarte</h3>
+    <p style="margin-bottom:6px">Escríbela y mira qué abriría: compra o venta, stop y objetivos.</p>
+    <a href="/prueba-tu-senal.html" class="boton">Probar una frase</a>
+  </div>
+
+</div>
+
+<!-- pie -->
+<footer class="pie"><div class="ancho">
+<div class="pie-c"><a class="logo" href="/"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a><div><h2>Producto</h2><ul><li><a href="https://app.signalreplicator.com/demo" target="_blank" rel="noopener">Demo del panel</a></li><li><a href="/#precio">Precio</a></li><li><a href="/prueba-tu-senal.html">Prueba tu señal</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray de canales</a></li><li><a href="/calculadora.html">Lo que cuesta llegar tarde</a></li><li><a href="https://status.signalreplicator.com" target="_blank" rel="noopener">Estado del servicio</a></li></ul></div><div><h2>Guías</h2><ul><li><a href="/copiar-senales-telegram-metatrader.html">Cómo copiar señales</a></li><li><a href="/operar-metatrader-desde-telegram.html">Operar desde Telegram</a></li><li><a href="/canal-senales-telegram-fiable.html">¿Es fiable tu canal?</a></li><li><a href="/senales-oro-telegram-estudio.html">¿Ganan las señales de oro?</a></li><li><a href="/cuanto-es-un-pip-en-oro.html">Cuánto es un pip en el oro</a></li><li><a href="/cuentas-fondeo-copiar-senales.html">Señales y cuentas de fondeo</a></li><li><a href="/comparativa.html">Comparativa de copiadores</a></li><li><a href="/mejor-copiador-senales-telegram.html">Cuál elegir</a></li><li><a href="/servidores-metatrader.html">Servidores de MetaTrader</a></li><li><a href="/alternativa-cornix-mt4-mt5.html">Cornix para MT4 y MT5</a></li><li><a href="/alternativa-telegramfxcopier.html">Alternativa a TelegramFxCopier</a></li><li><a href="/alternativa-trade2sync.html">Alternativa a Trade2Sync</a></li></ul></div><div><h2>Canales</h2><ul><li><a href="/afiliados.html">Programa para canales</a></li><li><a href="/a-medida.html">Software a medida</a></li></ul></div><div><h2>Legal</h2><ul><li><a href="/terminos.html">Términos</a></li><li><a href="/privacidad.html">Privacidad</a></li><li><a href="/reembolso.html">Reembolso</a></li><li><a href="https://es.trustpilot.com/evaluate/signalreplicator.com" target="_blank" rel="noopener">Deja tu opinión</a></li></ul></div></div>
+<p>El trading de CFD conlleva riesgo de pérdida. Las señales las publican terceros y son informativas: SignalReplicator no las genera, no analiza el mercado y no es un asesor financiero.</p><p>© 2026 SignalReplicator · Sergio García Santos</p>
+</div></footer>
+<!-- /pie -->
+
+</body>
+</html>

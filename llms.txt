@@ -29,6 +29,8 @@ SignalReplicator is a web service that copies to both MetaTrader 4 and MetaTrade
 - [Inicio (español)](https://signalreplicator.com/)
 - [How to copy Telegram signals to MetaTrader](https://signalreplicator.com/how-to-copy-telegram-signals-to-metatrader.html)
 - [Cómo copiar señales de Telegram a MetaTrader](https://signalreplicator.com/copiar-senales-telegram-metatrader.html)
+- [Trade on MT4 and MT5 by typing your own orders in a private Telegram channel](https://signalreplicator.com/trade-metatrader-from-telegram.html)
+- [Operar en MT4 y MT5 escribiendo en tu canal privado de Telegram](https://signalreplicator.com/operar-metatrader-desde-telegram.html)
 - [Is a Telegram signal channel reliable? 32 channels measured](https://signalreplicator.com/fake-telegram-trading-signals.html)
 - [¿Es fiable un canal de señales? 32 canales medidos](https://signalreplicator.com/canal-senales-telegram-fiable.html)
 - [Study: do Telegram gold signals make money? Free channels measured for 30 days, with data](https://signalreplicator.com/gold-signals-telegram-study.html)
