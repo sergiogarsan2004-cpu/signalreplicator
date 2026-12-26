@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿A qué hora se mueve más el oro (XAUUSD)? Por países — SignalReplicator</title>
+<meta name="description" content="El oro hora a hora en España, México, Colombia, Chile y Argentina: cuándo se mueve más, cuándo para y cuánto se va el precio si entras un minuto tarde.">
+<link rel="icon" href="favicon.ico">
+<link rel="canonical" href="https://signalreplicator.com/a-que-hora-se-mueve-el-oro.html">
+<link rel="alternate" hreflang="es" href="https://signalreplicator.com/a-que-hora-se-mueve-el-oro.html">
+<link rel="alternate" hreflang="en" href="https://signalreplicator.com/best-time-to-trade-gold.html">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Inter AUTOALOJADA (antes Google Fonts: manda la IP del visitante a Google y hacia saltar el texto al cargar) */@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#FFFFFF;--ink:#0F1115;--body:#3A414D;--muted:#6B7280;--faint:#9AA0AB;
+  --green:#10B981;--green-d:#059669;--green-bg:#ECFDF5;--green-bd:#A7F3D0;
+  --amber-bg:#FFFBEB;--amber-bd:#FDE68A;--amber-d:#B45309;
+  --border:#E6E8EB;--surface:#F7F9FA;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--body);font-family:'Inter',-apple-system,system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.container{max-width:920px;margin:0 auto;padding:132px 6% 96px}
+h1{font-size:clamp(30px,4.5vw,44px);font-weight:800;letter-spacing:-1.2px;color:var(--ink);margin-bottom:10px;line-height:1.15}
+.subtitle{color:var(--muted);font-size:14px;margin-bottom:40px;padding-bottom:28px;border-bottom:1px solid var(--border)}
+h2{font-size:22px;font-weight:700;color:var(--ink);margin:52px 0 14px;letter-spacing:-.4px;scroll-margin-top:90px}
+h3{font-size:17px;font-weight:650;color:var(--ink);margin:30px 0 10px}
+p{color:var(--body);margin-bottom:16px;font-size:15.5px}
+strong{color:var(--ink);font-weight:650}
+ul,ol{color:var(--body);font-size:15.5px;padding-left:22px;margin-bottom:16px}
+li{margin-bottom:9px}
+ul li::marker{color:var(--green)}
+ol li::marker{color:var(--green);font-weight:700}
+a{color:var(--green-d);text-decoration:none;font-weight:500}
+a:hover{text-decoration:underline}
+.notice{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--ink);border-radius:10px;padding:16px 18px;margin:24px 0}
+.notice p{margin:0;color:var(--ink);font-size:15px}
+.notice p + p{margin-top:10px}
+.aviso{background:var(--amber-bg);border:1px solid var(--amber-bd);border-left:3px solid var(--amber-d);border-radius:10px;padding:16px 18px;margin:24px 0}
+.aviso p{margin:0;font-size:15px;color:var(--ink)}
+.tabla-scroll{overflow-x:auto;margin:24px 0;border:1px solid var(--border);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface);color:var(--ink);font-weight:650;font-size:13px;letter-spacing:.2px;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.senal{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:18px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:var(--ink);line-height:1.7;white-space:pre-wrap}
+.indice{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px 16px 38px;margin:0 0 30px;font-size:15px}
+.indice li{margin-bottom:6px}
+.indice li:last-child{margin-bottom:0}
+.faq{border-top:1px solid var(--border);padding-top:6px;margin-top:6px}
+.faq h3{margin:22px 0 6px}
+.cta{background:var(--green-bg);border:1px solid var(--green-bd);border-radius:14px;padding:26px;margin:44px 0 0;text-align:center}
+.cta h3{margin-top:0}
+.boton{display:inline-block;background:var(--green);color:#fff;padding:13px 26px;border-radius:10px;font-weight:650;font-size:15px;margin-top:8px}
+.boton:hover{background:var(--green-d);text-decoration:none}
+table.corta{min-width:0}table.corta th{white-space:normal}
+</style>
+<link rel="stylesheet" href="/assets/interior-v1.css">
+<style id="hora">
+/* ── el día del oro ── */
+.dia{margin:36px 0 0;padding:0;--oro:#F0C24B;color:#CFE3DA}
+.dia-z{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 26px}
+.dia-z label{font-weight:600;color:#fff}
+.dia-z select{min-height:48px;max-width:100%;padding:0 40px 0 14px;border:1.5px solid #5E8F7D;border-radius:12px;font:600 1rem/1.2 Inter,system-ui,sans-serif;color:#fff;background:var(--botella-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237EF0C2' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;appearance:none;-webkit-appearance:none;text-overflow:ellipsis}
+.container .dia-t{font-size:.9375rem;font-weight:600;color:#CFE3DA;margin:0 0 6px}
+.dia-t i{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--oro);margin-right:8px}.dia-t.s i{background:var(--menta)}
+.dia-g{position:relative;padding-left:40px}
+.cols{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));align-items:end;height:220px;border-bottom:1.5px solid #5E8F7D;background:linear-gradient(#1F5141,#1F5141) 0 calc(100% - 220px*10/26)/100% 1px no-repeat,linear-gradient(#1F5141,#1F5141) 0 calc(100% - 220px*20/26)/100% 1px no-repeat}
+.cols>span{position:relative;height:calc(var(--v)*100%);margin:0 2px;border-radius:5px 5px 0 0;background:var(--oro);opacity:.62}
+.cols.s{height:58px;align-items:start;border:0;background:none;margin-top:32px}.cols.s>span{border-radius:0 0 4px 4px;background:var(--menta);min-height:2px}
+.cols>.x{opacity:1}.cols>.no{height:100%;opacity:1;border-radius:0;background:repeating-linear-gradient(135deg,transparent 0 5px,#1F5141 5px 7px)}.cols.s>.no{background:none}
+.cols b{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);padding-bottom:5px;font:750 1.0625rem/1 var(--titular);color:#fff;white-space:nowrap;display:none}.cols .x b{display:block}
+.cols em{position:absolute;left:50%;bottom:8px;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;font:650 .8125rem/1 Inter,system-ui,sans-serif;color:#08261D;white-space:nowrap}
+.cols .no em{color:#A9C8BB;bottom:12px}
+.esc{position:absolute;left:0;font-size:.8125rem;line-height:1;color:#A9C8BB;transform:translateY(-50%);pointer-events:none;font-variant-numeric:tabular-nums}
+.hrs{position:absolute;left:40px;right:0;top:220px;height:32px;display:grid;grid-template-columns:repeat(24,minmax(0,1fr));align-items:center;font-size:.875rem;font-variant-numeric:tabular-nums;color:#CFE3DA}
+.hrs span{white-space:nowrap;display:flex;justify-content:center}
+.dia input[type=range]{position:absolute;inset:0 0 0 40px;width:calc(100% - 40px);height:100%;margin:0;opacity:0;cursor:pointer;appearance:none;-webkit-appearance:none;touch-action:pan-y}
+.dia input[type=range]::-webkit-slider-runnable-track{height:100%}.dia input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:calc(100%/24);height:100%;min-height:310px}
+.dia input[type=range]::-moz-range-thumb{width:4.1667%;height:100%;border:0;border-radius:0}
+.dia-g:has(input:focus-visible){outline:3px solid var(--rayo);outline-offset:8px;border-radius:6px}
+.container .dia .dia-t.s{margin:8px 0 0}
+.lee{margin-top:26px;padding-top:22px;border-top:1px solid var(--botella-l)}
+.container .lee .q{font:750 clamp(1.6rem,3.4vw,2.2rem)/1.1 var(--titular);letter-spacing:-.02em;color:#fff;margin:0 0 16px}
+.lee dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin:0}.lee dl>div{display:flex;flex-direction:column}
+.lee dd{margin:0;font:750 clamp(1.5rem,3vw,1.95rem)/1.15 var(--titular);color:var(--oro);font-variant-numeric:tabular-nums}.lee dd small{font:600 .9375rem/1.2 Inter,system-ui,sans-serif;color:#CFE3DA;margin-left:8px}
+.lee .s dd{color:var(--menta)}.lee dt{order:2;font-size:1rem;line-height:1.45;margin-top:4px;color:#CFE3DA}
+.container .lee .p{margin:0;font-size:1.0625rem;color:#CFE3DA;max-width:34em}.lee [hidden]{display:none}
+.container .dia-n{font-size:.9375rem;line-height:1.5;color:#A9C8BB;margin:22px 0 0;max-width:44em}
+.dia details{margin-top:10px}.dia summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:var(--menta);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.dia table{background:#fff}
+.container h3+.tabla-scroll{margin-top:10px}.paises td{white-space:nowrap}.paises td:first-child{white-space:normal;min-width:8.5em;font-weight:650;color:var(--ink);background:#fff}.paises td:first-child,.paises th:first-child{position:sticky;left:0;z-index:1}.paises th:first-child{background:var(--surface)}
+.camino{margin:26px 0 30px;padding:26px 28px 24px;background:var(--surface);border-radius:20px}
+.camino figcaption{font-weight:650;color:var(--ink);font-size:1.0625rem;margin-bottom:52px}
+.camino .v{position:relative;height:14px;border-radius:7px;background:#CBD8D2;margin:0 6px}
+.camino .v>i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:#C08A12}
+.camino .v>span{position:absolute;top:-4px;width:4px;height:22px;margin-left:-2px;border-radius:2px;background:var(--ink)}
+.camino .v>span b{position:absolute;left:50%;transform:translateX(-50%);bottom:28px;white-space:nowrap;font:650 .9375rem/1.2 Inter,system-ui,sans-serif;color:var(--ink);text-align:center}
+.camino .e{display:flex;justify-content:space-between;margin-top:12px;font-size:.9375rem;font-weight:600;color:var(--body)}
+@media (max-width:760px){.dia-g{padding-left:32px}.hrs{left:32px}.dia input[type=range]{left:32px;width:calc(100% - 32px)}.lee dl{grid-template-columns:minmax(0,1fr);gap:16px}.cols>span{margin:0 1px;border-radius:3px 3px 0 0}.camino{padding:22px 16px 20px}.camino .v>span:nth-of-type(-n+2){display:none}.camino figcaption{font-size:1rem}.container .corta td,.container .corta th{padding-left:10px;padding-right:10px}}
+</style>
+<script>/* Pixel de Whop DIFERIDO: su fingerprint.js se comia 2,5 s de CPU en movil y congelaba la pagina al abrirla (Lighthouse movil 50/100). El snippet de Whop va INTACTO dentro de cargar(); solo se ejecuta 4 s despues de que la pagina haya cargado y el navegador este libre. */(function(){var hecho=!1;function cargar(){if(hecho)return;hecho=!0;!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_iqmhpJFP93GDsv");whop.track("page");}function luego(){"requestIdleCallback"in window?requestIdleCallback(cargar,{timeout:3000}):cargar()}function tras(){setTimeout(luego,4000)}document.readyState==="complete"?tras():addEventListener("load",tras)})();</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "¿A qué hora se mueve más el oro?",
+   "description": "En España, de 14:00 a 17:00: en cada una de esas horas recorre unos 23 $, casi el doble que por la noche. Hay otro arranque a las 2:00, con la apertura de China. Lo hemos medido con 112 días de precio real, cambio a cambio.",
+   "url": "https://signalreplicator.com/a-que-hora-se-mueve-el-oro.html",
+   "inLanguage": "es",
+   "datePublished": "2026-12-27",
+   "dateModified": "2026-12-27",
+   "image": "https://signalreplicator.com/assets/og/a-que-hora-se-mueve-el-oro.png",
+   "author": {
+    "@type": "Organization",
+    "name": "SignalReplicator",
+    "url": "https://signalreplicator.com/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "SignalReplicator",
+    "url": "https://signalreplicator.com/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "¿A qué hora abre y cierra el oro en España?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Abre a las 00:00 del lunes y cierra el viernes a las 23:00. De lunes a jueves para una hora, de 23:00 a 00:00. En unos días de marzo y de noviembre va todo una hora antes. Algunos brókers abren o cierran unos minutos antes o después."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cuál es la mejor hora para operar oro?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Depende de qué busques. Para que un objetivo corto llegue pronto, de 14:00 a 17:00 en España es cuando más se mueve, y también cuando antes salta un stop. Para entrar con calma, de 19:00 a 22:00 se mueve la mitad."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Qué horas evito si no quiero sustos?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Las 14:30 en España los días de inflación o de empleo de Estados Unidos: el primer viernes de mes suele salir el dato de empleo. Tu calendario económico te dice qué días tocan."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Por qué mi MetaTrader marca otra hora?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "MetaTrader enseña la hora del servidor de tu bróker, no la tuya. Muchos van dos o tres horas por delante de Londres. Mira la hora de la última vela y compárala con tu reloj."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿De dónde salen estos datos?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "De 1.846 horas de mercado, del 13 de julio al 24 de diciembre de 2026, con todos los cambios de precio del oro al contado que publica Dukascopy. Las señales son 2.101 de 53 canales gratuitos de Telegram, del 25 de noviembre al 25 de diciembre. No decimos cuáles son."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script src="/assets/socio.js" defer></script>
+<meta name="theme-color" content="#08261D">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SignalReplicator">
+<meta property="og:url" content="https://signalreplicator.com/a-que-hora-se-mueve-el-oro.html">
+<meta property="og:title" content="¿A qué hora se mueve más el oro (XAUUSD)? Por países">
+<meta property="og:description" content="El oro hora a hora en España, México, Colombia, Chile y Argentina: cuándo se mueve más, cuándo para y cuánto se va el precio si entras un minuto tarde.">
+<meta property="og:image" content="https://signalreplicator.com/assets/og/a-que-hora-se-mueve-el-oro.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<!-- cabecera -->
+<header class="cab"><div class="ancho">
+<a class="logo" href="/"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a>
+<nav class="nav" aria-label="Menú"><ul><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li></ul></nav>
+<div class="cab-d"><a class="idioma" href="/best-time-to-trade-gold.html" hreflang="en" lang="en">English</a>
+<a class="entrar" href="https://app.signalreplicator.com/">Acceder</a><a class="boton peq" href="https://app.signalreplicator.com/auth?modo=registro">Empezar gratis</a>
+<details class="menu"><summary aria-label="Menú"><span></span></summary><ul><li class="m-entrar"><a href="https://app.signalreplicator.com/">Acceder</a></li><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li>
+<li><a href="/best-time-to-trade-gold.html">English</a></li></ul></details></div>
+</div></header>
+<!-- /cabecera -->
+
+<div class="container">
+
+  <div class="entrada">
+<h1>¿A qué hora se mueve más el oro?</h1>
+  <p class="subtitle">En España, de 14:00 a 17:00: en cada una de esas horas recorre unos 23 $, casi el doble que por la noche. Hay otro arranque a las 2:00, con la apertura de China. Lo hemos medido con 112 días de precio real, cambio a cambio.</p>
+  <figure class="dia" id="dia">
+    <div class="dia-z"><label for="h-z">Ver la hora de</label><select id="h-z"><option value="Europe/Madrid" selected>España</option><option value="Atlantic/Canary">Canarias</option><option value="America/Mexico_City">México y Centroamérica</option><option value="America/Bogota">Colombia, Perú, Ecuador y Panamá</option><option value="America/Caracas">Venezuela, Bolivia y R. Dominicana</option><option value="America/Santiago">Chile</option><option value="America/Argentina/Buenos_Aires">Argentina y Uruguay</option><option value="America/New_York">Miami y Nueva York</option></select></div>
+    <p class="dia-t"><i></i>Lo que recorre el oro en cada hora</p>
+    <div class="dia-g">
+      <div class="cols" id="h-a" aria-hidden="true"><span class="" style="--v:0.442"><b>11,5 $</b></span><span class="" style="--v:0.658"><b>17,1 $</b></span><span class="" style="--v:0.858"><b>22,3 $</b></span><span class="" style="--v:0.665"><b>17,3 $</b></span><span class="" style="--v:0.523"><b>13,6 $</b></span><span class="" style="--v:0.419"><b>10,9 $</b></span><span class="" style="--v:0.681"><b>17,7 $</b></span><span class="" style="--v:0.546"><b>14,2 $</b></span><span class="" style="--v:0.527"><b>13,7 $</b></span><span class="" style="--v:0.554"><b>14,4 $</b></span><span class="" style="--v:0.531"><b>13,8 $</b></span><span class="" style="--v:0.442"><b>11,5 $</b></span><span class="" style="--v:0.469"><b>12,2 $</b></span><span class="" style="--v:0.546"><b>14,2 $</b></span><span class="x" style="--v:0.908"><b>23,6 $</b></span><span class="" style="--v:0.908"><b>23,6 $</b></span><span class="" style="--v:0.858"><b>22,3 $</b></span><span class="" style="--v:0.631"><b>16,4 $</b></span><span class="" style="--v:0.519"><b>13,5 $</b></span><span class="" style="--v:0.473"><b>12,3 $</b></span><span class="" style="--v:0.469"><b>12,2 $</b></span><span class="" style="--v:0.438"><b>11,4 $</b></span><span class="" style="--v:0.342"><b>8,9 $</b></span><span class="no"><em>pausa</em></span></div>
+      <span class="esc" style="top:calc(220px*16/26)" aria-hidden="true">10 $</span><span class="esc" style="top:calc(220px*6/26)" aria-hidden="true">20 $</span>
+      <div class="hrs" id="h-h" aria-hidden="true"><span>0:00</span><span></span><span></span><span></span><span></span><span></span><span>6:00</span><span></span><span></span><span></span><span></span><span></span><span>12:00</span><span></span><span></span><span></span><span></span><span></span><span>18:00</span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="cols s" id="h-b" aria-hidden="true"><span class="" style="--v:0.169"></span><span class="" style="--v:0.100"></span><span class="" style="--v:0.185"></span><span class="" style="--v:0.254"></span><span class="" style="--v:0.131"></span><span class="" style="--v:0.131"></span><span class="" style="--v:0.115"></span><span class="" style="--v:0.308"></span><span class="" style="--v:0.608"></span><span class="" style="--v:0.792"></span><span class="" style="--v:0.600"></span><span class="" style="--v:0.400"></span><span class="" style="--v:0.438"></span><span class="" style="--v:0.785"></span><span class="x" style="--v:0.946"></span><span class="" style="--v:0.692"></span><span class="" style="--v:0.438"></span><span class="" style="--v:0.162"></span><span class="" style="--v:0.115"></span><span class="" style="--v:0.192"></span><span class="" style="--v:0.069"></span><span class="" style="--v:0.038"></span><span class="" style="--v:0.015"></span><span class="no"></span></div>
+      <input type="range" id="h-i" min="0" max="23" step="1" value="14" aria-label="Hora" aria-valuetext="14:00">
+    </div>
+    <p class="dia-t s"><i></i>Señales que mandan los canales</p>
+    <div class="lee" aria-live="polite">
+      <p class="q" id="h-q">De 14:00 a 15:00</p>
+      <dl id="h-d"><div><dd><span id="h-r">23,6 $</span><small id="h-rp">236 pips</small></dd><dt>recorre el oro en esa hora, de su punto más bajo al más alto</dt></div>
+      <div><dd><span id="h-m">1,10 $</span><small id="h-mp">11 pips</small></dd><dt>se ha ido el precio si entras 1 minuto tarde</dt></div>
+      <div class="s"><dd id="h-s">12 %</dd><dt>de las señales de oro llegan a esta hora</dt></div></dl>
+      <p class="p" id="h-p" hidden>El mercado del oro para una hora cada día. No hay precio ni se puede abrir ni cerrar nada.</p>
+    </div>
+    <p class="dia-n">La mitad de los días recorre más y la otra mitad, menos. 1 pip = 0,10 $. La hora de tu país se calcula en tu navegador, con el cambio de hora ya contado; no se guarda.</p>
+    <details><summary>Ver las 24 horas en una tabla</summary><div class="tabla-scroll"><table class="corta"><thead><tr><th>Hora</th><th>Recorre</th><th>Se va en 1 minuto</th><th>Spread</th><th>Señales</th></tr></thead><tbody id="h-t"><tr><td>0:00</td><td>11,5 $</td><td>0,62 $</td><td>0,65 $</td><td>2,2 %</td></tr><tr><td>1:00</td><td>17,1 $</td><td>0,87 $</td><td>0,60 $</td><td>1,3 %</td></tr><tr><td>2:00</td><td>22,3 $</td><td>1,16 $</td><td>0,64 $</td><td>2,4 %</td></tr><tr><td>3:00</td><td>17,3 $</td><td>0,93 $</td><td>0,61 $</td><td>3,3 %</td></tr><tr><td>4:00</td><td>13,6 $</td><td>0,70 $</td><td>0,59 $</td><td>1,7 %</td></tr><tr><td>5:00</td><td>10,9 $</td><td>0,54 $</td><td>0,57 $</td><td>1,7 %</td></tr><tr><td>6:00</td><td>17,7 $</td><td>0,82 $</td><td>0,60 $</td><td>1,5 %</td></tr><tr><td>7:00</td><td>14,2 $</td><td>0,77 $</td><td>0,58 $</td><td>4,0 %</td></tr><tr><td>8:00</td><td>13,7 $</td><td>0,77 $</td><td>0,51 $</td><td>7,9 %</td></tr><tr><td>9:00</td><td>14,4 $</td><td>0,79 $</td><td>0,53 $</td><td>10,3 %</td></tr><tr><td>10:00</td><td>13,8 $</td><td>0,72 $</td><td>0,52 $</td><td>7,8 %</td></tr><tr><td>11:00</td><td>11,5 $</td><td>0,61 $</td><td>0,52 $</td><td>5,2 %</td></tr><tr><td>12:00</td><td>12,2 $</td><td>0,57 $</td><td>0,52 $</td><td>5,7 %</td></tr><tr><td>13:00</td><td>14,2 $</td><td>0,70 $</td><td>0,52 $</td><td>10,2 %</td></tr><tr><td>14:00</td><td>23,6 $</td><td>1,10 $</td><td>0,52 $</td><td>12,3 %</td></tr><tr><td>15:00</td><td>23,6 $</td><td>1,18 $</td><td>0,53 $</td><td>9,0 %</td></tr><tr><td>16:00</td><td>22,3 $</td><td>1,17 $</td><td>0,52 $</td><td>5,7 %</td></tr><tr><td>17:00</td><td>16,4 $</td><td>0,85 $</td><td>0,51 $</td><td>2,1 %</td></tr><tr><td>18:00</td><td>13,5 $</td><td>0,69 $</td><td>0,51 $</td><td>1,5 %</td></tr><tr><td>19:00</td><td>12,3 $</td><td>0,62 $</td><td>0,51 $</td><td>2,5 %</td></tr><tr><td>20:00</td><td>12,2 $</td><td>0,61 $</td><td>0,51 $</td><td>0,9 %</td></tr><tr><td>21:00</td><td>11,4 $</td><td>0,65 $</td><td>0,50 $</td><td>0,5 %</td></tr><tr><td>22:00</td><td>8,9 $</td><td>0,42 $</td><td>0,55 $</td><td>0,2 %</td></tr><tr><td>23:00</td><td>–</td><td>–</td><td>–</td><td>–</td></tr></tbody></table></div></details>
+  </figure>
+</div>
+
+  <h2 id="paises">El horario del oro en tu país</h2>
+  <p>El oro abre el domingo por la tarde y cierra el viernes a las 17:00, siempre hora de Nueva York. En medio para una hora cada día. Eso, en cada sitio, cae así:</p>
+  <h3>De noviembre a mediados de marzo</h3>
+<div class="tabla-scroll"><table class="corta paises"><thead><tr><th>País</th><th>Más movimiento</th><th>Arranque de China</th><th>Pausa</th><th>Abre la semana</th></tr></thead><tbody><tr><td>España</td><td>14:00–17:00</td><td>2:00–3:00</td><td>23:00–0:00</td><td>lun 0:00</td></tr><tr><td>México y Centroamérica</td><td>7:00–10:00</td><td>19:00–20:00</td><td>16:00–17:00</td><td>dom 17:00</td></tr><tr><td>Colombia, Perú, Ecuador y Panamá</td><td>8:00–11:00</td><td>20:00–21:00</td><td>17:00–18:00</td><td>dom 18:00</td></tr><tr><td>Venezuela, Bolivia y R. Dominicana</td><td>9:00–12:00</td><td>21:00–22:00</td><td>18:00–19:00</td><td>dom 19:00</td></tr><tr><td>Chile</td><td>10:00–13:00</td><td>22:00–23:00</td><td>19:00–20:00</td><td>dom 20:00</td></tr><tr><td>Argentina y Uruguay</td><td>10:00–13:00</td><td>22:00–23:00</td><td>19:00–20:00</td><td>dom 20:00</td></tr><tr><td>Miami y Nueva York</td><td>8:00–11:00</td><td>20:00–21:00</td><td>17:00–18:00</td><td>dom 18:00</td></tr></tbody></table></div>
+  <h3>De mediados de marzo a noviembre</h3>
+<div class="tabla-scroll"><table class="corta paises"><thead><tr><th>País</th><th>Más movimiento</th><th>Arranque de China</th><th>Pausa</th><th>Abre la semana</th></tr></thead><tbody><tr><td>España</td><td>14:00–17:00</td><td>3:00–4:00</td><td>23:00–0:00</td><td>lun 0:00</td></tr><tr><td>México y Centroamérica</td><td>6:00–9:00</td><td>19:00–20:00</td><td>15:00–16:00</td><td>dom 16:00</td></tr><tr><td>Colombia, Perú, Ecuador y Panamá</td><td>7:00–10:00</td><td>20:00–21:00</td><td>16:00–17:00</td><td>dom 17:00</td></tr><tr><td>Venezuela, Bolivia y R. Dominicana</td><td>8:00–11:00</td><td>21:00–22:00</td><td>17:00–18:00</td><td>dom 18:00</td></tr><tr><td>Chile</td><td>8:00–11:00</td><td>21:00–22:00</td><td>17:00–18:00</td><td>dom 18:00</td></tr><tr><td>Argentina y Uruguay</td><td>9:00–12:00</td><td>22:00–23:00</td><td>18:00–19:00</td><td>dom 19:00</td></tr><tr><td>Miami y Nueva York</td><td>8:00–11:00</td><td>21:00–22:00</td><td>17:00–18:00</td><td>dom 18:00</td></tr></tbody></table></div>
+  <p>Entre una tabla y otra hay unos días raros, porque cada país cambia la hora en una fecha. En España, por ejemplo, todo va una hora antes las dos últimas semanas de marzo y unos días a principios de noviembre. En Chile va una hora después de septiembre a noviembre. El gráfico de arriba ya lo tiene en cuenta.</p>
+
+  <h2 id="porque">Por qué a esas horas</h2>
+  <ul>
+    <li><strong>8:30 en Nueva York.</strong> Es la hora a la que Estados Unidos publica la inflación, el paro y casi todos los datos que mueven el dólar. El oro se paga en dólares y reacciona en el mismo segundo.</li>
+    <li><strong>9:30 en Nueva York.</strong> Abre la bolsa. Londres sigue trabajando, así que hay más gente comprando y vendiendo que en ningún otro momento.</li>
+    <li><strong>9:00 en Pekín.</strong> Abren los mercados de China, uno de los países que más oro compran. En España son las 2:00 en invierno y las 3:00 en verano.</li>
+    <li><strong>La última hora antes de la pausa.</strong> Es la más quieta: 9 $ de recorrido.</li>
+  </ul>
+  <p>Que se mueva más no dice hacia dónde. En las horas fuertes un objetivo llega antes, y un stop también: <a href="/cuanto-es-un-pip-en-oro.html">el stop más habitual son 10 $</a>, y el oro recorre más del doble en una de esas horas.</p>
+
+  <h2 id="tarde">Lo que se va el precio mientras abres la operación</h2>
+  <p>La hora con más movimiento es también la hora en la que más señales mandan los canales: a las 14:00 en España llega el 12 %. Entre las 14:00 y las 17:00, más de una de cada cuatro. Justo cuando menos tiempo tienes para copiarla a mano.</p>
+  <p>Hemos mirado cuánto se aleja el precio de donde estaba, minuto a minuto, en esas tres horas. El primer objetivo de una señal de oro suele estar a 6 $ (lo medimos en 49 canales):</p>
+<figure class="camino"><figcaption>Camino hasta el primer objetivo: 6 $</figcaption>
+  <div class="v" role="img" aria-label="10 segundos: 0,53 $; 30 segundos: 0,83 $; 1 minuto: 1,15 $; 5 minutos: 2,73 $"><i style="width:45.6%"></i><span style="left:8.9%"><b>10 s</b></span><span style="left:13.8%"><b>30 s</b></span><span style="left:19.2%"><b>1 min</b></span><span style="left:45.6%"><b>5 min</b></span></div>
+  <div class="e" aria-hidden="true"><span>entrada</span><span>objetivo</span></div></figure>
+  <div class="tabla-scroll"><table class="corta"><thead><tr><th>Si tardas</th><th>En las tres horas fuertes</th><th>En horas tranquilas</th></tr></thead><tbody><tr><td><strong>10 segundos</strong></td><td>0,53 $ (5 pips)</td><td>0,27 $ (3 pips)</td></tr><tr><td><strong>30 segundos</strong></td><td>0,83 $ (8 pips)</td><td>0,44 $ (4 pips)</td></tr><tr><td><strong>1 minuto</strong></td><td>1,15 $ (12 pips)</td><td>0,63 $ (6 pips)</td></tr><tr><td><strong>5 minutos</strong></td><td>2,73 $ (27 pips)</td><td>1,43 $ (14 pips)</td></tr></tbody></table></div>
+  <p>Un minuto es una quinta parte del camino hasta el primer objetivo. Y una de cada diez veces son más de 3,30 $: más de la mitad.</p>
+  <p>Unas veces se va a tu favor y otras en contra. Lo que cambia siempre es la operación: el stop y el objetivo siguen donde los puso el canal, pero tú entras en otro sitio. Puedes ver cuánto dinero es con tu lote en <a href="/calculadora.html">la calculadora de llegar tarde</a>.</p>
+  <p>Eso sí: llegar a tiempo no arregla un canal malo. En <a href="/senales-oro-telegram-estudio.html">nuestro estudio de canales de oro</a>, lo que decide el mes es el canal que eliges.</p>
+
+  <h2 id="spread">El spread casi no cambia con la hora</h2>
+  <p>En nuestros datos está entre 0,50 $ y 0,64 $ casi todo el día. Solo sube algo al volver de la pausa diaria. Tu bróker tendrá el suyo, pero la idea vale: lo que decide el precio al que entras no es el spread, es lo que tardas.</p>
+
+  <h2 id="dia">¿Importa el día de la semana?</h2>
+  <p>Poco. De media, cada hora recorre 15 $ el martes, que es el más tranquilo, y 18 $ el viernes. Hay más diferencia entre las 14:00 y las 22:00 del mismo día que entre un martes y un viernes.</p>
+
+  <h2 id="faq">Preguntas frecuentes</h2>
+  <div class="faq">
+    <h3>¿A qué hora abre y cierra el oro en España?</h3>
+    <p>Abre a las 00:00 del lunes y cierra el viernes a las 23:00. De lunes a jueves para una hora, de 23:00 a 00:00. En unos días de marzo y de noviembre va todo una hora antes. Algunos brókers abren o cierran unos minutos antes o después.</p>
+
+    <h3>¿Cuál es la mejor hora para operar oro?</h3>
+    <p>Depende de qué busques. Para que un objetivo corto llegue pronto, de 14:00 a 17:00 en España es cuando más se mueve, y también cuando antes salta un stop. Para entrar con calma, de 19:00 a 22:00 se mueve la mitad.</p>
+
+    <h3>¿Qué horas evito si no quiero sustos?</h3>
+    <p>Las 14:30 en España los días de inflación o de empleo de Estados Unidos: el primer viernes de mes suele salir el dato de empleo. Tu calendario económico te dice qué días tocan.</p>
+
+    <h3>¿Por qué mi MetaTrader marca otra hora?</h3>
+    <p>MetaTrader enseña la hora del servidor de tu bróker, no la tuya. Muchos van dos o tres horas por delante de Londres. Mira la hora de la última vela y compárala con tu reloj.</p>
+
+    <h3>¿De dónde salen estos datos?</h3>
+    <p>De 1.846 horas de mercado, del 13 de julio al 24 de diciembre de 2026, con todos los cambios de precio del oro al contado que publica Dukascopy. Las señales son 2.101 de 53 canales gratuitos de Telegram, del 25 de noviembre al 25 de diciembre. No decimos cuáles son.</p>
+
+  </div>
+
+  <div class="cta">
+    <h3>La señal de las 14:00 no te espera</h3>
+    <p style="margin-bottom:6px">SignalReplicator lee el mensaje del canal y abre la operación en tu MT4 o MT5, también a las dos de la mañana. Y si el precio ya se ha ido, puedes decirle que no entre.</p>
+    <a href="/" class="boton">Ver cómo funciona</a>
+  </div>
+
+</div>
+
+<script type="application/json" id="h-datos">{"ny":{"3":{"n":81,"r":14.4,"r90":23.0,"sp":0.53,"m":[0.33,0.55,0.79,1.79],"m90":2.2,"s":10.3},"4":{"n":79,"r":13.8,"r90":21.2,"sp":0.52,"m":[0.3,0.51,0.72,1.68],"m90":2.0,"s":7.8},"5":{"n":79,"r":11.5,"r90":19.7,"sp":0.52,"m":[0.28,0.43,0.61,1.39],"m90":1.8,"s":5.2},"6":{"n":80,"r":12.2,"r90":19.9,"sp":0.52,"m":[0.25,0.42,0.57,1.44],"m90":1.7,"s":5.7},"7":{"n":80,"r":14.2,"r90":24.8,"sp":0.52,"m":[0.3,0.49,0.7,1.66],"m90":2.1,"s":10.2},"8":{"n":79,"r":23.6,"r90":54.3,"sp":0.52,"m":[0.51,0.8,1.1,2.67],"m90":3.4,"s":12.3},"9":{"n":82,"r":23.6,"r90":37.8,"sp":0.53,"m":[0.57,0.85,1.18,2.82],"m90":3.4,"s":9.0},"10":{"n":83,"r":22.3,"r90":42.6,"sp":0.52,"m":[0.52,0.83,1.17,2.71],"m90":3.3,"s":5.7},"11":{"n":85,"r":16.4,"r90":30.8,"sp":0.51,"m":[0.39,0.62,0.85,1.99],"m90":2.5,"s":2.1},"12":{"n":85,"r":13.5,"r90":27.1,"sp":0.51,"m":[0.31,0.49,0.69,1.64],"m90":2.0,"s":1.5},"13":{"n":81,"r":12.3,"r90":19.4,"sp":0.51,"m":[0.27,0.44,0.62,1.43],"m90":1.8,"s":2.5},"14":{"n":79,"r":12.2,"r90":26.3,"sp":0.51,"m":[0.26,0.44,0.61,1.41],"m90":1.9,"s":0.9},"15":{"n":77,"r":11.4,"r90":21.7,"sp":0.5,"m":[0.27,0.45,0.65,1.46],"m90":2.0,"s":0.5},"16":{"n":76,"r":8.9,"r90":17.4,"sp":0.55,"m":[0.19,0.31,0.42,0.98],"m90":1.3,"s":0.2}},"utc":{"0":{"n":80,"r":17.1,"r90":31.6,"sp":0.6,"m":[0.37,0.62,0.87,2.1],"m90":2.5,"s":1.3},"1":{"n":80,"r":22.3,"r90":39.5,"sp":0.64,"m":[0.51,0.85,1.16,2.71],"m90":3.3,"s":2.4},"2":{"n":80,"r":17.3,"r90":35.1,"sp":0.61,"m":[0.4,0.66,0.93,2.19],"m90":2.6,"s":3.3},"3":{"n":80,"r":13.6,"r90":25.7,"sp":0.59,"m":[0.3,0.51,0.7,1.65],"m90":2.1,"s":1.7},"4":{"n":80,"r":10.9,"r90":19.0,"sp":0.57,"m":[0.23,0.38,0.54,1.36],"m90":1.6,"s":1.7},"5":{"n":81,"r":17.7,"r90":28.1,"sp":0.6,"m":[0.34,0.59,0.82,2.01],"m90":2.5,"s":1.5},"6":{"n":80,"r":14.2,"r90":22.5,"sp":0.58,"m":[0.35,0.56,0.77,1.8],"m90":2.1,"s":4.0},"7":{"n":39,"r":13.7,"r90":26.2,"sp":0.51,"m":[0.31,0.54,0.77,1.78],"m90":2.1,"s":7.9},"22":{"n":41,"r":9.3,"r90":18.7,"sp":0.79,"m":[0.17,0.31,0.42,0.99],"m90":1.3,"s":0.0},"23":{"n":79,"r":11.5,"r90":27.1,"sp":0.65,"m":[0.27,0.45,0.62,1.45],"m90":2.0,"s":2.2}},"t":{"lang":"es","de":"De {a} a {b}","r":"recorre el oro en esa hora, de su punto más bajo al más alto","m":"se ha ido el precio si entras 1 minuto tarde","s":"de las señales de oro llegan a esta hora","pausa":"El mercado del oro para una hora cada día. No hay precio ni se puede abrir ni cerrar nada.","pips":"{p} pips","vt":"{h}: {r}","para":"pausa","ahora":"ahora","aqui":"Este dispositivo"},"max":[26,13]}</script>
+<script src="/assets/hora-oro-v1.js" defer></script>
+<!-- pie -->
+<footer class="pie"><div class="ancho">
+<div class="pie-c"><a class="logo" href="/"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a><div><h2>Producto</h2><ul><li><a href="https://app.signalreplicator.com/demo" target="_blank" rel="noopener">Demo del panel</a></li><li><a href="/#precio">Precio</a></li><li><a href="/prueba-tu-senal.html">Prueba tu señal</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray de canales</a></li><li><a href="/calculadora.html">Lo que cuesta llegar tarde</a></li><li><a href="https://status.signalreplicator.com" target="_blank" rel="noopener">Estado del servicio</a></li></ul></div><div><h2>Guías</h2><ul><li><a href="/copiar-senales-telegram-metatrader.html">Cómo copiar señales</a></li><li><a href="/operar-metatrader-desde-telegram.html">Operar desde Telegram</a></li><li><a href="/canal-senales-telegram-fiable.html">¿Es fiable tu canal?</a></li><li><a href="/senales-oro-telegram-estudio.html">¿Ganan las señales de oro?</a></li><li><a href="/cuanto-es-un-pip-en-oro.html">Cuánto es un pip en el oro</a></li><li><a href="/a-que-hora-se-mueve-el-oro.html">A qué hora se mueve el oro</a></li><li><a href="/cuentas-fondeo-copiar-senales.html">Señales y cuentas de fondeo</a></li><li><a href="/comparativa.html">Comparativa de copiadores</a></li><li><a href="/mejor-copiador-senales-telegram.html">Cuál elegir</a></li><li><a href="/servidores-metatrader.html">Servidores de MetaTrader</a></li><li><a href="/alternativa-cornix-mt4-mt5.html">Cornix para MT4 y MT5</a></li><li><a href="/alternativa-telegramfxcopier.html">Alternativa a TelegramFxCopier</a></li><li><a href="/alternativa-trade2sync.html">Alternativa a Trade2Sync</a></li></ul></div><div><h2>Canales</h2><ul><li><a href="/afiliados.html">Programa para canales</a></li><li><a href="/a-medida.html">Software a medida</a></li></ul></div><div><h2>Legal</h2><ul><li><a href="/terminos.html">Términos</a></li><li><a href="/privacidad.html">Privacidad</a></li><li><a href="/reembolso.html">Reembolso</a></li><li><a href="https://es.trustpilot.com/evaluate/signalreplicator.com" target="_blank" rel="noopener">Deja tu opinión</a></li></ul></div></div>
+<p>El trading de CFD conlleva riesgo de pérdida. Las señales las publican terceros y son informativas: SignalReplicator no las genera, no analiza el mercado y no es un asesor financiero.</p><p>© 2026 SignalReplicator · Sergio García Santos</p>
+</div></footer>
+<!-- /pie -->
+
+</body>
+</html>
