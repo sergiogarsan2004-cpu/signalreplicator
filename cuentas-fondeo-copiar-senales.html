@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Qué cuentas de fondeo dejan copiar señales? 13 normas — SignalReplicator</title>
+<meta name="description" content="Leímos las normas oficiales de 13 empresas de fondeo. 12 prohíben copiar señales de Telegram. Mira FTMO, FundedNext, The5ers y qué pasa si te pillan.">
+<link rel="icon" href="favicon.ico">
+<link rel="canonical" href="https://signalreplicator.com/cuentas-fondeo-copiar-senales.html">
+<link rel="alternate" hreflang="es" href="https://signalreplicator.com/cuentas-fondeo-copiar-senales.html">
+<link rel="alternate" hreflang="en" href="https://signalreplicator.com/prop-firms-copy-trading-signals.html">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Inter AUTOALOJADA (antes Google Fonts: manda la IP del visitante a Google y hacia saltar el texto al cargar) */@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#FFFFFF;--ink:#0F1115;--body:#3A414D;--muted:#6B7280;--faint:#9AA0AB;
+  --green:#10B981;--green-d:#059669;--green-bg:#ECFDF5;--green-bd:#A7F3D0;
+  --amber-bg:#FFFBEB;--amber-bd:#FDE68A;--amber-d:#B45309;
+  --border:#E6E8EB;--surface:#F7F9FA;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--body);font-family:'Inter',-apple-system,system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.container{max-width:920px;margin:0 auto;padding:132px 6% 96px}
+h1{font-size:clamp(30px,4.5vw,44px);font-weight:800;letter-spacing:-1.2px;color:var(--ink);margin-bottom:10px;line-height:1.15}
+.subtitle{color:var(--muted);font-size:14px;margin-bottom:40px;padding-bottom:28px;border-bottom:1px solid var(--border)}
+h2{font-size:22px;font-weight:700;color:var(--ink);margin:52px 0 14px;letter-spacing:-.4px;scroll-margin-top:90px}
+h3{font-size:17px;font-weight:650;color:var(--ink);margin:30px 0 10px}
+p{color:var(--body);margin-bottom:16px;font-size:15.5px}
+strong{color:var(--ink);font-weight:650}
+ul,ol{color:var(--body);font-size:15.5px;padding-left:22px;margin-bottom:16px}
+li{margin-bottom:9px}
+ul li::marker{color:var(--green)}
+ol li::marker{color:var(--green);font-weight:700}
+a{color:var(--green-d);text-decoration:none;font-weight:500}
+a:hover{text-decoration:underline}
+.notice{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--ink);border-radius:10px;padding:16px 18px;margin:24px 0}
+.notice p{margin:0;color:var(--ink);font-size:15px}
+.notice p + p{margin-top:10px}
+.aviso{background:var(--amber-bg);border:1px solid var(--amber-bd);border-left:3px solid var(--amber-d);border-radius:10px;padding:16px 18px;margin:24px 0}
+.aviso p{margin:0;font-size:15px;color:var(--ink)}
+.tabla-scroll{overflow-x:auto;margin:24px 0;border:1px solid var(--border);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface);color:var(--ink);font-weight:650;font-size:13px;letter-spacing:.2px;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.senal{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:18px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:var(--ink);line-height:1.7;white-space:pre-wrap}
+.indice{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px 16px 38px;margin:0 0 30px;font-size:15px}
+.indice li{margin-bottom:6px}
+.indice li:last-child{margin-bottom:0}
+.faq{border-top:1px solid var(--border);padding-top:6px;margin-top:6px}
+.faq h3{margin:22px 0 6px}
+.cta{background:var(--green-bg);border:1px solid var(--green-bd);border-radius:14px;padding:26px;margin:44px 0 0;text-align:center}
+.cta h3{margin-top:0}
+.boton{display:inline-block;background:var(--green);color:#fff;padding:13px 26px;border-radius:10px;font-weight:650;font-size:15px;margin-top:8px}
+.boton:hover{background:var(--green-d);text-decoration:none}
+table.corta{min-width:0}table.corta th{white-space:normal}
+</style>
+<link rel="stylesheet" href="/assets/interior-v1.css">
+<style id="fondeo">
+.ir{display:flex;flex-wrap:wrap;gap:0 20px;margin:10px 0 6px}
+.container .ir a{display:inline-flex;align-items:center;min-height:44px;font-size:1rem;font-weight:600;color:var(--green-d);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.nor{margin:22px 0 18px;border-top:2px solid var(--ink)}
+.nor .fila,.nor .cabe{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.75fr) minmax(0,1.3fr) minmax(0,1.2fr);gap:0 22px}
+.nor .cabe{padding:12px 0;font-size:.9375rem;font-weight:650;color:var(--ink);border-bottom:1px solid var(--border)}
+.nor .fila{padding:18px 0;border-bottom:1px solid var(--border);scroll-margin-top:88px}
+.nor .fila:target{background:var(--surface);box-shadow:0 0 0 12px var(--surface)}
+.container .nor h3{margin:0 0 2px;font-size:1.0625rem;color:var(--ink)}
+.container .nor p{margin:0;font-size:1rem;line-height:1.5}.container .nor .de{font-size:.875rem;color:var(--muted)}
+.container .nor .de a{display:inline-block;padding:4px 0;color:var(--green-d);font-weight:600}
+.nor .et{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nor .no{color:#A32A1C}.nor .lim{color:var(--amber-d)}
+.container .nota{font-size:.9375rem;color:var(--muted);margin:0 0 44px}
+.container .carta{margin:18px 0 34px;padding:20px 22px;border:0;border-radius:4px 16px 16px 16px;background:var(--surface);color:var(--ink);font-size:1.0625rem;line-height:1.6}
+@media (max-width:760px){.nor .cabe{display:none}.nor .fila{grid-template-columns:minmax(0,1fr);gap:8px;padding:18px 0}
+.nor .et{position:static;clip-path:none;white-space:normal;color:var(--muted)}
+.container .nor .de{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px}.container .nor .de br{display:none}.container .nor .de a{padding:12px 0}}
+</style>
+<script>/* Pixel de Whop DIFERIDO: su fingerprint.js se comia 2,5 s de CPU en movil y congelaba la pagina al abrirla (Lighthouse movil 50/100). El snippet de Whop va INTACTO dentro de cargar(); solo se ejecuta 4 s despues de que la pagina haya cargado y el navegador este libre. */(function(){var hecho=!1;function cargar(){if(hecho)return;hecho=!0;!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_iqmhpJFP93GDsv");whop.track("page");}function luego(){"requestIdleCallback"in window?requestIdleCallback(cargar,{timeout:3000}):cargar()}function tras(){setTimeout(luego,4000)}document.readyState==="complete"?tras():addEventListener("load",tras)})();</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "¿Qué cuentas de fondeo dejan copiar señales de Telegram?",
+   "description": "Casi ninguna. Leímos las normas oficiales de 13 empresas: 12 prohíben copiar las señales de otro, y FTMO pone un límite que no depende de ti. Copiar entre tus propias cuentas sí se puede en 10.",
+   "url": "https://signalreplicator.com/cuentas-fondeo-copiar-senales.html",
+   "inLanguage": "es",
+   "datePublished": "2026-12-26",
+   "dateModified": "2026-12-26",
+   "image": "https://signalreplicator.com/assets/og/cuentas-fondeo-copiar-senales.png",
+   "author": {
+    "@type": "Organization",
+    "name": "SignalReplicator",
+    "url": "https://signalreplicator.com/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "SignalReplicator",
+    "url": "https://signalreplicator.com/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "¿FTMO permite copiar señales de Telegram?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No las nombra entre lo prohibido, pero cuenta juntos a todos los que copian la misma fuente. Si pasan de 400.000 $ en total, puede suspender las cuentas. Tampoco deja que otra persona opere por ti."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿FundedNext permite copiar señales?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Prohíbe los servicios de señales y los copiadores en la nube externos, con expulsión permanente. Solo deja copiar entre tus propias cuentas en examen, hasta 300.000 $ en total."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Puedo usar un copiador en una cuenta de fondeo?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Para traer operaciones de un canal, no. Entre tus propias cuentas, en 10 de las 13. Mira también cuál usas: Goat Funded Trader solo admite el suyo."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cambia algo cuando ya he aprobado el examen?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No cuentes con ello. Blueberry Funded lo prohíbe en todas las fases y The5ers no paga las ganancias a quien se salta la norma."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cobráis de estas empresas?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. No hay enlaces de afiliado en esta página y nadie paga por salir en la tabla."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script src="/assets/socio.js" defer></script>
+<meta name="theme-color" content="#08261D">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SignalReplicator">
+<meta property="og:url" content="https://signalreplicator.com/cuentas-fondeo-copiar-senales.html">
+<meta property="og:title" content="¿Qué cuentas de fondeo dejan copiar señales? 13 normas">
+<meta property="og:description" content="Leímos las normas oficiales de 13 empresas de fondeo. 12 prohíben copiar señales de Telegram. Mira FTMO, FundedNext, The5ers y qué pasa si te pillan.">
+<meta property="og:image" content="https://signalreplicator.com/assets/og/cuentas-fondeo-copiar-senales.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<!-- cabecera -->
+<header class="cab"><div class="ancho">
+<a class="logo" href="/"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a>
+<nav class="nav" aria-label="Menú"><ul><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li></ul></nav>
+<div class="cab-d"><a class="idioma" href="/prop-firms-copy-trading-signals.html" hreflang="en" lang="en">English</a>
+<a class="entrar" href="https://app.signalreplicator.com/">Acceder</a><a class="boton peq" href="https://app.signalreplicator.com/auth?modo=registro">Empezar gratis</a>
+<details class="menu"><summary aria-label="Menú"><span></span></summary><ul><li class="m-entrar"><a href="https://app.signalreplicator.com/">Acceder</a></li><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li>
+<li><a href="/prop-firms-copy-trading-signals.html">English</a></li></ul></details></div>
+</div></header>
+<!-- /cabecera -->
+
+<div class="container">
+
+  <div class="entrada">
+<h1>¿Qué cuentas de fondeo dejan copiar señales de Telegram?</h1>
+  <p class="subtitle">Casi ninguna. Leímos las normas oficiales de 13 empresas: 12 prohíben copiar las señales de otro, y FTMO pone un límite que no depende de ti. Copiar entre tus propias cuentas sí se puede en 10.</p>
+</div>
+
+  <h2 id="normas">Qué dice cada empresa</h2>
+  <nav class="ir" aria-label="Ir a tu empresa"><a href="#ftmo">FTMO</a><a href="#alpha-capital">Alpha Capital</a><a href="#audacity">AudaCity Capital</a><a href="#blue-guardian">Blue Guardian</a><a href="#blueberry-funded">Blueberry Funded</a><a href="#brightfunded">BrightFunded</a><a href="#e8-markets">E8 Markets</a><a href="#funded-trading-plus">Funded Trading Plus</a><a href="#fundednext">FundedNext</a><a href="#fxify">FXIFY</a><a href="#goat-funded-trader">Goat Funded Trader</a><a href="#oanda-prop-trader">OANDA Prop Trader</a><a href="#the5ers">The5ers</a></nav>
+  <div class="nor">
+    <div class="cabe" aria-hidden="true"><span>Empresa</span><span>Señales de otro</span><span>Entre tus cuentas</span><span>Qué puede pasar</span></div>
+    <div class="fila" id="ftmo">
+      <div><h3>FTMO</h3><p class="de">Norma del 15 dic 2026<br><a href="https://ftmo.com/en/faq/how-many-accounts-can-i-have/" target="_blank" rel="noopener nofollow" aria-label="Leer su norma: FTMO">Leer su norma</a></p></div>
+      <p><span class="et">Señales de otro:</span> <strong class="lim">Con un límite.</strong> No lo prohíbe por su nombre. Si varios clientes copian la misma fuente y juntos pasan de 400.000 $, puede suspender las cuentas. Su contrato tampoco deja que otro opere por ti.</p>
+      <p><span class="et">Entre tus cuentas:</span> No lo aclara.</p>
+      <p><span class="et">Qué puede pasar:</span> Suspende las cuentas.</p>
+    </div>
+    <div class="fila" id="alpha-capital">
+      <div><h3>Alpha Capital</h3><p class="de">Norma del 17 dic 2026<br><a href="https://alphacapitalgroup.uk/posts/copy-trading-uk-2026-how-it-works-rules-and-prop-firm-policies" target="_blank" rel="noopener nofollow" aria-label="Leer su norma: Alpha Capital">Leer su norma</a></p></div>
+      <p><span class="et">Señales de otro:</span> <strong class="no">No.</strong> Nombra los canales de Telegram y los grupos de señales.</p>
+      <p><span class="et">Entre tus cuentas:</span> Sí, si antes demuestras que son tuyas.</p>
+      <p><span class="et">Qué puede pasar:</span> Revisión y pérdida de la cuenta.</p>
+    </div>
+    <div class="fila" id="audacity">
+      <div><h3>AudaCity Capital</h3><p class="de"><a href="https://audacity.capital/knowledge-center/trading-guidelines/" target="_blank" rel="noopener nofollow" aria-label="Leer su norma: AudaCity Capital">Leer su norma</a></p></div>
+      <p><span class="et">Señales de otro:</span> <strong class="no">No.</strong> Solo puedes copiar desde cuentas que sean tuyas.</p>
+      <p><span class="et">Entre tus cuentas:</span> Sí.</p>
+      <p><span class="et">Qué puede pasar:</span> No lo dice.</p>
+    </div>
+    <div class="fila" id="blue-guardian">
+      <div><h3>Blue Guardian</h3><p class="de">Norma del 14 dic 2026<br><a href="https://blueguardian.com/faq/articles/14062186-1-step-standard-rules" target="_blank" rel="noopener nofollow" aria-label="Leer su norma: Blue Guardian">Leer su norma</a></p></div>
+      <p><span class="et">Señales de otro:</span> <strong class="no">No.</strong> Solo entre cuentas a tu nombre.</p>
+      <p><span class="et">Entre tus cuentas:</span> Sí.</p>
+      <p><span class="et">Qué puede pasar:</span> Te quita ganancias, te niega el cobro o cierra la cuenta.</p>
+    </div>
+    <div class="fila" id="blueberry-funded">
+      <div><h3>Blueberry Funded</h3><p class="de">Norma del 8 oct 2026<br><a href="https://help.blueberryfunded.com/en/articles/9714626-prohibited-strategies-after-march-12-2026" target="_blank" rel="noopener nofollow" aria-label="Leer su norma: Blueberry Funded">Leer su norma</a></p></div>
+      <p><span class="et">Señales de otro:</span> <strong class="no">No.</strong> Incluye los servicios de señales que abren operaciones por ti.</p>
+      <p><span class="et">Entre tus cuentas:</span> Sí.</p>
+      <p><span class="et">Qué puede pasar:</span> Cierre inmediato.</p>
+    </div>
+    <div class="fila" id="brightfunded">
+      <div><h3>BrightFunded</h3><p class="de">Norma del 29 sep 2026<br><a href="https://help.brightfunded.com/en/articles/9241709-is-copy-trading-allowed" target="_blank" rel="noopener nofollow" aria-label="Leer su norma: BrightFunded">Leer su norma</a></p></div>
+      <p><span class="et">Señales de otro:</span> <strong class="no">No.</strong> También prohíbe operar siguiendo las señales de un grupo.</p>
+      <p><span class="et">Entre tus cuentas:</span> Sí, incluso con otras empresas o tu bróker.</p>
+      <p><span class="et">Qué puede pasar:</span> Desde un aviso hasta el cierre.</p>
+    </div>
+    <div class="fila" id="e8-markets">
+      <div><h3>E8 Markets</h3><p class="de">Norma del 14 may 2026<br><a href="https://intercom.help/e8/en/articles/9453469-is-copy-trading-allowed" target="_blank" rel="noopener nofollow" aria-label="Leer su norma: E8 Markets">Leer su norma</a></p></div>
+      <p><span class="et">Señales de otro:</span> <strong class="no">No.</strong> Ni servicios de señales ni equipos que hagan las mismas operaciones.</p>
+      <p><span class="et">Entre tus cuentas:</span> Sí, con el copiador que quieras.</p>
+      <p><span class="et">Qué puede pasar:</span> No lo dice.</p>
+    </div>
+    <div class="fila" id="funded-trading-plus">
+      <div><h3>Funded Trading Plus</h3><p class="de"><a href="https://help.fundedtradingplus.com/do-you-permit-copy-trading/" target="_blank" rel="noopener nofollow" aria-label="Leer su norma: Funded Trading Plus">Leer su norma</a></p></div>
+      <p><span class="et">Señales de otro:</span> <strong class="no">No.</strong> Ni copiar a otro ni dejar que te copien.</p>
+      <p><span class="et">Entre tus cuentas:</span> Sí.</p>
+      <p><span class="et">Qué puede pasar:</span> Puede anular tus ganancias.</p>
+    </div>
+    <div class="fila" id="fundednext">
+      <div><h3>FundedNext</h3><p class="de">Norma del 13 nov 2026<br><a href="https://help.fundednext.com/en/articles/8020351-what-are-the-restricted-prohibited-trading-strategies" target="_blank" rel="noopener nofollow" aria-label="Leer su norma: FundedNext">Leer su norma</a></p></div>
+      <p><span class="et">Señales de otro:</span> <strong class="no">No.</strong> Prohíbe los servicios de señales y los copiadores en la nube externos.</p>
+      <p><span class="et">Entre tus cuentas:</span> Solo entre cuentas en examen, hasta 300.000 $.</p>
+      <p><span class="et">Qué puede pasar:</span> Expulsión permanente.</p>
+    </div>
+    <div class="fila" id="fxify">
+      <div><h3>FXIFY</h3><p class="de"><a href="https://fxify.com/faqs/all-faqs/is-copy-trading-allowed/" target="_blank" rel="noopener nofollow" aria-label="Leer su norma: FXIFY">Leer su norma</a></p></div>
+      <p><span class="et">Señales de otro:</span> <strong class="no">No.</strong> Copiar a un tercero va contra sus condiciones.</p>
+      <p><span class="et">Entre tus cuentas:</span> Sí, salvo en algunos planes. Desde otra empresa, con permiso previo.</p>
+      <p><span class="et">Qué puede pasar:</span> No lo dice.</p>
+    </div>
+    <div class="fila" id="goat-funded-trader">
+      <div><h3>Goat Funded Trader</h3><p class="de">Norma del 16 dic 2026<br><a href="https://help.goatfundedtrader.com/en/articles/15945071-copy-trading-and-signals" target="_blank" rel="noopener nofollow" aria-label="Leer su norma: Goat Funded Trader">Leer su norma</a></p></div>
+      <p><span class="et">Señales de otro:</span> <strong class="no">No.</strong> Ni señales ni copiar a otras personas.</p>
+      <p><span class="et">Entre tus cuentas:</span> Solo entre cuentas de Goat, a mano o con su propio copiador.</p>
+      <p><span class="et">Qué puede pasar:</span> Puede cerrar la cuenta.</p>
+    </div>
+    <div class="fila" id="oanda-prop-trader">
+      <div><h3>OANDA Prop Trader</h3><p class="de"><a href="https://proptrader-help.oanda.com/is-copy-trading-allowed" target="_blank" rel="noopener nofollow" aria-label="Leer su norma: OANDA Prop Trader">Leer su norma</a></p></div>
+      <p><span class="et">Señales de otro:</span> <strong class="no">No.</strong> No deja meter operaciones de ningún servicio de fuera.</p>
+      <p><span class="et">Entre tus cuentas:</span> No.</p>
+      <p><span class="et">Qué puede pasar:</span> Cierre de la cuenta.</p>
+    </div>
+    <div class="fila" id="the5ers">
+      <div><h3>The5ers</h3><p class="de">Norma del 30 nov 2026<br><a href="https://the5ers.com/faqs/prohibited-trading-practices/" target="_blank" rel="noopener nofollow" aria-label="Leer su norma: The5ers">Leer su norma</a></p></div>
+      <p><span class="et">Señales de otro:</span> <strong class="no">No.</strong> Tampoco admite robots de otros si más gente tiene abiertas las mismas operaciones.</p>
+      <p><span class="et">Entre tus cuentas:</span> No lo aclara.</p>
+      <p><span class="et">Qué puede pasar:</span> Expulsión permanente, sin ganancias ni devolución.</p>
+    </div>
+  </div>
+
+  <p class="nota">Leído el 26 dic 2026 en la web de cada empresa. La fecha es la que lleva su página; donde falta, no la pone o no queda clara. Las normas cambian: abre el enlace antes de pagar un examen.</p>
+
+  <h2 id="limite-ftmo">El límite de FTMO</h2>
+  <p>FTMO no nombra las señales entre lo prohibido, pero junta a todos los que copian la misma fuente. Si entre todos pasan de 400.000 $ en cuentas, puede suspenderlas.</p>
+  <p>Cuatro cuentas de 100.000 $ ya llegan al tope. En un canal con miles de miembros no hay forma de saber cuántos están en FTMO, así que el riesgo no lo controlas tú.</p>
+
+  <h2 id="a-mano">¿Y si copio la señal a mano?</h2>
+  <p>No te libra. BrightFunded prohíbe operar siguiendo las señales de un grupo, y no hace excepción si lo haces a mano. Funded Trading Plus avisa de que revisa las operaciones parecidas entre clientes aunque no se abran ni se cierren a la misma hora.</p>
+
+  <h2 id="si-puedes">Lo que sí puedes hacer</h2>
+  <ul>
+    <li><strong>Copiar señales en tu propia cuenta de bróker.</strong> Ahí no hay examen ni normas de otro. Empieza en demo.</li>
+    <li><strong>Copiar entre tus propias cuentas de fondeo.</strong> Se puede en 10 de las 13, con las condiciones de la tabla. Tú decides la operación en una y se repite en las demás.</li>
+    <li><strong>Preguntar por escrito antes de pagar.</strong> Manda esto a su soporte y guarda la respuesta:</li>
+  </ul>
+  <blockquote class="carta">Hola. Antes de comprar el examen quiero confirmar tres cosas. ¿Puedo seguir las señales de un canal de Telegram, a mano o con un programa? ¿Puedo usar un copiador entre mis propias cuentas? Si la norma cambia después de comprar, ¿cuál se me aplica? Gracias.</blockquote>
+
+  <h2 id="sin-leer">Las que faltan</h2>
+  <p><a href="https://help.fundingpips.com/" target="_blank" rel="noopener nofollow">FundingPips</a>, <a href="https://maventrading.com/faqs" target="_blank" rel="noopener nofollow">Maven Trading</a>, <a href="https://help.axi.com/" target="_blank" rel="noopener nofollow">Axi Select</a> y <a href="https://citytradersimperium.com/ea-trading-rules/" target="_blank" rel="noopener nofollow">City Traders Imperium</a> no están en la tabla porque no pudimos leer su norma completa. Búscala en su ayuda antes de pagar.</p>
+
+  <h2 id="faq">Preguntas frecuentes</h2>
+  <div class="faq">
+    <h3>¿FTMO permite copiar señales de Telegram?</h3>
+    <p>No las nombra entre lo prohibido, pero cuenta juntos a todos los que copian la misma fuente. Si pasan de 400.000 $ en total, puede suspender las cuentas. Tampoco deja que otra persona opere por ti.</p>
+
+    <h3>¿FundedNext permite copiar señales?</h3>
+    <p>No. Prohíbe los servicios de señales y los copiadores en la nube externos, con expulsión permanente. Solo deja copiar entre tus propias cuentas en examen, hasta 300.000 $ en total.</p>
+
+    <h3>¿Puedo usar un copiador en una cuenta de fondeo?</h3>
+    <p>Para traer operaciones de un canal, no. Entre tus propias cuentas, en 10 de las 13. Mira también cuál usas: Goat Funded Trader solo admite el suyo.</p>
+
+    <h3>¿Cambia algo cuando ya he aprobado el examen?</h3>
+    <p>No cuentes con ello. Blueberry Funded lo prohíbe en todas las fases y The5ers no paga las ganancias a quien se salta la norma.</p>
+
+    <h3>¿Cobráis de estas empresas?</h3>
+    <p>No. No hay enlaces de afiliado en esta página y nadie paga por salir en la tabla.</p>
+
+  </div>
+
+  <div class="cta">
+    <h3>Nuestro copiador es para tu cuenta de bróker</h3>
+    <p style="margin-bottom:6px">SignalReplicator abre en tu MT4 o MT5 las señales de tus canales de Telegram. No lo conectes a una cuenta de las empresas de esta página.</p>
+    <a href="/" class="boton">Ver cómo funciona</a>
+  </div>
+
+</div>
+
+<!-- pie -->
+<footer class="pie"><div class="ancho">
+<div class="pie-c"><a class="logo" href="/"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a><div><h2>Producto</h2><ul><li><a href="https://app.signalreplicator.com/demo" target="_blank" rel="noopener">Demo del panel</a></li><li><a href="/#precio">Precio</a></li><li><a href="/prueba-tu-senal.html">Prueba tu señal</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray de canales</a></li><li><a href="/calculadora.html">Lo que cuesta llegar tarde</a></li><li><a href="https://status.signalreplicator.com" target="_blank" rel="noopener">Estado del servicio</a></li></ul></div><div><h2>Guías</h2><ul><li><a href="/copiar-senales-telegram-metatrader.html">Cómo copiar señales</a></li><li><a href="/canal-senales-telegram-fiable.html">¿Es fiable tu canal?</a></li><li><a href="/senales-oro-telegram-estudio.html">¿Ganan las señales de oro?</a></li><li><a href="/cuanto-es-un-pip-en-oro.html">Cuánto es un pip en el oro</a></li><li><a href="/cuentas-fondeo-copiar-senales.html">Señales y cuentas de fondeo</a></li><li><a href="/comparativa.html">Comparativa de copiadores</a></li><li><a href="/mejor-copiador-senales-telegram.html">Cuál elegir</a></li><li><a href="/servidores-metatrader.html">Servidores de MetaTrader</a></li><li><a href="/alternativa-cornix-mt4-mt5.html">Cornix para MT4 y MT5</a></li><li><a href="/alternativa-telegramfxcopier.html">Alternativa a TelegramFxCopier</a></li><li><a href="/alternativa-trade2sync.html">Alternativa a Trade2Sync</a></li></ul></div><div><h2>Canales</h2><ul><li><a href="/afiliados.html">Programa para canales</a></li><li><a href="/a-medida.html">Software a medida</a></li></ul></div><div><h2>Legal</h2><ul><li><a href="/terminos.html">Términos</a></li><li><a href="/privacidad.html">Privacidad</a></li><li><a href="/reembolso.html">Reembolso</a></li><li><a href="https://es.trustpilot.com/evaluate/signalreplicator.com" target="_blank" rel="noopener">Deja tu opinión</a></li></ul></div></div>
+<p>El trading de CFD conlleva riesgo de pérdida. Las señales las publican terceros y son informativas: SignalReplicator no las genera, no analiza el mercado y no es un asesor financiero.</p><p>© 2026 SignalReplicator · Sergio García Santos</p>
+</div></footer>
+<!-- /pie -->
+
+</body>
+</html>
