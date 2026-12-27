@@ -7,32 +7,29 @@
 <link rel="icon" href="/favicon.ico">
 <meta name="robots" content="noindex">
 <style>
+@font-face{font-family:Schibsted;font-weight:400 900;font-display:swap;src:url(/assets/fonts/schibsted-latin-ext.woff2) format('woff2');unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Schibsted;font-weight:400 900;font-display:swap;src:url(/assets/fonts/schibsted-latin.woff2) format('woff2')}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#08261D;color:#E5E7EB;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+body{background:#08261D;color:#ECF3F0;font-family:Schibsted,system-ui,sans-serif;
      min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;line-height:1.7}
 .caja{max-width:460px;text-align:center}
 .rayo{width:64px;height:64px;margin:0 auto 24px}
-h1{font-size:24px;font-weight:700;color:#fff;margin-bottom:12px;letter-spacing:-.4px}
-p{color:#9CA3AF;font-size:15.5px;margin-bottom:28px}
+h1{font-size:34px;line-height:1.1;font-weight:800;color:#fff;margin-bottom:14px;letter-spacing:-.035em;text-wrap:balance}
+p{color:#CFE3DA;font-size:15.5px;margin-bottom:28px}
 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 a.b{display:inline-block;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px}
 a.p{background:#10B981;color:#062f22}
-a.s{background:transparent;color:#9CA3AF;border:1px solid #2A2F3A}
+a.s{background:transparent;color:#ECF3F0;border:1px solid #1F5141}
 a.b:hover{opacity:.9}
-small{display:block;margin-top:28px;color:#6B7280;font-size:13px}
-small a{color:#10B981;text-decoration:none}
+small{display:block;margin-top:28px;color:#A9C1B7;font-size:13px}
+small a{color:#7EF0C2;text-decoration:none}
 </style>
 <script>/* Pixel de Whop DIFERIDO: su fingerprint.js se comia 2,5 s de CPU en movil y congelaba la pagina al abrirla (Lighthouse movil 50/100). El snippet de Whop va INTACTO dentro de cargar(); solo se ejecuta 4 s despues de que la pagina haya cargado y el navegador este libre. */(function(){var hecho=!1;function cargar(){if(hecho)return;hecho=!0;!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_iqmhpJFP93GDsv");whop.track("page");}function luego(){"requestIdleCallback"in window?requestIdleCallback(cargar,{timeout:3000}):cargar()}function tras(){setTimeout(luego,4000)}document.readyState==="complete"?tras():addEventListener("load",tras)})();</script>
 <script src="/assets/socio.js" defer></script>
 </head>
 <body>
 <div class="caja">
-  <svg class="rayo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#10B981"/>
-    </linearGradient></defs>
-    <path d="M300 84 L150 300 H244 L212 428 L362 212 H268 Z" fill="url(#g)"/>
-  </svg>
+  <svg class="rayo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M300 84 L150 300 H244 L212 428 L362 212 H268 Z" fill="#10B981"/></svg>
   <h1>Esta página no existe</h1>
   <p>Puede que el enlace esté mal o que hayamos movido la página. Desde aquí puedes seguir.</p>
   <div class="btns">

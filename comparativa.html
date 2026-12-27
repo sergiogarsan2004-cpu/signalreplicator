@@ -9,9 +9,9 @@
 <link rel="alternate" hreflang="en" href="https://signalreplicator.com/comparison.html">
 <link rel="icon" href="favicon.ico">
 <link rel="canonical" href="https://signalreplicator.com/comparativa.html">
-<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Inter AUTOALOJADA (antes Google Fonts: manda la IP del visitante a Google y hacia saltar el texto al cargar) */@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF}
+
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
   --bg:#FFFFFF;--ink:#0F1115;--body:#3A414D;--muted:#6B7280;--faint:#9AA0AB;
@@ -20,7 +20,7 @@
   --border:#E6E8EB;--surface:#F7F9FA;
 }
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--body);font-family:'Inter',-apple-system,system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{background:var(--bg);color:var(--body);font-family:Schibsted,-apple-system,system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .container{max-width:920px;margin:0 auto;padding:132px 6% 96px}
 h1{font-size:clamp(30px,4.5vw,44px);font-weight:800;letter-spacing:-1.2px;color:var(--ink);margin-bottom:10px;line-height:1.15}
 .subtitle{color:var(--muted);font-size:14px;margin-bottom:40px;padding-bottom:28px;border-bottom:1px solid var(--border)}
@@ -55,7 +55,7 @@ tr.nuestro td{border-bottom-color:var(--green-bd)}
 /* letra pequena dentro de las celdas: matices y avisos de "esto no lo hemos comprobado" */
 .apunte{color:var(--muted);font-size:12.5px;font-weight:400;line-height:1.4}
 </style>
-<link rel="stylesheet" href="/assets/interior-v1.css">
+<link rel="stylesheet" href="/assets/interior-v2.css">
 <script>/* Pixel de Whop DIFERIDO: su fingerprint.js se comia 2,5 s de CPU en movil y congelaba la pagina al abrirla (Lighthouse movil 50/100). El snippet de Whop va INTACTO dentro de cargar(); solo se ejecuta 4 s despues de que la pagina haya cargado y el navegador este libre. */(function(){var hecho=!1;function cargar(){if(hecho)return;hecho=!0;!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_iqmhpJFP93GDsv");whop.track("page");}function luego(){"requestIdleCallback"in window?requestIdleCallback(cargar,{timeout:3000}):cargar()}function tras(){setTimeout(luego,4000)}document.readyState==="complete"?tras():addEventListener("load",tras)})();</script>
 <script src="/assets/socio.js" defer></script>
 <meta name="theme-color" content="#08261D">
@@ -135,15 +135,15 @@ tr.nuestro td{border-bottom-color:var(--green-bd)}
     <tbody>
       <tr class="nuestro">
         <td><strong>SignalReplicator Cloud</strong></td>
-        <td>35 € / mes<br><span class="apunte">MetaApi incluido</span></td>
+        <td>35 € / mes<br><span class="apunte">conexión con tu bróker incluida</span></td>
         <td>MT4 y MT5</td>
-        <td><strong>195 ms</strong><br><span class="apunte">medido</span></td>
+        <td><span class="apunte">no la publicamos</span></td>
         <td class="no">No</td>
         <td class="si">MetaApi, cifrada. Nosotros no la guardamos</td>
       </tr>
       <tr>
         <td>AI Signal Copier</td>
-        <td>Gratis · 1 cuenta, 1 canal<br>VIP 15,75 $ / mes</td>
+        <td>Gratis · 1 cuenta, 1 canal<br>VIP 15,75 $ / mes</td>
         <td>MT5</td>
         <td><span class="apunte">no la publica</span></td>
         <td><span class="apunte">no lo dice</span></td>
@@ -151,7 +151,7 @@ tr.nuestro td{border-bottom-color:var(--green-bd)}
       </tr>
       <tr>
         <td>SocialTradeHub</td>
-        <td>16,58 € / mes<br>199 € año</td>
+        <td>16,58 € / mes<br>199 € año</td>
         <td><strong>8</strong><br><span class="apunte">MT4, MT5, cTrader, TradeLocker, MatchTrader, Binance, Bybit, Kraken</span></td>
         <td><span class="apunte">no la publica</span></td>
         <td><span class="apunte">no lo dice</span></td>
@@ -159,7 +159,7 @@ tr.nuestro td{border-bottom-color:var(--green-bd)}
       </tr>
       <tr>
         <td>MySocialTrader</td>
-        <td>20 $ / mes</td>
+        <td>20 $ / mes</td>
         <td><span class="apunte">«8+» sin detallar</span></td>
         <td>&lt; 100 ms<br><span class="apunte">declarado</span></td>
         <td><span class="apunte">no lo dice</span></td>
@@ -167,7 +167,7 @@ tr.nuestro td{border-bottom-color:var(--green-bd)}
       </tr>
       <tr>
         <td>Copygram</td>
-        <td>25 – 49 $ / mes</td>
+        <td>25 – 49 $ / mes</td>
         <td>MT4, MT5, DXTrade, TradeLocker, Binance, Tradovate</td>
         <td>500 – 1500 ms<br><span class="apunte">según terceros</span></td>
         <td class="no">No</td>
@@ -175,7 +175,7 @@ tr.nuestro td{border-bottom-color:var(--green-bd)}
       </tr>
       <tr>
         <td>TSCopier</td>
-        <td>30 $ / mes<br>54 $ Pro</td>
+        <td>30 $ / mes<br>54 $ Pro</td>
         <td>MT4, MT5</td>
         <td>70 ms en Pro<br><span class="apunte">declarado</span></td>
         <td><span class="apunte">irregular</span></td>
@@ -191,7 +191,7 @@ tr.nuestro td{border-bottom-color:var(--green-bd)}
       </tr>
       <tr>
         <td>TTMT</td>
-        <td>39 $ / mes<br>hasta 149 $</td>
+        <td>39 $ / mes<br>hasta 149 $</td>
         <td>MT4, MT5</td>
         <td>0,8 s<br><span class="apunte">declarado</span></td>
         <td><span class="apunte">no lo dice</span></td>
@@ -215,7 +215,7 @@ tr.nuestro td{border-bottom-color:var(--green-bd)}
       </tr>
       <tr>
         <td>TelegramFXCopier</td>
-        <td>49,99 $ / mes<br><span class="apunte">+ MetaApi aparte</span></td>
+        <td>49,99 $ / mes<br><span class="apunte">+ MetaApi aparte</span></td>
         <td>MT4, MT5<br><span class="apunte">hasta 100 cuentas</span></td>
         <td><span class="apunte">no la publica</span></td>
         <td><span class="apunte">no lo dice</span></td>
@@ -223,7 +223,7 @@ tr.nuestro td{border-bottom-color:var(--green-bd)}
       </tr>
       <tr>
         <td>Telegram Copier</td>
-        <td>99 – 149 € un pago</td>
+        <td>99 – 149 € un pago</td>
         <td>MT4, MT5</td>
         <td><span class="apunte">no la publica</span></td>
         <td><span class="apunte">no lo dice</span></td>
@@ -233,22 +233,22 @@ tr.nuestro td{border-bottom-color:var(--green-bd)}
   </table>
   </div>
 
-  <p class="fuente">Precios y datos consultados en agosto de 2026 en las páginas públicas de cada producto y en comparativas de terceros. Los de Trade2Sync, revisados en su web el 26 de diciembre de 2026. Pueden cambiar sin aviso; comprueba siempre en origen antes de contratar.</p>
+  <p class="fuente">Precios y datos consultados en agosto de 2026 en las páginas públicas de cada producto y en comparativas de terceros. Los de Trade2Sync, revisados en su web el 27 de diciembre de 2026. Pueden cambiar sin aviso; comprueba siempre en origen antes de contratar.</p>
 
   <div class="notice">
     <p><strong>Sobre la columna de velocidad, leedla con cuidado.</strong> Casi todas las cifras que verás ahí, en esta tabla y en cualquier otra, son las que <em>declara</em> cada empresa en su propia web. Nadie las ha comprobado.</p>
-    <p>La nuestra pone «medido» porque hicimos la prueba y contamos abajo cómo. No la pongas por encima de las demás por eso: significa que sabemos de dónde sale la nuestra, no que hayamos medido las suyas.</p>
+    <p>Por eso la nuestra no lleva cifra. Abajo te contamos qué mirar en su lugar.</p>
   </div>
 
   <h2>Si solo te importa el precio</h2>
 
-  <p>Entonces no elijas el nuestro. <strong>SocialTradeHub a 16,58 € al mes con ocho plataformas es más barato y cubre más mercados que nosotros</strong>, y AI Signal Copier tiene un plan gratuito que para un canal y una cuenta puede sobrarte.</p>
+  <p>Entonces no elijas el nuestro. <strong>SocialTradeHub a 16,58 € al mes con ocho plataformas es más barato y cubre más mercados que nosotros</strong>, y AI Signal Copier tiene un plan gratuito que para un canal y una cuenta puede sobrarte.</p>
 
-  <p>Lo que pagas de más con nosotros son dos cosas concretas: que tus credenciales no se guarden en nuestros servidores, y que cada señal y cada ejecución queden con su hora en tu panel para poder discutir con tu proveedor cuando algo no salga. Si eso no te importa, hay opciones mejores y te acabamos de decir cuáles.</p>
+  <p>Lo que pagas de más con nosotros son tres cosas concretas: que tus credenciales no se guarden en nuestros servidores; que cada señal y cada ejecución queden con su hora en tu panel, para poder discutir con tu proveedor cuando algo no salga; y que puedas tocar cada operación copiada desde el móvil y ver en el mismo diario lo que copió la app y lo que abriste tú. Si eso no te importa, hay opciones mejores y te acabamos de decir cuáles.</p>
 
   <h2>Lo que aprendimos leyendo las reseñas de los demás</h2>
 
-  <p>Trade2Sync es el mayor del sector: dice tener más de 90.000 usuarios y tiene 475 reseñas en Trustpilot con un 4,5 de media. Pero esa media esconde algo: <strong>un 85 % de cinco estrellas y un 10 % de una</strong>. O encanta o se odia, casi sin término medio.</p>
+  <p>Trade2Sync es el mayor del sector: dice tener más de 90.000 usuarios y tiene 475 reseñas en Trustpilot con un 4,5 de media. Pero esa media esconde algo: <strong>un 85 % de cinco estrellas y un 10 % de una</strong>. O encanta o se odia, casi sin término medio.</p>
 
   <p>Las quejas de una estrella se repiten en tres temas, y merece la pena leerlas antes de elegir cualquier copiador, el nuestro incluido:</p>
 
@@ -260,13 +260,13 @@ tr.nuestro td{border-bottom-color:var(--green-bd)}
 
   <p>Y casi todas las reseñas buenas hablan de lo mismo: de <strong>una persona que les ayudó a configurarlo</strong>. Esto no es un mercado donde gane el más barato. Gana el que consigue que el cliente lo monte y pueda comprobar que funciona.</p>
 
-  <h2>Sobre la velocidad, y por qué casi nadie da números</h2>
+  <h2>Sobre la velocidad: qué mirar en vez de una cifra</h2>
 
-  <p>Todos los copiadores prometen ser rápidos. Casi ninguno publica una medición.</p>
+  <p>Todos los copiadores prometen ser rápidos. Un número suelto dice poco, porque lo que tarda una orden depende también de tu bróker, de la hora y de lo que se esté moviendo el precio.</p>
 
-  <p>Nosotros hicimos una prueba de carga: <strong>500 mensajes en 10 minutos</strong> contra un grupo real. El tiempo entre que la señal aparece en Telegram y la orden queda puesta en el bróker fue de <strong>195 milisegundos de mediana</strong>, con 579 ms en el 5 % peor de los casos.</p>
+  <p>Hay dos cosas que sí puedes comprobar tú durante la prueba, con cualquier copiador. La primera, <strong>a qué hora publicó el canal y a qué hora se abrió tu operación</strong>: en nuestro panel están las dos. La segunda, <strong>a qué precio entraste frente al que ponía el mensaje</strong>. Esa diferencia es la que pagas.</p>
 
-  <p>No decimos que seamos los más rápidos del mercado: no hemos medido a los demás en las mismas condiciones, y quien afirme lo contrario sin hacerlo te está vendiendo humo. Decimos qué medimos, cómo, y cuándo.</p>
+  <p>Y si el precio ya se ha ido, a veces lo mejor es no entrar. Puedes ponerle un tope a esa distancia, canal por canal.</p>
 
   <h2>Qué no hacemos, para que no te lleves sorpresas</h2>
 
