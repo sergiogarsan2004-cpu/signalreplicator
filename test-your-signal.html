@@ -56,7 +56,7 @@ tr:last-child td{border-bottom:none}
 .boton:hover{background:var(--green-d);text-decoration:none}
 table.corta{min-width:0}table.corta th{white-space:normal}
 </style>
-<link rel="stylesheet" href="/assets/interior-v2.css">
+<link rel="stylesheet" href="/assets/interior-v3.css">
 <style id="lector">
 /* ── pega tu señal ── */
 .lector{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start;margin:0 0 24px}
@@ -156,15 +156,16 @@ table.corta{min-width:0}table.corta th{white-space:normal}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script src="/assets/xray-caja-v1.js" defer></script>
 </head>
 <body>
 <!-- cabecera -->
 <header class="cab"><div class="ancho">
 <a class="logo" href="/en.html"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a>
-<nav class="nav" aria-label="Menu"><ul><li><a href="/en.html#panel">The dashboard</a></li><li><a href="/en.html#limites">Your limits</a></li><li><a href="/en.html#precio">Pricing</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">Free X-Ray</a></li><li><a href="/custom-software.html">Custom software</a></li><li><a href="/en.html#preguntas">Questions</a></li></ul></nav>
+<nav class="nav" aria-label="Menu"><ul><li class="rayosx"><a href="https://xray.signalreplicator.com/?l=en" target="_blank" rel="noopener">Free X-Ray</a></li><li><a href="/en.html#panel">The dashboard</a></li><li><a href="/en.html#limites">Your limits</a></li><li><a href="/en.html#precio">Pricing</a></li><li><a href="/custom-software.html">Custom software</a></li><li><a href="/en.html#preguntas">Questions</a></li></ul></nav>
 <div class="cab-d"><a class="idioma" href="/prueba-tu-senal.html" hreflang="es" lang="es">Español</a>
 <a class="entrar" href="https://app.signalreplicator.com/">Log in</a><a class="boton peq" href="https://app.signalreplicator.com/auth?modo=registro">Start free</a>
-<details class="menu"><summary aria-label="Menu"><span></span></summary><ul><li class="m-entrar"><a href="https://app.signalreplicator.com/">Log in</a></li><li><a href="/en.html#panel">The dashboard</a></li><li><a href="/en.html#limites">Your limits</a></li><li><a href="/en.html#precio">Pricing</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">Free X-Ray</a></li><li><a href="/custom-software.html">Custom software</a></li><li><a href="/en.html#preguntas">Questions</a></li>
+<details class="menu"><summary aria-label="Menu"><span></span></summary><ul><li class="m-entrar"><a href="https://app.signalreplicator.com/">Log in</a></li><li class="rayosx"><a href="https://xray.signalreplicator.com/?l=en" target="_blank" rel="noopener">Free X-Ray</a></li><li><a href="/en.html#panel">The dashboard</a></li><li><a href="/en.html#limites">Your limits</a></li><li><a href="/en.html#precio">Pricing</a></li><li><a href="/custom-software.html">Custom software</a></li><li><a href="/en.html#preguntas">Questions</a></li>
 <li><a href="/prueba-tu-senal.html">Español</a></li></ul></details></div>
 </div></header>
 <!-- /cabecera -->
@@ -193,6 +194,12 @@ SL 3616</textarea>
       <div class="ficha" id="ficha" aria-live="polite"></div>
     </section>
   </div>
+
+  <!-- xray -->
+<section class="rx"><h2>Before you copy a channel, measure it</h2><p>Type its @ and X-Ray checks its signals from the last 30 days against the real price. Free, no sign-up.</p>
+<form class="rx-f" action="https://xray.signalreplicator.com/?l=en" data-xray="https://xray.signalreplicator.com/?l=en"><label for="rx-canal">The Telegram channel&#x27;s @</label><input id="rx-canal" type="text" required autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="@channel, link or name"><button class="boton tinta" type="submit">X-ray it</button></form>
+<p class="rx-priv">Is it a private group or a VIP you&#x27;re in? <a href="https://app.signalreplicator.com/xray?l=en">Connect your Telegram and measure it too</a>.</p></section>
+<!-- /xray -->
 
   <h2 id="needs">What a signal needs to be copied properly</h2>
   <ul>

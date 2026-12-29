@@ -55,7 +55,7 @@ tr:last-child td{border-bottom:none}
 .boton{display:inline-block;background:var(--green);color:#fff;padding:13px 26px;border-radius:10px;font-weight:650;font-size:15px;margin-top:8px}
 .boton:hover{background:var(--green-d);text-decoration:none}
 </style>
-<link rel="stylesheet" href="/assets/interior-v2.css">
+<link rel="stylesheet" href="/assets/interior-v3.css">
 <script>/* Pixel de Whop DIFERIDO: su fingerprint.js se comia 2,5 s de CPU en movil y congelaba la pagina al abrirla (Lighthouse movil 50/100). El snippet de Whop va INTACTO dentro de cargar(); solo se ejecuta 4 s despues de que la pagina haya cargado y el navegador este libre. */(function(){var hecho=!1;function cargar(){if(hecho)return;hecho=!0;!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_iqmhpJFP93GDsv");whop.track("page");}function luego(){"requestIdleCallback"in window?requestIdleCallback(cargar,{timeout:3000}):cargar()}function tras(){setTimeout(luego,4000)}document.readyState==="complete"?tras():addEventListener("load",tras)})();</script>
 <script type="application/ld+json">
 {
@@ -132,15 +132,16 @@ tr:last-child td{border-bottom:none}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script src="/assets/xray-caja-v1.js" defer></script>
 </head>
 <body>
 <!-- cabecera -->
 <header class="cab"><div class="ancho">
 <a class="logo" href="/"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a>
-<nav class="nav" aria-label="Menú"><ul><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li></ul></nav>
+<nav class="nav" aria-label="Menú"><ul><li class="rayosx"><a href="https://xray.signalreplicator.com/es" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li></ul></nav>
 <div class="cab-d"><a class="idioma" href="/how-to-copy-telegram-signals-to-metatrader.html" hreflang="en" lang="en">English</a>
 <a class="entrar" href="https://app.signalreplicator.com/">Acceder</a><a class="boton peq" href="https://app.signalreplicator.com/auth?modo=registro">Empezar gratis</a>
-<details class="menu"><summary aria-label="Menú"><span></span></summary><ul><li class="m-entrar"><a href="https://app.signalreplicator.com/">Acceder</a></li><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li>
+<details class="menu"><summary aria-label="Menú"><span></span></summary><ul><li class="m-entrar"><a href="https://app.signalreplicator.com/">Acceder</a></li><li class="rayosx"><a href="https://xray.signalreplicator.com/es" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li>
 <li><a href="/how-to-copy-telegram-signals-to-metatrader.html">English</a></li></ul></details></div>
 </div></header>
 <!-- /cabecera -->
@@ -199,6 +200,12 @@ tr:last-child td{border-bottom:none}
   </div>
 
   <p>No hay una respuesta buena para todos. Si sigues un canal que publica dos señales a la semana en horario europeo y tú estás delante, <strong>hacerlo a mano es gratis y funciona</strong>. Si tu canal publica ocho al día repartidas por la sesión asiática, no hay manera.</p>
+
+  <!-- xray -->
+<section class="rx"><h2>Antes de copiar un canal, mídelo</h2><p>Escribe su @ y el X-Ray comprueba sus señales de los últimos 30 días contra el precio real. Gratis y sin registro.</p>
+<form class="rx-f" action="https://xray.signalreplicator.com/es" data-xray="https://xray.signalreplicator.com/es"><label for="rx-canal">El @ del canal de Telegram</label><input id="rx-canal" type="text" required autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="@canal, enlace o nombre"><button class="boton tinta" type="submit">Pasarlo por rayos X</button></form>
+<p class="rx-priv">¿Es un grupo privado o un VIP en el que estás? <a href="https://app.signalreplicator.com/xray?l=es">Conecta tu Telegram y mídelo igual</a>.</p></section>
+<!-- /xray -->
 
   <h2 id="pasos">Qué tiene que pasar entre el mensaje y la orden</h2>
 

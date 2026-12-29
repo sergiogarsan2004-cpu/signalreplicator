@@ -56,7 +56,7 @@ tr:last-child td{border-bottom:none}
 .boton:hover{background:var(--green-d);text-decoration:none}
 table.corta{min-width:0}table.corta th{white-space:normal}
 </style>
-<link rel="stylesheet" href="/assets/interior-v2.css">
+<link rel="stylesheet" href="/assets/interior-v3.css">
 <script>/* Pixel de Whop DIFERIDO: su fingerprint.js se comia 2,5 s de CPU en movil y congelaba la pagina al abrirla (Lighthouse movil 50/100). El snippet de Whop va INTACTO dentro de cargar(); solo se ejecuta 4 s despues de que la pagina haya cargado y el navegador este libre. */(function(){var hecho=!1;function cargar(){if(hecho)return;hecho=!0;!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_iqmhpJFP93GDsv");whop.track("page");}function luego(){"requestIdleCallback"in window?requestIdleCallback(cargar,{timeout:3000}):cargar()}function tras(){setTimeout(luego,4000)}document.readyState==="complete"?tras():addEventListener("load",tras)})();</script>
 <script type="application/ld+json">
 {
@@ -92,7 +92,7 @@ table.corta{min-width:0}table.corta th{white-space:normal}
    "name": "Does the test work on private channels?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes, if you are a member: you only need to see the message times. Our X-Ray, on the other hand, only analyses public channels."
+    "text": "Yes, if you are a member: you only need to see the message times. And to measure the whole thing, X-Ray also checks the private groups you're in: you connect your Telegram and that's it."
    }
   },
   {
@@ -122,10 +122,10 @@ table.corta{min-width:0}table.corta th{white-space:normal}
 <!-- cabecera -->
 <header class="cab"><div class="ancho">
 <a class="logo" href="/en.html"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a>
-<nav class="nav" aria-label="Menu"><ul><li><a href="/en.html#panel">The dashboard</a></li><li><a href="/en.html#limites">Your limits</a></li><li><a href="/en.html#precio">Pricing</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">Free X-Ray</a></li><li><a href="/custom-software.html">Custom software</a></li><li><a href="/en.html#preguntas">Questions</a></li></ul></nav>
+<nav class="nav" aria-label="Menu"><ul><li class="rayosx"><a href="https://xray.signalreplicator.com/?l=en" target="_blank" rel="noopener">Free X-Ray</a></li><li><a href="/en.html#panel">The dashboard</a></li><li><a href="/en.html#limites">Your limits</a></li><li><a href="/en.html#precio">Pricing</a></li><li><a href="/custom-software.html">Custom software</a></li><li><a href="/en.html#preguntas">Questions</a></li></ul></nav>
 <div class="cab-d"><a class="idioma" href="/canal-senales-telegram-fiable.html" hreflang="es" lang="es">Español</a>
 <a class="entrar" href="https://app.signalreplicator.com/">Log in</a><a class="boton peq" href="https://app.signalreplicator.com/auth?modo=registro">Start free</a>
-<details class="menu"><summary aria-label="Menu"><span></span></summary><ul><li class="m-entrar"><a href="https://app.signalreplicator.com/">Log in</a></li><li><a href="/en.html#panel">The dashboard</a></li><li><a href="/en.html#limites">Your limits</a></li><li><a href="/en.html#precio">Pricing</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">Free X-Ray</a></li><li><a href="/custom-software.html">Custom software</a></li><li><a href="/en.html#preguntas">Questions</a></li>
+<details class="menu"><summary aria-label="Menu"><span></span></summary><ul><li class="m-entrar"><a href="https://app.signalreplicator.com/">Log in</a></li><li class="rayosx"><a href="https://xray.signalreplicator.com/?l=en" target="_blank" rel="noopener">Free X-Ray</a></li><li><a href="/en.html#panel">The dashboard</a></li><li><a href="/en.html#limites">Your limits</a></li><li><a href="/en.html#precio">Pricing</a></li><li><a href="/custom-software.html">Custom software</a></li><li><a href="/en.html#preguntas">Questions</a></li>
 <li><a href="/canal-senales-telegram-fiable.html">Español</a></li></ul></details></div>
 </div></header>
 <!-- /cabecera -->
@@ -219,7 +219,7 @@ table.corta{min-width:0}table.corta th{white-space:normal}
     <p>Not by being fast, because the signal is already late when it is posted. What helps is a deviation limit: if the price has moved further than you accept, the trade is not opened.</p>
 
     <h3>Does the test work on private channels?</h3>
-    <p>Yes, if you are a member: you only need to see the message times. Our X-Ray, on the other hand, only analyses public channels.</p>
+    <p>Yes, if you are a member: you only need to see the message times. And to measure the whole thing, X-Ray also checks the private groups you're in: you connect your Telegram and that's it.</p>
 
     <h3>Why 3 seconds?</h3>
     <p>Because nobody types a signal, waits for the price to reach the target and posts the result in 3 seconds. With such a short window, a live channel is not flagged by mistake.</p>

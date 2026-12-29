@@ -56,7 +56,7 @@ tr:last-child td{border-bottom:none}
 .boton:hover{background:var(--green-d);text-decoration:none}
 table.corta{min-width:0}table.corta th{white-space:normal}
 </style>
-<link rel="stylesheet" href="/assets/interior-v2.css">
+<link rel="stylesheet" href="/assets/interior-v3.css">
 <style id="pip">
 /* ── pip del oro: regla, calculadora y puntos ── */
 .regla{margin:34px 0 0;color:#CFE3DA}
@@ -181,15 +181,16 @@ table.corta{min-width:0}table.corta th{white-space:normal}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script src="/assets/xray-caja-v1.js" defer></script>
 </head>
 <body>
 <!-- cabecera -->
 <header class="cab"><div class="ancho">
 <a class="logo" href="/"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a>
-<nav class="nav" aria-label="Menú"><ul><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li></ul></nav>
+<nav class="nav" aria-label="Menú"><ul><li class="rayosx"><a href="https://xray.signalreplicator.com/es" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li></ul></nav>
 <div class="cab-d"><a class="idioma" href="/how-much-is-a-pip-in-gold.html" hreflang="en" lang="en">English</a>
 <a class="entrar" href="https://app.signalreplicator.com/">Acceder</a><a class="boton peq" href="https://app.signalreplicator.com/auth?modo=registro">Empezar gratis</a>
-<details class="menu"><summary aria-label="Menú"><span></span></summary><ul><li class="m-entrar"><a href="https://app.signalreplicator.com/">Acceder</a></li><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li>
+<details class="menu"><summary aria-label="Menú"><span></span></summary><ul><li class="m-entrar"><a href="https://app.signalreplicator.com/">Acceder</a></li><li class="rayosx"><a href="https://xray.signalreplicator.com/es" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li>
 <li><a href="/how-much-is-a-pip-in-gold.html">English</a></li></ul></details></div>
 </div></header>
 <!-- /cabecera -->
@@ -219,6 +220,12 @@ table.corta{min-width:0}table.corta th{white-space:normal}
     </div>
   </div>
   <p class="pip-nota">Sin contar el spread ni la comisión de tu bróker. En las cuentas en centavos hemos puesto 1 onza por lote, lo habitual; en las normales, 100.</p>
+
+  <!-- xray -->
+<section class="rx"><h2>Antes de copiar un canal, mídelo</h2><p>Escribe su @ y el X-Ray comprueba sus señales de los últimos 30 días contra el precio real. Gratis y sin registro.</p>
+<form class="rx-f" action="https://xray.signalreplicator.com/es" data-xray="https://xray.signalreplicator.com/es"><label for="rx-canal">El @ del canal de Telegram</label><input id="rx-canal" type="text" required autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="@canal, enlace o nombre"><button class="boton tinta" type="submit">Pasarlo por rayos X</button></form>
+<p class="rx-priv">¿Es un grupo privado o un VIP en el que estás? <a href="https://app.signalreplicator.com/xray?l=es">Conecta tu Telegram y mídelo igual</a>.</p></section>
+<!-- /xray -->
 
   <h2 id="diez">Por qué unos dicen 0,10 $ y otros 0,01 $</h2>
   <p>MetaTrader enseña el oro con dos decimales. Su paso más pequeño, 0,01 $, se llama punto. Los canales de señales agrupan diez puntos en un pip, igual que en el EUR/USD, y por eso para ellos 1 dólar son 10 pips.</p>

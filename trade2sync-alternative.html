@@ -55,7 +55,7 @@ td:first-child{color:var(--ink);font-weight:600;width:28%}
 .fuente{font-size:13px;color:var(--muted);margin-top:6px}
 @media (max-width:560px){table{font-size:13.5px}th,td{padding:9px 6px}}
 </style>
-<link rel="stylesheet" href="/assets/interior-v2.css">
+<link rel="stylesheet" href="/assets/interior-v3.css">
 <script>/* Pixel de Whop DIFERIDO: su fingerprint.js se comia 2,5 s de CPU en movil y congelaba la pagina al abrirla (Lighthouse movil 50/100). El snippet de Whop va INTACTO dentro de cargar(); solo se ejecuta 4 s despues de que la pagina haya cargado y el navegador este libre. */(function(){var hecho=!1;function cargar(){if(hecho)return;hecho=!0;!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_iqmhpJFP93GDsv");whop.track("page");}function luego(){"requestIdleCallback"in window?requestIdleCallback(cargar,{timeout:3000}):cargar()}function tras(){setTimeout(luego,4000)}document.readyState==="complete"?tras():addEventListener("load",tras)})();</script>
 <script src="/assets/socio.js" defer></script>
 <meta name="theme-color" content="#08261D">
@@ -68,15 +68,16 @@ td:first-child{color:var(--ink);font-weight:600;width:28%}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script src="/assets/xray-caja-v1.js" defer></script>
 </head>
 <body>
 <!-- cabecera -->
 <header class="cab"><div class="ancho">
 <a class="logo" href="/en.html"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a>
-<nav class="nav" aria-label="Menu"><ul><li><a href="/en.html#panel">The dashboard</a></li><li><a href="/en.html#limites">Your limits</a></li><li><a href="/en.html#precio">Pricing</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">Free X-Ray</a></li><li><a href="/custom-software.html">Custom software</a></li><li><a href="/en.html#preguntas">Questions</a></li></ul></nav>
+<nav class="nav" aria-label="Menu"><ul><li class="rayosx"><a href="https://xray.signalreplicator.com/?l=en" target="_blank" rel="noopener">Free X-Ray</a></li><li><a href="/en.html#panel">The dashboard</a></li><li><a href="/en.html#limites">Your limits</a></li><li><a href="/en.html#precio">Pricing</a></li><li><a href="/custom-software.html">Custom software</a></li><li><a href="/en.html#preguntas">Questions</a></li></ul></nav>
 <div class="cab-d"><a class="idioma" href="/alternativa-trade2sync.html" hreflang="es" lang="es">Español</a>
 <a class="entrar" href="https://app.signalreplicator.com/">Log in</a><a class="boton peq" href="https://app.signalreplicator.com/auth?modo=registro">Start free</a>
-<details class="menu"><summary aria-label="Menu"><span></span></summary><ul><li class="m-entrar"><a href="https://app.signalreplicator.com/">Log in</a></li><li><a href="/en.html#panel">The dashboard</a></li><li><a href="/en.html#limites">Your limits</a></li><li><a href="/en.html#precio">Pricing</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">Free X-Ray</a></li><li><a href="/custom-software.html">Custom software</a></li><li><a href="/en.html#preguntas">Questions</a></li>
+<details class="menu"><summary aria-label="Menu"><span></span></summary><ul><li class="m-entrar"><a href="https://app.signalreplicator.com/">Log in</a></li><li class="rayosx"><a href="https://xray.signalreplicator.com/?l=en" target="_blank" rel="noopener">Free X-Ray</a></li><li><a href="/en.html#panel">The dashboard</a></li><li><a href="/en.html#limites">Your limits</a></li><li><a href="/en.html#precio">Pricing</a></li><li><a href="/custom-software.html">Custom software</a></li><li><a href="/en.html#preguntas">Questions</a></li>
 <li><a href="/alternativa-trade2sync.html">Español</a></li></ul></details></div>
 </div></header>
 <!-- /cabecera -->
@@ -110,6 +111,12 @@ td:first-child{color:var(--ink);font-weight:600;width:28%}
     <li><strong>Its own app for iPhone and Android.</strong> You use ours from your phone's browser.</li>
     <li><strong>A cheaper yearly plan</strong> if you commit for a year, especially with their sales.</li>
   </ul>
+
+  <!-- xray -->
+<section class="rx"><h2>Before you copy a channel, measure it</h2><p>Type its @ and X-Ray checks its signals from the last 30 days against the real price. Free, no sign-up.</p>
+<form class="rx-f" action="https://xray.signalreplicator.com/?l=en" data-xray="https://xray.signalreplicator.com/?l=en"><label for="rx-canal">The Telegram channel&#x27;s @</label><input id="rx-canal" type="text" required autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="@channel, link or name"><button class="boton tinta" type="submit">X-ray it</button></form>
+<p class="rx-priv">Is it a private group or a VIP you&#x27;re in? <a href="https://app.signalreplicator.com/xray?l=en">Connect your Telegram and measure it too</a>.</p></section>
+<!-- /xray -->
 
   <h2>Where SignalReplicator wins</h2>
   <ul>

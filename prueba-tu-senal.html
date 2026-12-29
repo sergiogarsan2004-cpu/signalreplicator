@@ -56,7 +56,7 @@ tr:last-child td{border-bottom:none}
 .boton:hover{background:var(--green-d);text-decoration:none}
 table.corta{min-width:0}table.corta th{white-space:normal}
 </style>
-<link rel="stylesheet" href="/assets/interior-v2.css">
+<link rel="stylesheet" href="/assets/interior-v3.css">
 <style id="lector">
 /* ── pega tu señal ── */
 .lector{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start;margin:0 0 24px}
@@ -156,15 +156,16 @@ table.corta{min-width:0}table.corta th{white-space:normal}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script src="/assets/xray-caja-v1.js" defer></script>
 </head>
 <body>
 <!-- cabecera -->
 <header class="cab"><div class="ancho">
 <a class="logo" href="/"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a>
-<nav class="nav" aria-label="Menú"><ul><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li></ul></nav>
+<nav class="nav" aria-label="Menú"><ul><li class="rayosx"><a href="https://xray.signalreplicator.com/es" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li></ul></nav>
 <div class="cab-d"><a class="idioma" href="/test-your-signal.html" hreflang="en" lang="en">English</a>
 <a class="entrar" href="https://app.signalreplicator.com/">Acceder</a><a class="boton peq" href="https://app.signalreplicator.com/auth?modo=registro">Empezar gratis</a>
-<details class="menu"><summary aria-label="Menú"><span></span></summary><ul><li class="m-entrar"><a href="https://app.signalreplicator.com/">Acceder</a></li><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li>
+<details class="menu"><summary aria-label="Menú"><span></span></summary><ul><li class="m-entrar"><a href="https://app.signalreplicator.com/">Acceder</a></li><li class="rayosx"><a href="https://xray.signalreplicator.com/es" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li>
 <li><a href="/test-your-signal.html">English</a></li></ul></details></div>
 </div></header>
 <!-- /cabecera -->
@@ -193,6 +194,12 @@ SL 3616</textarea>
       <div class="ficha" id="ficha" aria-live="polite"></div>
     </section>
   </div>
+
+  <!-- xray -->
+<section class="rx"><h2>Antes de copiar un canal, mídelo</h2><p>Escribe su @ y el X-Ray comprueba sus señales de los últimos 30 días contra el precio real. Gratis y sin registro.</p>
+<form class="rx-f" action="https://xray.signalreplicator.com/es" data-xray="https://xray.signalreplicator.com/es"><label for="rx-canal">El @ del canal de Telegram</label><input id="rx-canal" type="text" required autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="@canal, enlace o nombre"><button class="boton tinta" type="submit">Pasarlo por rayos X</button></form>
+<p class="rx-priv">¿Es un grupo privado o un VIP en el que estás? <a href="https://app.signalreplicator.com/xray?l=es">Conecta tu Telegram y mídelo igual</a>.</p></section>
+<!-- /xray -->
 
   <h2 id="necesita">Qué necesita una señal para copiarse bien</h2>
   <ul>

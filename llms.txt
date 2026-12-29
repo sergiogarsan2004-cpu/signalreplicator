@@ -21,6 +21,7 @@ SignalReplicator is a web service that copies to both MetaTrader 4 and MetaTrade
 - **What happens when the 7 days end?** If you haven't cancelled, your subscription starts and copying carries on. If you cancelled, it stops, nothing is charged and your settings are kept in case you come back.
 - **What if I cancel mid-month?** You keep the service until the month you already paid for ends. We don't refund the part that's left.
 - **What if your server goes down?** If it stops because of us, we make up for it with free days. The status is always public, with no account needed, at status.signalreplicator.com.
+- **Can I check if my channel wins before I copy it?** Yes. Run it through X-Ray for free: it measures its signals from the last 30 days against the real price. If it's a private group or a VIP you're in, connect your Telegram and it's measured the same way.
 - **Will you recommend channels to me?** No. We don't sell signals or recommend channels. To see how one has been doing, use X-Ray.
 
 ## Pages
@@ -47,5 +48,6 @@ SignalReplicator is a web service that copies to both MetaTrader 4 and MetaTrade
 - [Prueba tu señal](https://signalreplicator.com/prueba-tu-senal.html)
 - [MT4 and MT5 server names by broker, with a spelling check](https://signalreplicator.com/metatrader-server-names.html)
 - [Servidores de MetaTrader por bróker](https://signalreplicator.com/servidores-metatrader.html)
-- [Free channel X-Ray](https://xray.signalreplicator.com/)
+- [Free channel X-Ray: 30 days of a public channel's signals checked against the real price](https://xray.signalreplicator.com/)
+- [X-Ray of a private group or VIP you are in, with your own Telegram (free account)](https://app.signalreplicator.com/xray)
 - [Service status](https://status.signalreplicator.com)

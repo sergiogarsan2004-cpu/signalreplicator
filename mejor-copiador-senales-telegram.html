@@ -66,7 +66,7 @@ a:hover{text-decoration:underline}
 .herramienta .pie{padding:10px 18px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);background:#fff}
 
 </style>
-<link rel="stylesheet" href="/assets/interior-v2.css">
+<link rel="stylesheet" href="/assets/interior-v3.css">
 <script src="/assets/socio.js" defer></script>
 <meta name="theme-color" content="#08261D">
 <meta property="og:site_name" content="SignalReplicator">
@@ -74,15 +74,16 @@ a:hover{text-decoration:underline}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script src="/assets/xray-caja-v1.js" defer></script>
 </head>
 <body>
 <!-- cabecera -->
 <header class="cab"><div class="ancho">
 <a class="logo" href="/"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a>
-<nav class="nav" aria-label="Menú"><ul><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li></ul></nav>
+<nav class="nav" aria-label="Menú"><ul><li class="rayosx"><a href="https://xray.signalreplicator.com/es" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li></ul></nav>
 <div class="cab-d"><a class="idioma" href="/en.html?lang=en" hreflang="en" lang="en">English</a>
 <a class="entrar" href="https://app.signalreplicator.com/">Acceder</a><a class="boton peq" href="https://app.signalreplicator.com/auth?modo=registro">Empezar gratis</a>
-<details class="menu"><summary aria-label="Menú"><span></span></summary><ul><li class="m-entrar"><a href="https://app.signalreplicator.com/">Acceder</a></li><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li>
+<details class="menu"><summary aria-label="Menú"><span></span></summary><ul><li class="m-entrar"><a href="https://app.signalreplicator.com/">Acceder</a></li><li class="rayosx"><a href="https://xray.signalreplicator.com/es" target="_blank" rel="noopener">X-Ray gratis</a></li><li><a href="/#panel">El panel</a></li><li><a href="/#limites">Tus límites</a></li><li><a href="/#precio">Precio</a></li><li><a href="/a-medida.html">Software a medida</a></li><li><a href="/#preguntas">Preguntas</a></li>
 <li><a href="/en.html?lang=en">English</a></li></ul></details></div>
 </div></header>
 <!-- /cabecera -->
@@ -122,7 +123,13 @@ a:hover{text-decoration:underline}
   <p><strong>Cómo comprobarlo tú:</strong> busca en su web o en su política de privacidad <em>quién guarda la contraseña del bróker</em>. Si no lo dice claro, pregúntalo antes de pagar: si la guardan ellos, la tienen.</p>
 </div>
 
-<h2 id="nube">2. ¿Nube o tu propio ordenador?</h2>
+<!-- xray -->
+<section class="rx"><h2>Antes de copiar un canal, mídelo</h2><p>Escribe su @ y el X-Ray comprueba sus señales de los últimos 30 días contra el precio real. Gratis y sin registro.</p>
+<form class="rx-f" action="https://xray.signalreplicator.com/es" data-xray="https://xray.signalreplicator.com/es"><label for="rx-canal">El @ del canal de Telegram</label><input id="rx-canal" type="text" required autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="@canal, enlace o nombre"><button class="boton tinta" type="submit">Pasarlo por rayos X</button></form>
+<p class="rx-priv">¿Es un grupo privado o un VIP en el que estás? <a href="https://app.signalreplicator.com/xray?l=es">Conecta tu Telegram y mídelo igual</a>.</p></section>
+<!-- /xray -->
+
+  <h2 id="nube">2. ¿Nube o tu propio ordenador?</h2>
 
 <p>En la nube, el copiador corre en servidores ajenos las 24 horas. Tu ordenador puede estar apagado. En escritorio, corre en tu equipo: si se duerme, se reinicia o se cae internet, las señales de ese rato se pierden.</p>
 
