@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Does signal copier speed matter? 2,051 signals tested</title>
+<meta name="description" content="We copied the same gold signals after 1 second, 30 seconds, 1, 2 and 5 minutes. Five minutes cost far less than the price written in the message.">
+<link rel="icon" href="favicon.ico">
+<link rel="canonical" href="https://signalreplicator.com/signal-copier-speed.html">
+<link rel="preload" href="/assets/fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#FFFFFF;--ink:#0F1115;--body:#3A414D;--muted:#6B7280;--faint:#9AA0AB;
+  --green:#10B981;--green-d:#059669;--green-bg:#ECFDF5;--green-bd:#A7F3D0;
+  --amber-bg:#FFFBEB;--amber-bd:#FDE68A;--amber-d:#B45309;
+  --border:#E6E8EB;--surface:#F7F9FA;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--body);font-family:Schibsted,-apple-system,system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.container{max-width:920px;margin:0 auto;padding:132px 6% 96px}
+h1{font-size:clamp(30px,4.5vw,44px);font-weight:800;letter-spacing:-1.2px;color:var(--ink);margin-bottom:10px;line-height:1.15}
+.subtitle{color:var(--muted);font-size:14px;margin-bottom:40px;padding-bottom:28px;border-bottom:1px solid var(--border)}
+h2{font-size:22px;font-weight:700;color:var(--ink);margin:52px 0 14px;letter-spacing:-.4px;scroll-margin-top:90px}
+h3{font-size:17px;font-weight:650;color:var(--ink);margin:30px 0 10px}
+p{color:var(--body);margin-bottom:16px;font-size:15.5px}
+strong{color:var(--ink);font-weight:650}
+ul,ol{color:var(--body);font-size:15.5px;padding-left:22px;margin-bottom:16px}
+li{margin-bottom:9px}
+ul li::marker{color:var(--green)}
+ol li::marker{color:var(--green);font-weight:700}
+a{color:var(--green-d);text-decoration:none;font-weight:500}
+a:hover{text-decoration:underline}
+.notice{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--ink);border-radius:10px;padding:16px 18px;margin:24px 0}
+.notice p{margin:0;color:var(--ink);font-size:15px}
+.notice p + p{margin-top:10px}
+.aviso{background:var(--amber-bg);border:1px solid var(--amber-bd);border-left:3px solid var(--amber-d);border-radius:10px;padding:16px 18px;margin:24px 0}
+.aviso p{margin:0;font-size:15px;color:var(--ink)}
+.tabla-scroll{overflow-x:auto;margin:24px 0;border:1px solid var(--border);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface);color:var(--ink);font-weight:650;font-size:13px;letter-spacing:.2px;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.senal{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:18px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:var(--ink);line-height:1.7;white-space:pre-wrap}
+.indice{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px 16px 38px;margin:0 0 30px;font-size:15px}
+.indice li{margin-bottom:6px}
+.indice li:last-child{margin-bottom:0}
+.faq{border-top:1px solid var(--border);padding-top:6px;margin-top:6px}
+.faq h3{margin:22px 0 6px}
+.cta{background:var(--green-bg);border:1px solid var(--green-bd);border-radius:14px;padding:26px;margin:44px 0 0;text-align:center}
+.cta h3{margin-top:0}
+.boton{display:inline-block;background:var(--green);color:#fff;padding:13px 26px;border-radius:10px;font-weight:650;font-size:15px;margin-top:8px}
+.boton:hover{background:var(--green-d);text-decoration:none}
+table.corta{min-width:0}table.corta th{white-space:normal}
+</style>
+<link rel="stylesheet" href="/assets/interior-v3.css">
+<style id="ent">
+.ent{margin:28px 0 36px;padding:0}
+.ent figcaption{font-size:1.0625rem;line-height:1.45;color:var(--ink);font-weight:650;margin:0 0 4px}
+.container .ent .gr-s{font-size:.9375rem;color:var(--muted);margin:0 0 18px}
+.ent dl{margin:0;display:grid;grid-template-columns:minmax(150px,auto) 1fr;gap:10px 18px;align-items:center}
+.ent dt{font-size:.9375rem;color:var(--body)}.ent dd{margin:0;position:relative;height:26px}
+.ent dd i{position:absolute;top:0;bottom:0;border-radius:0 4px 4px 0;background:#0B8A5F}.ent dd.m i{border-radius:4px 0 0 4px;background:#C2543A}
+.ent dd:before{content:"";position:absolute;top:-5px;bottom:-5px;left:var(--cero);width:1.5px;background:#0B1613}
+.ent dd b{position:absolute;top:50%;transform:translateY(-50%);font-size:.9375rem;font-weight:650;color:var(--ink);white-space:nowrap}
+@media (max-width:560px){.ent dl{grid-template-columns:1fr;gap:4px 0}.ent dt{margin-top:10px}}
+@media (forced-colors:active){.ent dd i{background:CanvasText}}
+</style>
+<script>/* Pixel de Whop DIFERIDO: su fingerprint.js se comia 2,5 s de CPU en movil y congelaba la pagina al abrirla (Lighthouse movil 50/100). El snippet de Whop va INTACTO dentro de cargar(); solo se ejecuta 4 s despues de que la pagina haya cargado y el navegador este libre. */(function(){if(/^(localhost|127\.|192\.168\.)/.test(location.hostname)||navigator.webdriver)return;var hecho=!1;function cargar(){if(hecho)return;hecho=!0;!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_iqmhpJFP93GDsv");whop.track("page");}function luego(){"requestIdleCallback"in window?requestIdleCallback(cargar,{timeout:3000}):cargar()}function tras(){setTimeout(luego,4000)}document.readyState==="complete"?tras():addEventListener("load",tras)})();</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Does the speed of a signal copier matter?",
+   "description": "We copied the same 2,051 gold signals one second after they were posted, and then again 30 seconds, 1, 2 and 5 minutes later. On average, those five minutes cost 0.7 points a month. The gap between the price in the message and the price you can really get cost 7.",
+   "url": "https://signalreplicator.com/signal-copier-speed.html",
+   "inLanguage": "en",
+   "datePublished": "2026-12-30",
+   "dateModified": "2026-12-30",
+   "image": "https://signalreplicator.com/assets/og/signal-copier-speed.png",
+   "author": {
+    "@type": "Organization",
+    "name": "SignalReplicator",
+    "url": "https://signalreplicator.com/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "SignalReplicator",
+    "url": "https://signalreplicator.com/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is a good speed for a Telegram signal copier?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A few seconds is enough for most gold signals. In our test, getting in 30 seconds or a minute late barely changed the month. It matters more with very tight stops."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why is my result worse than the channel’s?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually because of the entry price. The channel counts from the price it writes, and by the time you read it that price is often gone. In our data that gap cost 7 points a month on average."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it better to wait for price to come back to the entry?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It did not help in our data. The signals that never come back tend to be the winners, so by waiting you miss more good ones than bad ones."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can a faster copier make a losing channel profitable?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. 17 of 53 channels were in profit copied after one second, and 18 after five minutes. Speed moves the result a little; the channel decides it."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script src="/assets/socio.js" defer></script>
+<meta name="theme-color" content="#08261D">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SignalReplicator">
+<meta property="og:url" content="https://signalreplicator.com/signal-copier-speed.html">
+<meta property="og:title" content="Does signal copier speed matter? 2,051 signals tested">
+<meta property="og:description" content="We copied the same gold signals after 1 second, 30 seconds, 1, 2 and 5 minutes. Five minutes cost far less than the price written in the message.">
+<meta property="og:image" content="https://signalreplicator.com/assets/og/signal-copier-speed.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<!-- cabecera -->
+<header class="cab"><div class="ancho">
+<a class="logo" href="/en.html"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a>
+<nav class="nav" aria-label="Menu"><ul><li class="rayosx"><a href="https://xray.signalreplicator.com/?l=en" target="_blank" rel="noopener">Free X-Ray</a></li><li><a href="/en.html#panel">The dashboard</a></li><li><a href="/en.html#limites">Your limits</a></li><li><a href="/en.html#precio">Pricing</a></li><li><a href="/custom-software.html">Custom software</a></li><li><a href="/en.html#preguntas">Questions</a></li></ul></nav>
+<div class="cab-d"><a class="idioma" href="/?lang=es" hreflang="es" lang="es">Español</a>
+<a class="entrar" href="https://app.signalreplicator.com/">Log in</a><a class="boton peq" href="https://app.signalreplicator.com/auth?modo=registro">Start free</a>
+<details class="menu"><summary aria-label="Menu"><span></span></summary><ul><li class="m-entrar"><a href="https://app.signalreplicator.com/">Log in</a></li><li class="rayosx"><a href="https://xray.signalreplicator.com/?l=en" target="_blank" rel="noopener">Free X-Ray</a></li><li><a href="/en.html#panel">The dashboard</a></li><li><a href="/en.html#limites">Your limits</a></li><li><a href="/en.html#precio">Pricing</a></li><li><a href="/custom-software.html">Custom software</a></li><li><a href="/en.html#preguntas">Questions</a></li>
+<li><a href="/?lang=es">Español</a></li></ul></details></div>
+</div></header>
+<!-- /cabecera -->
+
+<div class="container">
+
+  <div class="entrada">
+<h1>Does the speed of a signal copier matter?</h1>
+  <p class="subtitle">We copied the same 2,051 gold signals one second after they were posted, and then again 30 seconds, 1, 2 and 5 minutes later. On average, those five minutes cost 0.7 points a month. The gap between the price in the message and the price you can really get cost 7.</p>
+</div>
+
+  <div class="notice">
+    <p><strong>We sell a signal copier.</strong> It would suit us to tell you that every millisecond counts. That is not what the numbers say.</p>
+  </div>
+
+  <h2 id="result">What we found</h2>
+  <ul>
+    <li><strong>Before you see the message, 7 points are gone.</strong> At the prices the channels write, the average month ends in profit. One second after the message, it ends in a loss.</li>
+    <li><strong>Waiting five more minutes costs another 0.7.</strong> 17 of the 53 channels are in profit at one second and 18 at five minutes.</li>
+    <li><strong>It is luck, not a steady cost.</strong> At five minutes 28 channels did worse, 24 did better and 1 stayed the same. In 27 of them the month changed by more than two points, one way or the other.</li>
+  </ul>
+
+<figure class="ent"><figcaption>The damage is done before the message reaches you</figcaption><p class="gr-s">Average 30-day result of the 53 channels, risking 1% of the account on each signal, depending on when you get in.</p><dl style="--cero:38.6%"><dt>At the price in the message</dt><dd><i style="left:38.6%;width:45.35%"></i><b style="left:calc(83.95% + 8px)">+5.2%</b></dd><dt>1 second after it is posted</dt><dd class="m"><i style="left:22.98%;width:15.62%"></i><b style="left:calc(38.6% + 10px)">−1.8%</b></dd><dt>30 seconds after</dt><dd class="m"><i style="left:21.4%;width:17.2%"></i><b style="left:calc(38.6% + 10px)">−2.0%</b></dd><dt>1 minute after</dt><dd class="m"><i style="left:21.93%;width:16.67%"></i><b style="left:calc(38.6% + 10px)">−1.9%</b></dd><dt>2 minutes after</dt><dd class="m"><i style="left:19.39%;width:19.21%"></i><b style="left:calc(38.6% + 10px)">−2.2%</b></dd><dt>5 minutes after</dt><dd class="m"><i style="left:17.19%;width:21.41%"></i><b style="left:calc(38.6% + 10px)">−2.4%</b></dd></dl></figure>
+
+  <p>The average is pulled by a few extreme channels, so here is the one in the middle too: +1.6% at the written price, −1.6% at one second and −2.3% at five minutes.</p>
+
+  <h2 id="move">How far gold goes while you wait</h2>
+  <p>Price does not stand still. This is how far it was from where it had been one second after the message:</p>
+<div class="tabla-scroll"><table class="corta"><thead><tr><th>Getting in later by</th><th>Gold has moved</th><th>One time in ten, more than</th><th>Times it moved against you</th></tr></thead><tbody><tr><td><strong>30 seconds</strong></td><td>$0.58</td><td>$1.88</td><td>51%</td></tr><tr><td><strong>1 minute</strong></td><td>$0.83</td><td>$2.68</td><td>50%</td></tr><tr><td><strong>2 minutes</strong></td><td>$1.22</td><td>$3.78</td><td>50%</td></tr><tr><td><strong>5 minutes</strong></td><td>$2.10</td><td>$5.88</td><td>50%</td></tr></tbody></table></div>
+  <p>Look at the last column. It is a coin toss. Half of the time you get in at a worse price and the other half at a better one, and over a month the two nearly cancel out.</p>
+
+  <h2 id="before">Why the first second is the expensive one</h2>
+  <p>A channel writes “buy at 3650” when gold is already at 3652. That gap is not a coin toss. In 76% of the signals the real price was already worse than the written one, and only in 11% was it better. When it was worse, the usual gap was $1.56. No copier can win that back, however fast it is, because the gap was there before the message existed.</p>
+  <p>That is why two channels with the same screenshots can leave very different accounts. You can see it channel by channel in <a href="/gold-signals-telegram-study.html">the full study</a>.</p>
+
+  <h2 id="stop">When being late does hurt</h2>
+  <p>It depends on how far away the stop is. In the 1,547 signals with the stop 10 dollars away or more, five minutes changed nothing we could measure: for every $100 risked, they lost $6.1 at one second and $6.5 at five minutes.</p>
+  <p>In the 103 signals with the stop less than 5 dollars away, a minute did no harm either. At five minutes the profit was gone: from $23 for every $100 risked to $3. Take that one as a hint and not as proof, because 60 of those 103 signals come from a single channel. It does make sense: gold moves $2.10 in five minutes, and that is a big part of a 4-dollar stop.</p>
+  <p>There is another cost. At five minutes, 61 signals could no longer be opened, because price had already gone past the stop or the target. 35 of them were winners.</p>
+
+  <h2 id="copier">Then what is a copier for?</h2>
+  <p>For the signals you would not have opened at all. Nobody is five minutes late with every signal. You are in a meeting, driving or asleep, and you miss it.</p>
+  <ul>
+    <li><strong>59% of these signals</strong> came out between 9 am and 5 pm London time, Monday to Friday.</li>
+    <li><strong>44% of them</strong> came out between 11 pm and 7 am in New York.</li>
+  </ul>
+  <p>If you only open the ones you happen to see, your month is no longer the channel’s month. It is a different one, picked by your timetable.</p>
+
+  <h2 id="ask">What to look at instead of milliseconds</h2>
+  <ol>
+    <li><strong>The channel.</strong> It decides far more than any copier. Measure it before you pay for anything.</li>
+    <li><strong>What the copier does when price has gone.</strong> It should let you set how far is too far, and skip the signal beyond that.</li>
+    <li><strong>What it does with the messages that come after.</strong> “Close half” or “move the stop to entry” change the result of the trade as much as the entry does.</li>
+    <li><strong>Whether it runs when your computer is off.</strong> A copier on a laptop is asleep when you are. We compare both kinds in <a href="/comparison.html">Telegram signal copiers compared</a>.</li>
+  </ol>
+
+  <h2 id="method">How we measured it</h2>
+  <ul>
+    <li><strong>Which signals.</strong> 2,051 closed gold signals from 53 different free Telegram channels, from 25 November to 25 December 2026. Channels that post the same signals as another one are counted once.</li>
+    <li><strong>Which price.</strong> Real bid and ask from Dukascopy, tick by tick. Commissions and your broker’s slippage are not included.</li>
+    <li><strong>What we changed.</strong> Only the moment of entry. The stop, the targets and the follow-up messages are the channel’s, at the time it posted them.</li>
+    <li><strong>The price in the message.</strong> The entry the channel writes, taken as given. If it gives a zone, the point closest to the price at that moment.</li>
+    <li><strong>What it does not say.</strong> It is one month and one market. Around a big news release a few seconds can matter a lot, and we have not measured those apart.</li>
+  </ul>
+  <div class="aviso"><p>What happened in one month does not tell you what will happen in the next. This is not investment advice, and trading CFDs can lose you money.</p></div>
+
+  <h2 id="faq">Common questions</h2>
+  <div class="faq">
+    <h3>What is a good speed for a Telegram signal copier?</h3>
+    <p>A few seconds is enough for most gold signals. In our test, getting in 30 seconds or a minute late barely changed the month. It matters more with very tight stops.</p>
+
+    <h3>Why is my result worse than the channel’s?</h3>
+    <p>Usually because of the entry price. The channel counts from the price it writes, and by the time you read it that price is often gone. In our data that gap cost 7 points a month on average.</p>
+
+    <h3>Is it better to wait for price to come back to the entry?</h3>
+    <p>It did not help in our data. The signals that never come back tend to be the winners, so by waiting you miss more good ones than bad ones.</p>
+
+    <h3>Can a faster copier make a losing channel profitable?</h3>
+    <p>No. 17 of 53 channels were in profit copied after one second, and 18 after five minutes. Speed moves the result a little; the channel decides it.</p>
+
+  </div>
+
+  <div class="cta">
+    <h3>See what copying your channel would have done</h3>
+    <p style="margin-bottom:6px">X-Ray copies the last 30 days of any public channel against the real price, including what changes if you get in late. It is free and there is no sign-up.</p>
+    <a href="https://xray.signalreplicator.com/" class="boton" target="_blank" rel="noopener">Analyse my channel</a>
+    <p style="margin-top:18px;font-size:1rem">Already have one you trust? <a href="/how-to-copy-telegram-signals-to-metatrader.html">How to copy it to MT4 or MT5</a>.</p>
+  </div>
+
+</div>
+
+<!-- pie -->
+<footer class="pie"><div class="ancho">
+<div class="pie-c"><a class="logo" href="/en.html"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a><div><h2>Product</h2><ul><li><a href="https://app.signalreplicator.com/demo" target="_blank" rel="noopener">Dashboard demo</a></li><li><a href="/en.html#precio">Pricing</a></li><li><a href="/test-your-signal.html">Test your signal</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">Channel X-Ray</a></li><li><a href="/calculadora.html">What being late costs</a></li><li><a href="https://status.signalreplicator.com" target="_blank" rel="noopener">Service status</a></li></ul></div><div><h2>Guides</h2><ul><li><a href="/how-to-copy-telegram-signals-to-metatrader.html">How to copy signals</a></li><li><a href="/trade-metatrader-from-telegram.html">Trade from Telegram</a></li><li><a href="/fake-telegram-trading-signals.html">Spot fake signals</a></li><li><a href="/gold-signals-telegram-study.html">Do gold signals make money?</a></li><li><a href="/how-much-is-a-pip-in-gold.html">How much is a gold pip</a></li><li><a href="/best-time-to-trade-gold.html">When gold moves the most</a></li><li><a href="/prop-firms-copy-trading-signals.html">Signals and prop firms</a></li><li><a href="/comparison.html">Copier comparison</a></li><li><a href="/metatrader-server-names.html">MetaTrader servers</a></li><li><a href="/cornix-alternative-mt4-mt5.html">Cornix for MT4 and MT5</a></li><li><a href="/telegramfxcopier-alternative.html">TelegramFxCopier alternative</a></li><li><a href="/trade2sync-alternative.html">Trade2Sync alternative</a></li></ul></div><div><h2>Channels</h2><ul><li><a href="/partners.html">Channel programme</a></li><li><a href="/custom-software.html">Custom software</a></li></ul></div><div><h2>Legal</h2><ul><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refunds.html">Refunds</a></li><li><a href="https://www.trustpilot.com/evaluate/signalreplicator.com" target="_blank" rel="noopener">Leave a review</a></li></ul></div></div>
+<p>CFD trading carries a risk of loss. Signals are published by third parties and are informational: SignalReplicator doesn&#x27;t create them, doesn&#x27;t analyse the market and is not a financial adviser.</p><p>© 2026 SignalReplicator · Sergio García Santos</p>
+</div></footer>
+<!-- /pie -->
+
+</body>
+</html>
