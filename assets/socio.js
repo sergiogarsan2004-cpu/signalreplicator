@@ -56,3 +56,57 @@
   ["pointerdown", "mousedown", "touchstart", "focusin", "click", "auxclick", "contextmenu"]
     .forEach(function (t) { document.addEventListener(t, alPulsar, { capture: true, passive: true }); });
 })();
+
+/* De dónde viene la visita (2 ene 2027).
+ *
+ * El alta se hace en otro dominio (app.signalreplicator.com), y allí solo se veía que
+ * la gente llegaba desde nuestra propia web: no si antes venía de Google, de YouTube o
+ * de un enlace nuestro. Aquí se lee de dónde llega (utm_source o el sitio anterior) y se
+ * pega «o=<sitio>» al pulsar un enlace al panel o a otra página nuestra. No guarda nada
+ * en el equipo del visitante: va de página en página en la dirección y se quita al llegar.
+ */
+(function () {
+  "use strict";
+  var RE = /^[a-z0-9][a-z0-9.-]{1,39}$/, de = "";
+
+  function sitio(ref) {
+    try {
+      var h = new URL(ref).hostname.replace(/^www\.|^m\.|^l\.|^lm\./, "");
+      if (/(^|\.)signalreplicator\.com$|^localhost$|^127\./.test(h)) return "";
+      if (/(^|\.)google\.[a-z.]+$/.test(h)) return "google";
+      if (/(^|\.)youtube\.com$|^youtu\.be$/.test(h)) return "youtube";
+      if (/(^|\.)t\.me$|(^|\.)telegram\.(org|me)$/.test(h)) return "telegram";
+      if (/(^|\.)instagram\.com$/.test(h)) return "instagram";
+      if (/(^|\.)whop\.com$/.test(h)) return "whop";
+      return RE.test(h) ? h : "";
+    } catch (e) { return ""; }
+  }
+
+  try {
+    var u = new URL(location.href);
+    var q = u.searchParams, fuente = q.get("utm_source") || "";
+    // En el X-Ray la campaña es el nombre del canal mirado: ahí basta con «xray».
+    de = (q.get("o") || (fuente === "xray" ? fuente : q.get("utm_campaign")) || fuente).toLowerCase();
+    if (u.searchParams.has("o")) {
+      u.searchParams.delete("o");
+      history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+    }
+  } catch (e) {}
+  if (!RE.test(de)) de = sitio(document.referrer);
+  if (!de) return;
+
+  function marcar(ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if (!a || (a.getAttribute("href") || "").charAt(0) === "#") return;
+    try {
+      var d = new URL(a.getAttribute("href"), location.href);
+      var nuestro = d.hostname === "app.signalreplicator.com" || d.hostname === location.hostname;
+      if (!nuestro || !/^https?:$/.test(d.protocol) || d.searchParams.has("o")) return;
+      if (d.hostname === location.hostname && d.pathname === location.pathname) return;
+      d.searchParams.set("o", de);
+      a.setAttribute("href", d.toString());
+    } catch (e) {}
+  }
+  ["pointerdown", "mousedown", "touchstart", "click", "auxclick"]
+    .forEach(function (t) { document.addEventListener(t, marcar, { capture: true, passive: true }); });
+})();
