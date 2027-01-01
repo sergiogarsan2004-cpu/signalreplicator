@@ -42,7 +42,7 @@
     "Descargar": "Download",
     "Privacidad": "Privacy",
     "Reembolso": "Refunds",
-    "© 2026 SignalReplicator · Sergio García Santos · El trading de CFDs conlleva riesgo de pérdida. Las señales son informativas y no constituyen asesoramiento financiero.": "© 2026 SignalReplicator · Sergio García Santos · CFD trading carries a risk of loss. Signals are informational and do not constitute financial advice.",
+    "© 2027 SignalReplicator · Sergio García Santos · El trading de CFDs conlleva riesgo de pérdida. Las señales son informativas y no constituyen asesoramiento financiero.": "© 2027 SignalReplicator · Sergio García Santos · CFD trading carries a risk of loss. Signals are informational and do not constitute financial advice.",
     "Las escribes una vez en tu panel: viajan cifradas y se las pasamos a MetaApi, el servicio que mantiene tu cuenta conectada día y noche, que las guarda cifradas. Nosotros no guardamos tu contraseña. MetaApi va incluido y lo pagamos nosotros, así que no tienes que registrarte allí ni dar ninguna tarjeta. Y esas credenciales sirven para operar, no para sacar dinero: los brokers mantienen separada la contraseña de retirada.":
       "You type them once in your panel: they travel encrypted and we pass them to MetaApi, the service that keeps your account connected around the clock, which stores them encrypted. We don't store your password. MetaApi is included and we pay for it, so you do not have to sign up there or give a card. And those credentials are for trading, not for withdrawing: brokers keep the withdrawal password separate.",
     "El parser reconoce los formatos habituales de los canales de señales: símbolo, dirección, entrada, stop loss y varios take profits, escritos de muchas maneras distintas y en cinco idiomas. Si un canal escribe de una forma muy poco convencional, escríbenos y lo miramos: añadir un formato nuevo es trabajo nuestro, no tuyo.":
@@ -81,8 +81,8 @@
       "The parser reads text. If a channel posts the signal as a screenshot or a sticker, we do not see it. We warn you, so you can post it as text or take the trade yourself.",
     "Copiamos las señales tal como llegan. El resultado depende del grupo que elijas, de tu bróker y del mercado. Nadie puede prometerte rentabilidad.":
       "We copy the signals exactly as they arrive. The result depends on the group you choose, on your broker and on the market. Nobody can promise you a profit.",
-    "© 2026 SignalReplicator · El trading de CFDs conlleva riesgo de pérdida. Las señales son informativas y no constituyen asesoramiento financiero.":
-      "© 2026 SignalReplicator · CFD trading carries a risk of loss. Signals are informational and do not constitute financial advice.",
+    "© 2027 SignalReplicator · El trading de CFDs conlleva riesgo de pérdida. Las señales son informativas y no constituyen asesoramiento financiero.":
+      "© 2027 SignalReplicator · CFD trading carries a risk of loss. Signals are informational and do not constitute financial advice.",
     "Es de sólo lectura por diseño: nunca enviamos, respondemos ni publicamos nada desde tu cuenta, ni entramos en chats que no hayas elegido.":
       "It is read-only by design: we never send, reply or post anything from your account, and we never enter chats you have not chosen.",
     "Guardamos la hora en que llegó cada señal y la hora en que tu broker la ejecutó. Lo puedes consultar en tu panel cuando quieras.":
