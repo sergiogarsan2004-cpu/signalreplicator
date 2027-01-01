@@ -39,6 +39,7 @@ SignalReplicator is a web service that copies to both MetaTrader 4 and MetaTrade
 - [How much is a pip in gold: $0.10 in signal channels, with a risk calculator and the stops 61 channels use](https://signalreplicator.com/how-much-is-a-pip-in-gold.html)
 - [¿Cuánto es un pip en el oro? Con calculadora](https://signalreplicator.com/cuanto-es-un-pip-en-oro.html)
 - [Does signal copier speed matter? The same 2,051 gold signals copied after 1 second, 30 seconds, 1, 2 and 5 minutes](https://signalreplicator.com/signal-copier-speed.html)
+- [¿Importa la rapidez al copiar señales? 2.051 señales de oro copiadas a 1 s, 30 s, 1, 2 y 5 minutos](https://signalreplicator.com/rapidez-copiar-senales.html)
 - [Best time to trade gold: how far XAUUSD travels in each hour, in your local time, from 112 days of tick data, plus how far price goes in 10 s, 1 min and 5 min](https://signalreplicator.com/best-time-to-trade-gold.html)
 - [¿A qué hora se mueve más el oro? Hora a hora en España, México, Colombia, Chile y Argentina](https://signalreplicator.com/a-que-hora-se-mueve-el-oro.html)
 - [Which prop firms allow copying Telegram signals: official rules of 13 firms, read one by one](https://signalreplicator.com/prop-firms-copy-trading-signals.html)

@@ -59,15 +59,15 @@ body{font-family:Schibsted,system-ui,-apple-system,"Segoe UI",sans-serif;line-he
 .oscura .wrap .b1,.oscura .wrap .b1:hover{color:#03180F}.oscura input[type=datetime-local]{background:var(--botella);border-color:#5E8F7D}
 body.embed .cab,body.embed .pie{display:none}
 
-@media (max-width:1120px){.cab .nav,.cab .entrar,.cab .idioma{display:none}.cab .logo{margin-right:auto}
+@media (max-width:1230px){.cab .nav,.cab .entrar,.cab .idioma{display:none}.cab .logo{margin-right:auto}
 .menu{display:block;position:relative;margin-left:4px}.cab .menu{padding:0;border:0;margin-top:0}
 .cab .menu summary{width:48px;height:48px;display:grid;place-items:center;border-radius:10px;cursor:pointer;list-style:none}.cab .menu summary::-webkit-details-marker{display:none}.cab .menu summary::after{content:none}
 .menu span,.menu span:before,.menu span:after{display:block;width:22px;height:2px;background:#fff;border-radius:2px;position:relative;content:"";transition:transform .2s}
 .menu span:before{position:absolute;top:-7px}.menu span:after{position:absolute;top:7px}
 .menu[open] span{background:none}.menu[open] span:before{transform:translateY(7px) rotate(45deg)}.menu[open] span:after{transform:translateY(-7px) rotate(-45deg)}
 .cab .menu ul{position:absolute;right:0;top:56px;width:min(300px,calc(100vw - 40px));background:#fff;border-radius:16px;padding:10px;box-shadow:0 18px 50px rgba(3,24,15,.35)}
-.cab .menu li a{display:flex;align-items:center;min-height:48px;padding:0 14px;color:#11221C;font-weight:500;border-radius:10px}.cab .menu li a:hover{background:#ECF1EE}
-.pie-c{grid-template-columns:1fr 1fr 1fr}}
+.cab .menu li a{display:flex;align-items:center;min-height:48px;padding:0 14px;color:#11221C;font-weight:500;border-radius:10px}.cab .menu li a:hover{background:#ECF1EE}}
+@media (max-width:1120px){.pie-c{grid-template-columns:1fr 1fr 1fr}}
 @media (max-width:640px){.cab .ancho,.pie .ancho,.container{padding-left:20px;padding-right:20px}.cab .ancho{gap:8px;padding-right:10px}.cab-d{gap:2px}.cab .boton{padding:8px 11px;font-size:.9rem;margin-left:0}.menu .m-entrar a{font-weight:700}
 .entrada{padding:36px 0 40px;margin-bottom:36px}.pie-c{grid-template-columns:1fr 1fr}.pie-c .logo{grid-column:1/-1}.pie li a{padding:10px 0}.container .cta{padding:36px 20px}}
 @media (max-width:380px){.cab .boton{display:none}}
