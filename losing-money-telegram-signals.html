@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Losing money with Telegram signals: channel or you?</title>
+<meta name="description" content="How to tell whether the signal channel is losing your money or the trades you open yourself: five free steps with your MetaTrader history and a live example.">
+<link rel="icon" href="favicon.ico">
+<link rel="canonical" href="https://signalreplicator.com/losing-money-telegram-signals.html">
+<link rel="alternate" hreflang="es" href="https://signalreplicator.com/perder-con-senales-telegram.html">
+<link rel="alternate" hreflang="en" href="https://signalreplicator.com/losing-money-telegram-signals.html">
+<link rel="preload" href="/assets/fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#FFFFFF;--ink:#0F1115;--body:#3A414D;--muted:#6B7280;--faint:#9AA0AB;
+  --green:#10B981;--green-d:#059669;--green-bg:#ECFDF5;--green-bd:#A7F3D0;
+  --amber-bg:#FFFBEB;--amber-bd:#FDE68A;--amber-d:#B45309;
+  --border:#E6E8EB;--surface:#F7F9FA;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--body);font-family:Schibsted,-apple-system,system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.container{max-width:920px;margin:0 auto;padding:132px 6% 96px}
+h1{font-size:clamp(30px,4.5vw,44px);font-weight:800;letter-spacing:-1.2px;color:var(--ink);margin-bottom:10px;line-height:1.15}
+.subtitle{color:var(--muted);font-size:14px;margin-bottom:40px;padding-bottom:28px;border-bottom:1px solid var(--border)}
+h2{font-size:22px;font-weight:700;color:var(--ink);margin:52px 0 14px;letter-spacing:-.4px;scroll-margin-top:90px}
+h3{font-size:17px;font-weight:650;color:var(--ink);margin:30px 0 10px}
+p{color:var(--body);margin-bottom:16px;font-size:15.5px}
+strong{color:var(--ink);font-weight:650}
+ul,ol{color:var(--body);font-size:15.5px;padding-left:22px;margin-bottom:16px}
+li{margin-bottom:9px}
+ul li::marker{color:var(--green)}
+ol li::marker{color:var(--green);font-weight:700}
+a{color:var(--green-d);text-decoration:none;font-weight:500}
+a:hover{text-decoration:underline}
+.notice{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--ink);border-radius:10px;padding:16px 18px;margin:24px 0}
+.notice p{margin:0;color:var(--ink);font-size:15px}
+.notice p + p{margin-top:10px}
+.aviso{background:var(--amber-bg);border:1px solid var(--amber-bd);border-left:3px solid var(--amber-d);border-radius:10px;padding:16px 18px;margin:24px 0}
+.aviso p{margin:0;font-size:15px;color:var(--ink)}
+.tabla-scroll{overflow-x:auto;margin:24px 0;border:1px solid var(--border);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface);color:var(--ink);font-weight:650;font-size:13px;letter-spacing:.2px;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.senal{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:18px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:var(--ink);line-height:1.7;white-space:pre-wrap}
+.indice{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px 16px 38px;margin:0 0 30px;font-size:15px}
+.indice li{margin-bottom:6px}
+.indice li:last-child{margin-bottom:0}
+.faq{border-top:1px solid var(--border);padding-top:6px;margin-top:6px}
+.faq h3{margin:22px 0 6px}
+.cta{background:var(--green-bg);border:1px solid var(--green-bd);border-radius:14px;padding:26px;margin:44px 0 0;text-align:center}
+.cta h3{margin-top:0}
+.boton{display:inline-block;background:var(--green);color:#fff;padding:13px 26px;border-radius:10px;font-weight:650;font-size:15px;margin-top:8px}
+.boton:hover{background:var(--green-d);text-decoration:none}
+table.corta{min-width:0}table.corta th{white-space:normal}
+</style>
+<link rel="stylesheet" href="/assets/interior-v4.css">
+<style id="quien-css">
+.quien{--ca:#0B8A5F;--cb:#2F6FDB;--ct:#C26A00;margin:28px 0 12px}
+.container .qt{font-family:var(--titular);font-weight:800;font-size:clamp(1.375rem,2.6vw,1.625rem);line-height:1.12;letter-spacing:-.035em;color:var(--ink);margin:0;text-wrap:balance}
+.container .qf{font-size:1.0625rem;margin:8px 0 0;min-height:1.65em}
+.qg{display:grid;grid-template-columns:repeat(13,minmax(0,1fr)) minmax(0,1.6fr);gap:0 5px;height:330px;margin:18px 0 0;position:relative}
+.qc{position:relative}
+.qcero{position:absolute;left:0;right:0;border-top:1px solid #9DB0A7}
+.qb,.qfin{position:absolute;left:0;right:0;border-radius:4px;background:var(--c);transition:bottom .35s ease,height .35s ease,opacity .2s}
+.qb b,.qfin b{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 3px);font-size:.8125rem;line-height:1;font-weight:650;color:var(--ink);white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
+.qb.baja b,.qfin.baja b{bottom:auto;top:calc(100% + 4px)}
+.qb.fuera{opacity:.35;min-height:3px}.qb.fuera b{display:none}
+.qfin{background:var(--ink)}.qfin b{font-weight:800;font-size:.9375rem}
+.qx{display:grid;grid-template-columns:repeat(13,minmax(0,1fr)) minmax(0,1.6fr);gap:0 5px;margin-top:6px;font-size:.8125rem;line-height:1.3;text-align:center;color:var(--ink);font-weight:600}
+.qx span{white-space:nowrap}.qx .d{border-top:1px solid var(--border);padding-top:5px;margin-top:5px;color:var(--muted);font-weight:500}
+.qi{display:grid;gap:0;margin-top:22px;border-top:1px solid var(--border)}
+.qi button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;min-height:60px;padding:10px 0;background:none;border:0;border-bottom:1px solid var(--border);font:inherit;text-align:left;color:var(--ink);cursor:pointer}
+.qi button:disabled{cursor:default}
+.qi i{width:46px;height:28px;border-radius:14px;background:#fff;border:2px solid #7C8F86;position:relative;transition:background .2s,border-color .2s}
+.qi i::after{content:"";position:absolute;left:4px;top:4px;width:16px;height:16px;border-radius:50%;background:#7C8F86;transition:transform .2s,background .2s}
+.qi [aria-checked=true] i{background:var(--c);border-color:var(--c)}.qi [aria-checked=true] i::after{background:#fff;transform:translateX(18px)}
+.qi span{font-weight:650;font-size:1.0625rem;line-height:1.3}.qi small{display:block;font-weight:400;font-size:.9375rem;color:var(--muted)}
+.qi strong{font-size:1.125rem;white-space:nowrap}
+.container .qn{font-size:.9375rem;color:var(--muted);margin:16px 0 0}
+.quien details{margin-top:12px}.quien summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-weight:600;color:var(--green-d);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.quien table{width:100%;border-collapse:collapse;font-size:1rem}.quien :is(th,td){padding:9px 12px 9px 0;text-align:left;border-bottom:1px solid var(--border);font-weight:400}.quien thead th{font-weight:650}.quien :is(th,td):last-child{text-align:right;padding-right:0}
+.qs{width:100%;min-width:620px;border-collapse:collapse}
+.qs :is(th,td){padding:14px 18px;background:none;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);font-size:1rem;line-height:1.5}
+.qs thead th{font-weight:650;color:var(--ink);border-bottom:2px solid var(--ink)}.qs th{white-space:normal}.qs tbody th{font-weight:650;color:var(--ink);width:38%}.qs tbody tr:last-child>*{border-bottom:0}.qs td:nth-child(2){white-space:nowrap}.container .qs a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.container ol.pasos{counter-reset:paso;list-style:none;padding:0}
+.container .pasos li{counter-increment:paso;position:relative;padding-left:48px;margin-bottom:20px}
+.container .pasos li::before{content:counter(paso);position:absolute;left:0;top:-1px;width:32px;height:32px;border-radius:50%;font-weight:700;font-size:15px;display:grid;place-items:center}
+.qfoto{margin:32px 0}.qfoto img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--border)}.qfoto figcaption{font-size:.9375rem;color:var(--muted);margin-top:10px}
+@media (min-width:760px){.qi{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}}
+@media (min-width:1180px){.quien .qg,.quien .qx{gap:0 9px}.qfoto{margin-left:-90px;margin-right:-90px}}
+@media (max-width:640px){.qs{min-width:0}.qs,.qs tbody,.qs tr,.qs tbody :is(th,td){display:block;width:auto}.qs thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.qs tr{padding:16px 18px;border-bottom:1px solid var(--border)}.qs tr:last-child{border-bottom:0}.qs tbody :is(th,td){padding:0;border:0}.qs td:nth-child(2){color:var(--muted);margin-top:2px}.qs td:nth-child(3){margin-top:8px}
+.qg{height:270px}.qg,.qx{gap:0 3px}.qb b{font-size:.75rem}.qfin b{font-size:.875rem}.qx{font-size:.75rem}.qfoto img{max-width:340px;margin:0 auto}.qfoto figcaption{text-align:center}}
+@media (prefers-reduced-motion:reduce){.qb,.qfin,.qi i,.qi i::after{transition:none}}
+</style>
+<script src="/assets/quien-pierde-v1.js" defer></script>
+<script>/* Pixel de Whop DIFERIDO: su fingerprint.js se comia 2,5 s de CPU en movil y congelaba la pagina al abrirla (Lighthouse movil 50/100). El snippet de Whop va INTACTO dentro de cargar(); solo se ejecuta 4 s despues de que la pagina haya cargado y el navegador este libre. */(function(){if(/^(localhost|127\.|192\.168\.)/.test(location.hostname)||navigator.webdriver)return;var hecho=!1;function cargar(){if(hecho)return;hecho=!0;!function(w,d,s,u,n,a,b){if(w[n])return;a=w[n]={q:[],t:+new Date,s:[],o:u,track:function(){a.q.push([+new Date].concat([].slice.call(arguments)))},setScope:function(){a.s=[].slice.call(arguments).filter(function(x){return typeof x==="string"});a.q.push([+new Date,"setScope"].concat(a.s))},scope:function(){var c=[].slice.call(arguments);return{track:function(){a.q.push([+new Date].concat([].slice.call(arguments)).concat([{__scope:c}]))}}}};b=d.createElement(s);b.async=1;b.src=u+"/s.js";d.getElementsByTagName(s)[0].parentNode.insertBefore(b,d.getElementsByTagName(s)[0])}(window,document,"script","https://t.whop.tw","whop");whop.setScope("biz_iqmhpJFP93GDsv");whop.track("page");}function luego(){"requestIdleCallback"in window?requestIdleCallback(cargar,{timeout:3000}):cargar()}function tras(){setTimeout(luego,4000)}document.readyState==="complete"?tras():addEventListener("load",tras)})();</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Is the channel losing, or is it you?",
+   "description": "Your account is in the red and you blame the channel. Sometimes you’re right. But the trades you open yourself land in the same balance, and there you can’t tell them apart. Split them and you’ll know.",
+   "url": "https://signalreplicator.com/losing-money-telegram-signals.html",
+   "inLanguage": "en",
+   "datePublished": "2027-01-02",
+   "dateModified": "2027-01-02",
+   "image": "https://signalreplicator.com/assets/og/losing-money-telegram-signals.png",
+   "author": {
+    "@type": "Organization",
+    "name": "SignalReplicator",
+    "url": "https://signalreplicator.com/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "SignalReplicator",
+    "url": "https://signalreplicator.com/"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Does the Journal cost extra?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It’s included in the 35 EUR a month, with a 7-day trial. Nothing is charged during the trial and you can cancel."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it any use if I don’t copy signals?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not much. It starts counting with the first copied signal. If you only trade on your own, a regular trading journal will suit you better."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work with MT4 and MT5?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, both. And if you have several brokers, each one gets its own Journal."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who can read my notes?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They’re stored encrypted and only show up in your dashboard. You can delete them one by one, and if you delete your account they go with it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How many trades does it take to judge a channel?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We don’t say anything with fewer than 30 closed trades. And even with more, a small result can be luck."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script src="/assets/socio.js" defer></script>
+<meta name="theme-color" content="#08261D">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SignalReplicator">
+<meta property="og:url" content="https://signalreplicator.com/losing-money-telegram-signals.html">
+<meta property="og:title" content="Losing money with Telegram signals: channel or you?">
+<meta property="og:description" content="How to tell whether the signal channel is losing your money or the trades you open yourself: five free steps with your MetaTrader history and a live example.">
+<meta property="og:image" content="https://signalreplicator.com/assets/og/losing-money-telegram-signals.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/assets/xray-caja-v1.js" defer></script>
+</head>
+<body>
+<!-- cabecera -->
+<header class="cab"><div class="ancho">
+<a class="logo" href="/en.html"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a>
+<nav class="nav" aria-label="Menu"><ul><li class="rayosx"><a href="https://xray.signalreplicator.com/?l=en" target="_blank" rel="noopener">Free X-Ray</a></li><li><a href="/en.html#panel">The dashboard</a></li><li><a href="/en.html#limites">Your limits</a></li><li><a href="/en.html#precio">Pricing</a></li><li><a href="/custom-software.html">Custom software</a></li><li><a href="/en.html#preguntas">Questions</a></li></ul></nav>
+<div class="cab-d"><a class="idioma" href="/perder-con-senales-telegram.html" hreflang="es" lang="es">Español</a>
+<a class="entrar" href="https://app.signalreplicator.com/">Log in</a><a class="boton peq" href="https://app.signalreplicator.com/auth?modo=registro">Start free</a>
+<details class="menu"><summary aria-label="Menu"><span></span></summary><ul><li class="m-entrar"><a href="https://app.signalreplicator.com/">Log in</a></li><li class="rayosx"><a href="https://xray.signalreplicator.com/?l=en" target="_blank" rel="noopener">Free X-Ray</a></li><li><a href="/en.html#panel">The dashboard</a></li><li><a href="/en.html#limites">Your limits</a></li><li><a href="/en.html#precio">Pricing</a></li><li><a href="/custom-software.html">Custom software</a></li><li><a href="/en.html#preguntas">Questions</a></li>
+<li><a href="/perder-con-senales-telegram.html">Español</a></li></ul></details></div>
+</div></header>
+<!-- /cabecera -->
+<main id="contenido">
+
+<div class="container">
+
+  <div class="entrada">
+<h1>Is the channel losing, or is it you?</h1>
+  <p class="subtitle">Your account is in the red and you blame the channel. Sometimes you’re right. But the trades you open yourself land in the same balance, and there you can’t tell them apart. Split them and you’ll know.</p>
+</div>
+
+  <h2 id="week">The same week, split up</h2>
+  <p>This account copies two channels, and its owner also opens trades when they feel like it. Switch anything off and see how the week ends.</p>
+  <div class="quien" id="quien" data-quien="{&quot;ops&quot;: [[0, &quot;A&quot;, 22], [0, &quot;B&quot;, -15], [0, &quot;T&quot;, -12], [1, &quot;A&quot;, 18], [1, &quot;T&quot;, 9], [2, &quot;A&quot;, -20], [2, &quot;B&quot;, -14], [2, &quot;T&quot;, -31], [3, &quot;A&quot;, 24], [3, &quot;B&quot;, 11], [3, &quot;T&quot;, -38], [4, &quot;A&quot;, -12], [4, &quot;T&quot;, -26]], &quot;min&quot;: -128, &quot;max&quot;: 54, &quot;moneda&quot;: &quot; USD&quot;, &quot;todo&quot;: &quot;With everything in, the week ends at {x}.&quot;, &quot;asi&quot;: &quot;This way it would end at {x}.&quot;, &quot;nada&quot;: &quot;With nothing in, there is no week.&quot;, &quot;frases&quot;: {&quot;111&quot;: &quot;Looking at this number alone, you’d blame the channels.&quot;, &quot;110&quot;: &quot;The channels barely win or lose. The hole was yours.&quot;, &quot;101&quot;: &quot;Dropping that channel helps a little. It isn’t what weighs most.&quot;, &quot;011&quot;: &quot;That was the channel adding the most: without it, worse.&quot;, &quot;100&quot;: &quot;This channel adds. Five trades are too few to trust it.&quot;, &quot;010&quot;: &quot;This one takes away. Three trades aren’t enough to drop it either.&quot;, &quot;001&quot;: &quot;This is what you opened yourself, with nobody’s signal.&quot;, &quot;000&quot;: &quot;Switch something on to see the result.&quot;}}">
+    <div aria-live="polite"><p class="qt">With everything in, the week ends at −84 USD.</p><p class="qf">Looking at this number alone, you’d blame the channels.</p></div>
+    <div class="qg" aria-hidden="true"><div class="qcero" style="bottom:70.33%"></div><div class="qc"><div class="qb" style="--c:var(--ca);bottom:70.33%;height:12.09%"><b>+22</b></div></div><div class="qc"><div class="qb baja" style="--c:var(--cb);bottom:74.18%;height:8.24%"><b>−15</b></div></div><div class="qc"><div class="qb baja" style="--c:var(--ct);bottom:67.58%;height:6.59%"><b>−12</b></div></div><div class="qc"><div class="qb" style="--c:var(--ca);bottom:67.58%;height:9.89%"><b>+18</b></div></div><div class="qc"><div class="qb" style="--c:var(--ct);bottom:77.47%;height:4.95%"><b>+9</b></div></div><div class="qc"><div class="qb baja" style="--c:var(--ca);bottom:71.43%;height:10.99%"><b>−20</b></div></div><div class="qc"><div class="qb baja" style="--c:var(--cb);bottom:63.74%;height:7.69%"><b>−14</b></div></div><div class="qc"><div class="qb baja" style="--c:var(--ct);bottom:46.70%;height:17.03%"><b>−31</b></div></div><div class="qc"><div class="qb" style="--c:var(--ca);bottom:46.70%;height:13.19%"><b>+24</b></div></div><div class="qc"><div class="qb" style="--c:var(--cb);bottom:59.89%;height:6.04%"><b>+11</b></div></div><div class="qc"><div class="qb baja" style="--c:var(--ct);bottom:45.05%;height:20.88%"><b>−38</b></div></div><div class="qc"><div class="qb baja" style="--c:var(--ca);bottom:38.46%;height:6.59%"><b>−12</b></div></div><div class="qc"><div class="qb baja" style="--c:var(--ct);bottom:24.18%;height:14.29%"><b>−26</b></div></div><div class="qc"><div class="qfin baja" style="bottom:24.18%;height:46.15%"><b>−84</b></div></div></div>
+    <div class="qx" aria-hidden="true"><span>A</span><span>B</span><span>You</span><span>A</span><span>You</span><span>A</span><span>B</span><span>You</span><span>A</span><span>B</span><span>You</span><span>A</span><span>You</span><span>End</span><span class="d" style="grid-column:span 3">Mon</span><span class="d" style="grid-column:span 2">Tue</span><span class="d" style="grid-column:span 3">Wed</span><span class="d" style="grid-column:span 3">Thu</span><span class="d" style="grid-column:span 2">Fri</span></div>
+    <div class="qi"><button type="button" role="switch" aria-checked="true" data-de="A" style="--c:var(--ca)" disabled><i></i><span>Channel A<small>5 trades</small></span><strong>+32 USD</strong></button><button type="button" role="switch" aria-checked="true" data-de="B" style="--c:var(--cb)" disabled><i></i><span>Channel B<small>3 trades</small></span><strong>−18 USD</strong></button><button type="button" role="switch" aria-checked="true" data-de="T" style="--c:var(--ct)" disabled><i></i><span>What you opened<small>5 trades</small></span><strong>−98 USD</strong></button></div>
+    <p class="qn">Made-up trades for the example. It’s plain addition: had you not opened some of them, the balance and the lot sizes of the others would have changed too.</p>
+    <details><summary>See all 13 trades</summary><table><thead><tr><th scope="col">Day</th><th scope="col">Who opened it</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Mon</td><td>Channel A</td><td>+22 USD</td></tr><tr><td>Mon</td><td>Channel B</td><td>−15 USD</td></tr><tr><td>Mon</td><td>What you opened</td><td>−12 USD</td></tr><tr><td>Tue</td><td>Channel A</td><td>+18 USD</td></tr><tr><td>Tue</td><td>What you opened</td><td>+9 USD</td></tr><tr><td>Wed</td><td>Channel A</td><td>−20 USD</td></tr><tr><td>Wed</td><td>Channel B</td><td>−14 USD</td></tr><tr><td>Wed</td><td>What you opened</td><td>−31 USD</td></tr><tr><td>Thu</td><td>Channel A</td><td>+24 USD</td></tr><tr><td>Thu</td><td>Channel B</td><td>+11 USD</td></tr><tr><td>Thu</td><td>What you opened</td><td>−38 USD</td></tr><tr><td>Fri</td><td>Channel A</td><td>−12 USD</td></tr><tr><td>Fri</td><td>What you opened</td><td>−26 USD</td></tr></tbody></table></details>
+  </div>
+
+  <!-- xray -->
+<section class="rx"><h2>Before you copy a channel, measure it</h2><p>Type its @ and X-Ray checks its signals from the last 30 days against the real price. Free, no sign-up.</p>
+<form class="rx-f" action="https://xray.signalreplicator.com/?l=en" data-xray="https://xray.signalreplicator.com/?l=en"><label for="rx-canal">The Telegram channel&#x27;s @</label><input id="rx-canal" type="text" required autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" placeholder="@channel, link or name"><button class="boton tinta" type="submit">X-ray it</button></form>
+<p class="rx-priv">Is it a private group or a VIP you&#x27;re in? <a href="https://app.signalreplicator.com/xray?l=en">Connect your Telegram and measure it too</a>.</p></section>
+<!-- /xray -->
+
+  <h2 id="free">How to find out without paying anything</h2>
+  <ol class="pasos">
+    <li><strong>Measure the channel on its own.</strong> Without your account in the way, at the real price of each minute. The <a href="https://xray.signalreplicator.com/">X-Ray</a> does it for free. If it already loses there, look no further. It happens a lot: in <a href="/gold-signals-telegram-study.html">our study of gold channels</a>, only 17 of 53 left a profit for someone copying them.</li>
+    <li><strong>Get your history.</strong> On MetaTrader for desktop, open the account history, right-click and choose the report option.</li>
+    <li><strong>Tag every trade.</strong> A C if you opened it because of a signal, an M if it was your own idea. Can’t remember? Look for the message in the channel at that time. If there isn’t one, it’s yours.</li>
+    <li><strong>Add up the Cs and the Ms separately.</strong> Include commission and swap. You pay those too.</li>
+    <li><strong>Count the signals you didn’t open.</strong> If the channel sent 40 and you opened 18, your result isn’t the channel’s result.</li>
+  </ol>
+  <p>There’s a shortcut so you don’t have to do this every month: two accounts at your broker, one for copying and one for your own trades.</p>
+
+  <h2 id="meaning">What you find and what it means</h2>
+  <div class="tabla-scroll" tabindex="0" role="region" aria-label="What you find and what it means"><table class="qs" role="table">
+    <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">What you see</th><th scope="col" role="columnheader">Whose it is</th><th scope="col" role="columnheader">What to do</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><th scope="row" role="rowheader">The channel also loses on its own, at the real price</th><td role="cell">The channel’s</td><td role="cell">Stop copying it. A smaller lot only makes you lose more slowly.</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">The signal arrives when the price has already gone</th><td role="cell">The channel’s</td><td role="cell">Check whether it <a href="/fake-telegram-trading-signals.html">posts trades that have already won</a>.</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">The channel wins, but you opened half of its signals</th><td role="cell">Your account’s</td><td role="cell">Find out why the rest didn’t open: one of your limits, not enough margin, or your broker.</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">You close before the channel does</th><td role="cell">Yours</td><td role="cell">Write down the price you closed at and the price it closed at.</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">The copied trades hold up and the account goes down</th><td role="cell">Yours</td><td role="cell">What you open yourself weighs more than the channel. Set a limit on it or move it to another account.</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">There are fewer than 30 trades</th><td role="cell">Nobody knows yet</td><td role="cell">Wait. With so few, luck is in charge.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="journal">The Journal splits it for you</h2>
+  <p>When you copy with SignalReplicator, every copied trade carries a tag. Whatever doesn’t carry it is yours. With that, your dashboard writes one page per day:</p>
+  <ul>
+    <li><strong>Two lines, not one.</strong> What was copied on one side and what you opened on the other.</li>
+    <li><strong>The signals that weren’t copied</strong>, and whether it was one of your limits, the margin, the price or the broker.</li>
+    <li><strong>What if you drop a channel?</strong> Switch it off and see how it would have ended, like in the chart above.</li>
+    <li><strong>The hours when you do better</strong>, by weekday and time of day.</li>
+    <li><strong>A note of your own each day.</strong> What was on your mind, so you can read it a month later.</li>
+  </ul>
+  <figure class="qfoto"><picture><source media="(max-width:640px)" srcset="/assets/portada/en-diario-mv.webp" width="780" height="1600"><img src="/assets/portada/en-diario-pc.webp" width="1800" height="1125" loading="lazy" decoding="async" alt="The SignalReplicator Journal with sample data: the page of the day on the left, copied and hand-opened trades as two lines on the right"></picture><figcaption>The Journal in the demo. The data is sample data.</figcaption></figure>
+
+  <h3>What it doesn’t do</h3>
+  <ul>
+    <li>It doesn’t look back. It starts counting with the first signal we copy for you.</li>
+    <li>It counts everything we didn’t open as yours, including trades from another robot.</li>
+    <li>If you close a copied trade by hand, it still counts as copied.</li>
+    <li>With fewer than 30 closed trades it gives no verdict. And if the result could be luck, it says so.</li>
+    <li>It doesn’t tell you which channel to follow or what to buy.</li>
+  </ul>
+
+  <h2 id="faq">Common questions</h2>
+  <div class="faq">
+    <h3>Does the Journal cost extra?</h3>
+    <p>No. It’s included in the 35 EUR a month, with a 7-day trial. Nothing is charged during the trial and you can cancel.</p>
+
+    <h3>Is it any use if I don’t copy signals?</h3>
+    <p>Not much. It starts counting with the first copied signal. If you only trade on your own, a regular trading journal will suit you better.</p>
+
+    <h3>Does it work with MT4 and MT5?</h3>
+    <p>Yes, both. And if you have several brokers, each one gets its own Journal.</p>
+
+    <h3>Who can read my notes?</h3>
+    <p>They’re stored encrypted and only show up in your dashboard. You can delete them one by one, and if you delete your account they go with it.</p>
+
+    <h3>How many trades does it take to judge a channel?</h3>
+    <p>We don’t say anything with fewer than 30 closed trades. And even with more, a small result can be luck.</p>
+
+  </div>
+
+  <div class="cta">
+    <h3>Look inside a Journal</h3>
+    <p style="margin-bottom:6px">It’s the dashboard demo, with sample data and no sign-up. Once it opens, tap “Journal” in the menu.</p>
+    <a href="https://app.signalreplicator.com/demo" class="boton">Open the demo</a>
+  </div>
+
+</div>
+
+</main>
+<!-- pie -->
+<footer class="pie"><div class="ancho">
+<div class="pie-c"><a class="logo" href="/en.html"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a><div><h2>Product</h2><ul><li><a href="https://app.signalreplicator.com/demo" target="_blank" rel="noopener">Dashboard demo</a></li><li><a href="/en.html#precio">Pricing</a></li><li><a href="/test-your-signal.html">Test your signal</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">Channel X-Ray</a></li><li><a href="/calculadora.html">What being late costs</a></li><li><a href="https://status.signalreplicator.com" target="_blank" rel="noopener">Service status</a></li></ul></div><div><h2>Guides</h2><ul><li><a href="/how-to-copy-telegram-signals-to-metatrader.html">How to copy signals</a></li><li><a href="/trade-metatrader-from-telegram.html">Trade from Telegram</a></li><li><a href="/fake-telegram-trading-signals.html">Spot fake signals</a></li><li><a href="/losing-money-telegram-signals.html">Is the channel losing, or you?</a></li><li><a href="/gold-signals-telegram-study.html">Do gold signals make money?</a></li><li><a href="/how-much-is-a-pip-in-gold.html">How much is a gold pip</a></li><li><a href="/best-time-to-trade-gold.html">When gold moves the most</a></li><li><a href="/prop-firms-copy-trading-signals.html">Signals and prop firms</a></li><li><a href="/comparison.html">Copier comparison</a></li><li><a href="/metatrader-server-names.html">MetaTrader servers</a></li><li><a href="/cornix-alternative-mt4-mt5.html">Cornix for MT4 and MT5</a></li><li><a href="/telegramfxcopier-alternative.html">TelegramFxCopier alternative</a></li><li><a href="/trade2sync-alternative.html">Trade2Sync alternative</a></li></ul></div><div><h2>Channels</h2><ul><li><a href="/partners.html">Channel programme</a></li><li><a href="/custom-software.html">Custom software</a></li></ul></div><div><h2>Legal</h2><ul><li><a href="/terms.html">Terms</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/refunds.html">Refunds</a></li><li><a href="https://www.trustpilot.com/evaluate/signalreplicator.com" target="_blank" rel="noopener">Leave a review</a></li></ul></div></div>
+<p>CFD trading carries a risk of loss. Signals are published by third parties and are informational: SignalReplicator doesn&#x27;t create them, doesn&#x27;t analyse the market and is not a financial adviser.</p><p>© 2027 SignalReplicator · Sergio García Santos</p>
+</div></footer>
+<!-- /pie -->
+
+</body>
+</html>
