@@ -4,97 +4,120 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>¿Cuánto te cuesta entrar tarde a una señal? Calculadora</title>
-<meta name="description" content="Pon la hora a la que tu canal publicó la señal y te decimos el precio real que había y el que había un minuto después. Con datos de mercado, sin registro.">
+<meta name="description" content="Lo que cuesta de verdad entrar 30 segundos o 5 minutos tarde a una señal de oro, medido en 2.051 señales. Ponle tu lote o la hora de una señal tuya.">
 <link rel="icon" href="favicon.ico">
 <link rel="canonical" href="https://signalreplicator.com/calculadora.html">
 
-<!-- Por qué esta página está hecha así:
-     El visitante no compra porque le expliquen que la herramienta es rápida. Compra
-     cuando ve, con SUS números, lo que le cuesta el problema que ya tiene.
-     Por eso: NADA que escribir, cero jerga y el número ocupando media pantalla.
-     Tres botones y tres barras. Lo técnico —tamaño de contrato, la fórmula— vive
-     escondido al final, para quien quiera comprobarlo.
-     Y calcula un COSTE, que es una resta comprobable, nunca una ganancia. -->
 <link rel="preload" href="/assets/fonts/schibsted-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0B0D12;--panel:#12151C;--ink:#fff;--body:#B6BCC6;--muted:#8A919D;--faint:#6B7280;
-      --green:#10B981;--green-l:#6EE7B7;--green-bg:rgba(16,185,129,.08);--green-bd:rgba(16,185,129,.30);
-      --red:#F87171;--border:rgba(255,255,255,.08)}
-body{background:var(--bg);color:var(--body);font-family:Schibsted,-apple-system,system-ui,sans-serif;
-     line-height:1.65;-webkit-font-smoothing:antialiased}
-.wrap{max-width:640px;margin:0 auto;padding:0 22px}
-/* Incrustada dentro de un artículo (?embed=1): sobra su propia barra —ocupa
-   sitio y su «Volver» metería la web dentro de sí misma— y sobra el margen
-   inferior, porque la altura la fija el artículo. */
-body.embed .wrap{padding-top:26px}
-
-h1{font-size:clamp(27px,6.5vw,40px);font-weight:800;letter-spacing:-1.4px;color:var(--ink);
-   line-height:1.14;margin:46px 0 12px;text-align:center}
-h1 .g{color:var(--green-l)}
-.lead{font-size:16px;text-align:center;margin-bottom:34px;color:var(--muted)}
-
-/* ── el número, lo primero que se ve ── */
-.marcador{background:var(--panel);border:1px solid var(--green-bd);border-radius:20px;
-          padding:30px 24px;text-align:center;margin-bottom:26px}
-.euros{font-size:clamp(46px,15vw,78px);font-weight:900;color:var(--red);letter-spacing:-3px;line-height:1}
-.al-mes{font-size:15px;color:var(--muted);margin-top:8px}
-.linea{height:1px;background:var(--border);margin:20px 0}
-.por-op{font-size:15px;color:var(--body)}
-.por-op b{color:var(--ink);font-weight:700}
-
-/* ── controles ── */
-.grupo{margin-bottom:30px}
-.titulo{font-size:15px;color:var(--ink);font-weight:600;margin-bottom:12px}
-.opciones{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.op{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px 8px;
-    text-align:center;cursor:pointer;user-select:none;transition:border-color .15s,background .15s}
-.op:hover{border-color:var(--green-bd)}
-.op.on{border-color:var(--green);background:var(--green-bg)}
-.op .emo{font-size:26px;display:block;margin-bottom:5px;line-height:1}
-.op .nom{font-size:14px;color:var(--ink);font-weight:600}
-
-.valor{float:right;color:var(--green-l);font-weight:700}
-input[type=datetime-local]{width:100%;background:#0B0D12;border:1px solid var(--border);border-radius:12px;padding:14px;color:var(--ink);font-size:16px;font-family:inherit;color-scheme:dark}
-input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:6px;border-radius:99px;
-  background:linear-gradient(90deg,var(--green) var(--pct,50%),rgba(255,255,255,.10) var(--pct,50%));outline:none}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;
-  background:#fff;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.5)}
-input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#fff;cursor:pointer}
-.extremos{display:flex;justify-content:space-between;font-size:12.5px;color:var(--faint);margin-top:6px}
-
-.cta{background:var(--panel);border:1px solid var(--green-bd);border-radius:18px;padding:28px 24px;
-     margin:40px 0 30px;text-align:center}
-.cta .t{color:var(--ink);font-weight:700;font-size:18px;margin-bottom:8px}
-.cta .s{font-size:14.5px;color:var(--muted);margin-bottom:18px}
-.b1{display:inline-block;background:var(--green);color:#0B0D12;padding:15px 30px;border-radius:12px;
-    font-weight:700;text-decoration:none;font-size:15.5px}
-.b1:hover{background:var(--green-l)}
-
-details{border-top:1px solid var(--border);padding:18px 0;margin-top:10px}
-summary{cursor:pointer;color:var(--muted);font-size:14.5px;font-weight:500;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";float:right;color:var(--green)}
-details[open] summary::after{content:"−"}
-details p{font-size:14.5px;margin-top:12px}
-details strong{color:var(--ink)}
-.aviso{font-size:12.5px;color:var(--faint);text-align:center;margin:26px 0 50px}
+:root{
+  --bg:#FFFFFF;--ink:#0F1115;--body:#3A414D;--muted:#6B7280;--faint:#9AA0AB;
+  --green:#10B981;--green-d:#059669;--green-bg:#ECFDF5;--green-bd:#A7F3D0;
+  --amber-bg:#FFFBEB;--amber-bd:#FDE68A;--amber-d:#B45309;
+  --border:#E6E8EB;--surface:#F7F9FA;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--body);font-family:Schibsted,-apple-system,system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.container{max-width:920px;margin:0 auto;padding:132px 6% 96px}
+h1{font-size:clamp(30px,4.5vw,44px);font-weight:800;letter-spacing:-1.2px;color:var(--ink);margin-bottom:10px;line-height:1.15}
+.subtitle{color:var(--muted);font-size:14px;margin-bottom:40px;padding-bottom:28px;border-bottom:1px solid var(--border)}
+h2{font-size:22px;font-weight:700;color:var(--ink);margin:52px 0 14px;letter-spacing:-.4px;scroll-margin-top:90px}
+h3{font-size:17px;font-weight:650;color:var(--ink);margin:30px 0 10px}
+p{color:var(--body);margin-bottom:16px;font-size:15.5px}
+strong{color:var(--ink);font-weight:650}
+ul,ol{color:var(--body);font-size:15.5px;padding-left:22px;margin-bottom:16px}
+li{margin-bottom:9px}
+ul li::marker{color:var(--green)}
+ol li::marker{color:var(--green);font-weight:700}
+a{color:var(--green-d);text-decoration:none;font-weight:500}
+a:hover{text-decoration:underline}
+.notice{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--ink);border-radius:10px;padding:16px 18px;margin:24px 0}
+.notice p{margin:0;color:var(--ink);font-size:15px}
+.notice p + p{margin-top:10px}
+.aviso{background:var(--amber-bg);border:1px solid var(--amber-bd);border-left:3px solid var(--amber-d);border-radius:10px;padding:16px 18px;margin:24px 0}
+.aviso p{margin:0;font-size:15px;color:var(--ink)}
+.tabla-scroll{overflow-x:auto;margin:24px 0;border:1px solid var(--border);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:var(--surface);color:var(--ink);font-weight:650;font-size:13px;letter-spacing:.2px;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.senal{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:18px 0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:var(--ink);line-height:1.7;white-space:pre-wrap}
+.indice{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 18px 16px 38px;margin:0 0 30px;font-size:15px}
+.indice li{margin-bottom:6px}
+.indice li:last-child{margin-bottom:0}
+.faq{border-top:1px solid var(--border);padding-top:6px;margin-top:6px}
+.faq h3{margin:22px 0 6px}
+.cta{background:var(--green-bg);border:1px solid var(--green-bd);border-radius:14px;padding:26px;margin:44px 0 0;text-align:center}
+.cta h3{margin-top:0}
+.boton{display:inline-block;background:var(--green);color:#fff;padding:13px 26px;border-radius:10px;font-weight:650;font-size:15px;margin-top:8px}
+.boton:hover{background:var(--green-d);text-decoration:none}
+table.corta{min-width:0}table.corta th{white-space:normal}
 </style>
-<link rel="stylesheet" href="/assets/interior-v3.css">
+<link rel="stylesheet" href="/assets/interior-v4.css">
+<style id="pip">
+/* ── pip del oro: regla, calculadora y puntos ── */
+.regla{margin:34px 0 0;color:#CFE3DA}
+.regla-b{position:relative;height:96px;border-bottom:2px solid #5E8F7D;background:repeating-linear-gradient(90deg,#5E8F7D 0 2px,transparent 2px 10%) 0 100%/calc(100% + 2px) 44px no-repeat,repeating-linear-gradient(90deg,#2B6450 0 1px,transparent 1px 1%) 0 100%/calc(100% + 1px) 18px no-repeat}
+.regla-b::before{content:"";position:absolute;left:0;bottom:0;width:10%;height:44px;background:var(--rayo)}
+.regla-b::after{content:"";position:absolute;left:50%;bottom:0;width:max(1%,4px);height:18px;background:#fff}
+.regla-b b{position:absolute;font:750 1.25rem/1.2 var(--titular);color:var(--menta);left:0;bottom:54px;white-space:nowrap}
+.regla-b i{position:absolute;font:600 1rem/1.2 Schibsted,system-ui,sans-serif;color:#fff;left:50%;bottom:54px;white-space:nowrap}
+.regla-e{display:flex;justify-content:space-between;font-weight:650;color:#fff;margin-top:8px;}
+.pip{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border-radius:20px;overflow:hidden;background:var(--surface);margin:20px 0 14px}
+.pip form{padding:28px;display:grid;gap:20px;align-content:start}
+.pip .cam>label,.pip legend{display:block;font-weight:650;color:var(--ink);font-size:1rem;margin:0 0 8px;padding:0}
+.pip .fila-d{display:flex;gap:10px}.pip .fila-d>input{flex:1 1 110px}
+.pip input[inputmode]{width:100%;min-width:0;min-height:54px;padding:0 16px;border:2px solid var(--botella-l);border-radius:12px;font:600 1.1875rem/1.2 Schibsted,system-ui,sans-serif;color:var(--ink);background:#fff}
+.pip fieldset{border:0;margin:0;padding:0;min-width:0}
+.pip .sel{display:flex;background:#fff;border:2px solid var(--border);border-radius:12px;padding:3px;min-height:54px}
+.pip .sel label{position:relative;flex:1;display:grid;font-weight:600;font-size:1rem;color:var(--body);margin:0}
+.pip .sel input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pip .sel span{display:grid;place-items:center;padding:0 14px;min-height:44px;border-radius:9px;text-align:center}
+.pip .sel input:checked+span{background:var(--botella);color:#fff}.pip .sel input:focus-visible+span{outline:3px solid var(--rayo);outline-offset:2px}
+.pip-r{background:var(--botella);color:#CFE3DA;padding:28px;display:flex;flex-direction:column;justify-content:center}
+.container .pip-r p{margin:0;font-size:1.0625rem;line-height:1.5;color:#CFE3DA}
+.container .pip-r #pip-g{font:750 clamp(3rem,8vw,4.6rem)/1.05 var(--titular);letter-spacing:-.03em;color:var(--menta);margin:4px 0 6px;overflow-wrap:anywhere}
+.container .pip-r.medio #pip-g{color:#FFC76B}.container .pip-r.alto #pip-g{color:#FF9C8A}
+.container .pip-r #pip-p{font-size:1.25rem;font-weight:650;color:#fff}
+.container .pip-r #pip-n{margin-top:18px}.container .pip-r #pip-m{margin-top:14px;padding-top:14px;border-top:1px solid var(--botella-l);font-size:1rem}
+.container .pip .pip-u{font-size:.9375rem;line-height:1.45;color:var(--body);margin:8px 0 0}.pip-u[hidden]{display:none}
+.container .pip-nota{font-size:.9375rem;color:var(--muted);margin:0 0 44px}
+.ptos{margin:26px 0 34px;padding:0}.ptos figcaption{font-weight:650;color:var(--ink);font-size:1.0625rem;line-height:1.45}
+.container .ptos .s{font-size:.9375rem;color:var(--muted);margin:4px 0 18px}
+.ptos .col{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));align-items:end;border-bottom:2px solid var(--ink)}
+.ptos .col>span{display:flex;flex-direction:column-reverse;align-items:center;gap:3px;padding-bottom:4px}
+.ptos .col i{width:min(14px,78%);aspect-ratio:1;border-radius:50%;background:#7C918A}.ptos .col .c i{background:#0B8A5F}
+.ptos .ej{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));font-size:.9375rem;color:var(--body);text-align:center;margin-top:6px}.ptos .ej span{white-space:nowrap;display:flex;justify-content:center}
+.ptos .ej.p{color:var(--muted);font-size:.8438rem;margin-top:0}
+.ptos .ej span:last-child{justify-content:flex-end}
+.ptos details{margin-top:14px}.ptos summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:var(--green-d);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.container .corta td,.container .corta th{padding-left:9px;padding-right:9px}.pip{grid-template-columns:minmax(0,1fr)}.pip form{padding:22px 18px}.pip-r{padding:24px 18px 26px}.regla-b b{font-size:1.125rem}.regla-b i{font-size:.9375rem}}
+@media (max-width:400px){.pip .sel span{padding:0 9px}}
+
+.pip #lt-hora{width:100%;min-height:54px;padding:0 16px;border:2px solid var(--botella-l);border-radius:12px;font:600 1.0625rem/1.2 Schibsted,system-ui,sans-serif;color:var(--ink);background:#fff}
+.container .pip .lt-r{font-size:.9375rem;color:var(--body);margin:8px 0 0}
+.container .pip-r #lt-g{font:750 1.625rem/1.2 var(--titular);letter-spacing:-.015em;color:#fff;text-wrap:balance}
+.container .pip-r #lt-g.mejor{color:var(--menta)}.container .pip-r #lt-g.peor{color:#FF9C8A}
+.container .pip-r #lt-p{margin-top:12px}
+@media (max-width:400px){.pip .sel.tres span{padding:0 4px;font-size:.9375rem}}
+body.embed .container{padding:0}body.embed .container>:not(#lt-dos){display:none}body.embed #lt-dos>p{display:none}body.embed .pip{margin:0;border-radius:0}
+</style>
 <script src="/assets/socio.js" defer></script>
 <meta name="theme-color" content="#08261D">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="SignalReplicator">
 <meta property="og:url" content="https://signalreplicator.com/calculadora.html">
 <meta property="og:title" content="¿Cuánto te cuesta entrar tarde a una señal? Calculadora">
-<meta property="og:description" content="Pon la hora a la que tu canal publicó la señal y te decimos el precio real que había y el que había un minuto después. Con datos de mercado, sin registro.">
+<meta property="og:description" content="Lo que cuesta de verdad entrar 30 segundos o 5 minutos tarde a una señal de oro, medido en 2.051 señales. Ponle tu lote o la hora de una señal tuya.">
 <meta property="og:image" content="https://signalreplicator.com/assets/og/calculadora.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="articulo">{"@context": "https://schema.org", "@type": "Article", "headline": "¿Cuánto cuesta llegar tarde a una señal?", "description": "Lo que cuesta de verdad entrar 30 segundos o 5 minutos tarde a una señal de oro, medido en 2.051 señales. Ponle tu lote o la hora de una señal tuya.", "url": "https://signalreplicator.com/calculadora.html", "inLanguage": "es", "datePublished": "2026-09-06", "dateModified": "2027-01-02", "image": "https://signalreplicator.com/assets/og/calculadora.png", "author": {"@type": "Organization", "name": "SignalReplicator", "url": "https://signalreplicator.com/"}, "publisher": {"@type": "Organization", "name": "SignalReplicator", "url": "https://signalreplicator.com/"}}</script>
 </head>
-<body class="oscura">
+<body>
 <!-- cabecera -->
 <header class="cab"><div class="ancho">
 <a class="logo" href="/"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a>
@@ -105,77 +128,65 @@ details strong{color:var(--ink)}
 <li><a href="/en.html?lang=en">English</a></li></ul></details></div>
 </div></header>
 <!-- /cabecera -->
+<main id="contenido">
 
-<div class="wrap">
+<div class="container">
 
-  <h1>Lo que te cuesta <span class="g">llegar tarde</span></h1>
-  <p class="lead">Pon la hora a la que publicó tu canal. Te decimos el precio real que había — y el que había un minuto después.</p>
+  <div class="entrada">
+<h1>¿Cuánto cuesta llegar tarde a una señal?</h1>
+  <p class="subtitle">Menos de lo que dicen quienes venden copiadores, y nosotros vendemos uno. Lo medimos copiando 2.051 señales de oro con distintos retrasos.</p>
+</div>
 
-  <div class="marcador">
-    <div class="euros" id="mes">—</div>
-    <div class="al-mes" id="pie">al mes</div>
-    <div class="linea"></div>
-    <div class="por-op" id="porop"></div>
-  </div>
-
-  <div class="grupo">
-    <div class="titulo">¿Qué operas?</div>
-    <div class="opciones" id="inst">
-      <div class="op on" data-s="XAUUSD" data-c="100"    data-d="2" data-u="$"><span class="emo">🥇</span><span class="nom">Oro</span></div>
-      <div class="op"    data-s="EURUSD" data-c="100000" data-d="5" data-u=""><span class="emo">💶</span><span class="nom">EUR/USD</span></div>
-      <div class="op"    data-s="US30"   data-c="1"      data-d="1" data-u="pts"><span class="emo">📈</span><span class="nom">US30</span></div>
+  <h2 id="calc">Con tu lote, en oro</h2>
+  <div class="pip">
+    <form id="lt-f" novalidate>
+      <fieldset><legend>Entras tarde</legend><div class="sel tres"><label><input type="radio" name="tarde" value="30"><span>30 s</span></label><label><input type="radio" name="tarde" value="60" checked><span>1 min</span></label><label><input type="radio" name="tarde" value="120"><span>2 min</span></label><label><input type="radio" name="tarde" value="300"><span>5 min</span></label></div></fieldset>
+      <div class="cam"><label for="lt-l">Tu lote</label><input id="lt-l" inputmode="decimal" autocomplete="off" value="0,10"></div>
+    </form>
+    <div class="pip-r" aria-live="polite">
+      <p>En ese rato el oro se mueve</p>
+      <p id="pip-g">8,30 $</p>
+      <p id="pip-p">La mitad de las veces en tu contra y la otra mitad a tu favor.</p>
+      <p id="pip-n">Una de cada diez veces se mueve más de 26,80 $.</p>
+      <p id="pip-m">Lo que sí suele ir en tu contra es lo de antes del mensaje: 15,60 $ de diferencia normal cuando el precio escrito ya se había ido.</p>
     </div>
   </div>
+  <p class="pip-nota">Cifras del medio de nuestra medición, sin el spread ni la comisión de tu bróker. Un lote de oro son 100 onzas.</p>
 
-  <div class="grupo">
-    <div class="titulo">¿A qué hora publicó tu canal?</div>
-    <input type="datetime-local" id="hora">
-    <div class="extremos"><span id="rango">cargando precios…</span></div>
+  <h2 id="senal">Míralo con una señal tuya</h2>
+  <div id="lt-dos">
+  <p>Pon la hora a la que la publicó tu canal. Te decimos el precio real de ese minuto y el del siguiente, y si habrías entrado mejor o peor.</p>
+  <div class="pip">
+  <form id="lt-s" novalidate>
+    <fieldset><legend>Mercado</legend><div class="sel tres"><label><input type="radio" name="sim" value="XAUUSD" checked><span>Oro</span></label><label><input type="radio" name="sim" value="EURUSD"><span>EUR/USD</span></label><label><input type="radio" name="sim" value="US30"><span>US30</span></label></div></fieldset>
+    <fieldset><legend>La señal era de</legend><div class="sel"><label><input type="radio" name="lado" value="1" checked><span>Compra</span></label><label><input type="radio" name="lado" value="-1"><span>Venta</span></label></div></fieldset>
+    <div class="cam"><label for="lt-hora">Día y hora del mensaje</label><input type="datetime-local" id="lt-hora" aria-describedby="lt-rango"><p class="lt-r" id="lt-rango">Tenemos precios de los últimos siete días.</p></div>
+  </form>
+  <div class="pip-r" aria-live="polite"><p id="lt-g">Buscando un minuto de ejemplo…</p><p id="lt-p">Si no sale nada, elige tú el día y la hora.</p></div>
+  </div>
   </div>
 
-  <div class="grupo">
-    <div class="titulo">¿De cuánto son tus operaciones? <span class="valor" id="vlote"></span></div>
-    <input type="range" id="lote" min="1" max="100" step="1" value="10">
-    <div class="extremos"><span>0,01 lotes</span><span>1 lote</span></div>
-  </div>
+  <h2 id="medido">Lo que medimos</h2>
+  <p>Copiamos las mismas señales un segundo después de publicarse y otra vez más tarde. De media, esperar cinco minutos costó <strong>0,7 puntos al mes</strong>. La distancia entre el precio que escribe el canal y el que puedes conseguir de verdad costó <strong>7</strong>.</p>
+  <div class="tabla-scroll" tabindex="0" role="region" aria-label="Lo que medimos"><table class="corta"><thead><tr><th>Entras tarde</th><th>El oro se mueve</th><th>Una de cada diez, más de</th><th>Veces en tu contra</th></tr></thead><tbody><tr><td><strong>30 segundos</strong></td><td>0,58 $</td><td>1,88 $</td><td>51 %</td></tr><tr><td><strong>1 minuto</strong></td><td>0,83 $</td><td>2,68 $</td><td>50 %</td></tr><tr><td><strong>2 minutos</strong></td><td>1,22 $</td><td>3,78 $</td><td>50 %</td></tr><tr><td><strong>5 minutos</strong></td><td>2,10 $</td><td>5,88 $</td><td>50 %</td></tr></tbody></table></div>
+  <p>En el 76 % de las señales, cuando salió el mensaje el precio ya era peor que el escrito. Eso no lo recupera ningún copiador, tampoco el nuestro. Cómo lo medimos, canal por canal y con sus límites, está en <a href="/rapidez-copiar-senales.html">¿importa la rapidez al copiar señales?</a></p>
 
-  <div class="grupo">
-    <div class="titulo">¿Cuántas haces al mes? <span class="valor" id="vops"></span></div>
-    <input type="range" id="ops" min="5" max="150" step="5" value="40">
-    <div class="extremos"><span>5</span><span>150</span></div>
-  </div>
+  <h2 id="entonces">Entonces, ¿para qué sirve un copiador?</h2>
+  <p>Para las señales que ni siquiera habrías abierto, porque estabas trabajando, conduciendo o durmiendo. Y para que el stop y los objetivos queden puestos desde el principio. Si el precio ya se ha ido demasiado, también puedes pedirle que no entre.</p>
 
   <div class="cta">
-    <div class="t">Eso es exactamente lo que quitamos</div>
-    <div class="s">La señal se coloca sola en tu cuenta en cuanto el canal la publica,
-      con tu bróker y tu riesgo. Tú no tocas nada.</div>
-    <a href="/" class="b1">Ver cómo funciona</a>
+    <h3>Míralo por dentro</h3>
+    <p style="margin-bottom:6px">El panel entero, con datos de ejemplo y sin registrarte.</p>
+    <a href="https://app.signalreplicator.com/demo" class="boton">Abrir la demo</a>
   </div>
 
-  <details>
-    <summary>¿De dónde sale este número?</summary>
-    <p>Usamos el precio real que había a la hora que pones y el que había un minuto
-      después. Esa diferencia es la que pagas por tardar en entrar.</p>
-    <p>Luego es una resta: <strong>diferencia de precio × tamaño del contrato ×
-      lotes</strong>. Un lote de oro son 100 onzas, uno de divisas 100.000 unidades y en
-      índices se paga un dólar por punto.</p>
-    <p>No cuenta el spread ni las comisiones, que los pagas igual entres cuando entres.
-      Solo cuenta la diferencia entre el precio que publicó el canal y el precio al que
-      entraste tú. Puedes comprobarlo con cualquier operación de tu historial.</p>
-  </details>
-
-  <details>
-    <summary>¿Por qué me desvío del precio?</summary>
-    <p>No es que vayas lento. Es que el mensaje llega mientras trabajas, o conduces, o
-      duermes. Cuando lo ves y abres la plataforma, el precio ya no es el mismo — y el oro
-      se mueve varios dólares en segundos.</p>
-  </details>
-
-  <p class="aviso">Esto mide un coste, no una ganancia. No prometemos ningún resultado: lo
-    que rinda una señal depende del canal, de tu bróker y del mercado.</p>
+  <p class="pip-nota" style="margin:24px 0 0">Esto no es asesoramiento de inversión. Operar con CFD puede hacerte perder dinero, y lo que pasó en un mes no dice lo que pasará en el siguiente.</p>
 
 </div>
 
+<script type="application/json" id="lt-t">{"mov": {"30": [0.58, 1.88, 51], "60": [0.83, 2.68, 50], "120": [1.22, 3.78, 50], "300": [2.1, 5.88, 50]}, "hueco": 1.56, "peor": 76}</script>
+<script src="/assets/llegar-tarde-v1.js" defer></script>
+</main>
 <!-- pie -->
 <footer class="pie"><div class="ancho">
 <div class="pie-c"><a class="logo" href="/"><svg class="rayo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.5 4 13.4h6.4L8.7 22.5 20 9.6h-7z"/></svg><span>Signal<b>Replicator</b></span></a><div><h2>Producto</h2><ul><li><a href="https://app.signalreplicator.com/demo" target="_blank" rel="noopener">Demo del panel</a></li><li><a href="/#precio">Precio</a></li><li><a href="/prueba-tu-senal.html">Prueba tu señal</a></li><li><a href="https://xray.signalreplicator.com/" target="_blank" rel="noopener">X-Ray de canales</a></li><li><a href="/calculadora.html">Lo que cuesta llegar tarde</a></li><li><a href="https://status.signalreplicator.com" target="_blank" rel="noopener">Estado del servicio</a></li></ul></div><div><h2>Guías</h2><ul><li><a href="/copiar-senales-telegram-metatrader.html">Cómo copiar señales</a></li><li><a href="/operar-metatrader-desde-telegram.html">Operar desde Telegram</a></li><li><a href="/canal-senales-telegram-fiable.html">¿Es fiable tu canal?</a></li><li><a href="/senales-oro-telegram-estudio.html">¿Ganan las señales de oro?</a></li><li><a href="/cuanto-es-un-pip-en-oro.html">Cuánto es un pip en el oro</a></li><li><a href="/a-que-hora-se-mueve-el-oro.html">A qué hora se mueve el oro</a></li><li><a href="/cuentas-fondeo-copiar-senales.html">Señales y cuentas de fondeo</a></li><li><a href="/comparativa.html">Comparativa de copiadores</a></li><li><a href="/mejor-copiador-senales-telegram.html">Cuál elegir</a></li><li><a href="/servidores-metatrader.html">Servidores de MetaTrader</a></li><li><a href="/alternativa-cornix-mt4-mt5.html">Cornix para MT4 y MT5</a></li><li><a href="/alternativa-telegramfxcopier.html">Alternativa a TelegramFxCopier</a></li><li><a href="/alternativa-trade2sync.html">Alternativa a Trade2Sync</a></li></ul></div><div><h2>Canales</h2><ul><li><a href="/afiliados.html">Programa para canales</a></li><li><a href="/a-medida.html">Software a medida</a></li></ul></div><div><h2>Legal</h2><ul><li><a href="/terminos.html">Términos</a></li><li><a href="/privacidad.html">Privacidad</a></li><li><a href="/reembolso.html">Reembolso</a></li><li><a href="https://es.trustpilot.com/evaluate/signalreplicator.com" target="_blank" rel="noopener">Deja tu opinión</a></li></ul></div></div>
@@ -183,98 +194,5 @@ details strong{color:var(--ink)}
 </div></footer>
 <!-- /pie -->
 
-<script>
-(function(){
-  var API='https://app.signalreplicator.com/api/precio';
-  var inst=document.getElementById('inst'), hora=document.getElementById('hora'),
-      lote=document.getElementById('lote'), ops=document.getElementById('ops');
-  var sel=inst.querySelector('.op.on'), ultima=null, pidiendo=null;
-
-  function dinero(n){
-    var dec = n<100 ? 2 : 0;
-    return n.toLocaleString('es-ES',{minimumFractionDigits:dec,maximumFractionDigits:dec})+' $';
-  }
-  function dosCifras(n){ return (n<10?'0':'')+n; }
-  function aInput(ts){
-    var d=new Date(ts*1000);
-    return d.getFullYear()+'-'+dosCifras(d.getMonth()+1)+'-'+dosCifras(d.getDate())
-           +'T'+dosCifras(d.getHours())+':'+dosCifras(d.getMinutes());
-  }
-  function pintaBarra(el){ el.style.setProperty('--pct', (el.value-el.min)/(el.max-el.min)*100+'%'); }
-
-  function pedir(){
-    var ts = hora.value ? Math.floor(new Date(hora.value).getTime()/1000) : 0;
-    var url = API+'?simbolo='+sel.dataset.s+(ts?('&ts='+ts):'');
-    if(pidiendo) pidiendo.abort();
-    pidiendo = new AbortController();
-    document.getElementById('porop').textContent='Buscando el precio de ese momento…';
-    fetch(url,{signal:pidiendo.signal}).then(function(r){
-      if(!r.ok) throw new Error(r.status); return r.json();
-    }).then(function(d){
-      ultima=d;
-      hora.min=aInput(d.desde); hora.max=aInput(d.hasta);
-      document.getElementById('rango').textContent =
-        'tenemos precios del '+new Date(d.desde*1000).toLocaleDateString('es-ES',{day:'numeric',month:'short'})
-        +' al '+new Date(d.hasta*1000).toLocaleDateString('es-ES',{day:'numeric',month:'short'});
-      if(!hora.value) hora.value=aInput(d.momento);
-      calcula();
-    }).catch(function(e){
-      if(e.name==='AbortError') return;
-      ultima=null;
-      document.getElementById('mes').textContent='—';
-      document.getElementById('porop').textContent =
-        'No tenemos el precio de ese momento. Solo guardamos los últimos días de mercado.';
-    });
-  }
-
-  function calcula(){
-    var lotes=parseInt(lote.value)/100, n=parseInt(ops.value);
-    document.getElementById('vlote').textContent=lotes.toFixed(2).replace('.',',')+' lotes';
-    document.getElementById('vops').textContent=n;
-    [lote,ops].forEach(pintaBarra);
-    if(!ultima) return;
-
-    var c=parseFloat(sel.dataset.c), dec=parseInt(sel.dataset.d);
-    var mov=Math.abs(ultima.movimiento);
-    var porOp=mov*c*lotes, mes=porOp*n;
-
-    document.getElementById('mes').textContent = mes>0 ? '−'+dinero(mes) : dinero(0);
-    document.getElementById('pie').textContent = 'al mes, con '+n+' operaciones así';
-
-    var h=new Date(ultima.momento*1000).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
-    var nom=sel.querySelector('.nom').textContent;
-    if(mov===0){
-      document.getElementById('porop').innerHTML =
-        'A las <b>'+h+'</b> el '+nom+' no se movió en todo el minuto siguiente. '+
-        'Prueba otra hora: en las horas fuertes se mueve mucho más.';
-    } else {
-      document.getElementById('porop').innerHTML =
-        'A las <b>'+h+'</b> el '+nom+' estaba a <b>'+ultima.precio.toFixed(dec)+'</b>. '+
-        'Un minuto después, a <b>'+ultima.precio_despues.toFixed(dec)+'</b>. '+
-        'Con '+lotes.toFixed(2).replace('.',',')+' lotes, tardar ese minuto te cuesta <b>'+dinero(porOp)+'</b>.';
-    }
-  }
-
-  inst.querySelectorAll('.op').forEach(function(o){
-    o.addEventListener('click',function(){
-      inst.querySelectorAll('.op').forEach(function(x){x.classList.remove('on');});
-      o.classList.add('on'); sel=o; pedir();
-    });
-  });
-  hora.addEventListener('change',pedir);
-  [lote,ops].forEach(function(e){ e.addEventListener('input',calcula); });
-  pedir();
-
-  // ── Modo incrustado ──────────────────────────────────────────────
-  // Con ?embed=1 se esconde la barra de navegación: dentro de un artículo
-  // ocupa sitio y su «Volver» metería la web dentro de sí misma.
-  // El alto NO se manda desde aquí: lo mide el artículo, que es del mismo
-  // origen. Avisar desde dentro fallaba porque el primer aviso salía antes de
-  // recibir el precio y el observador ya no se disparaba otra vez.
-  if (new URLSearchParams(location.search).get('embed') === '1') {
-    document.body.classList.add('embed');
-  }
-})();
-</script>
 </body>
 </html>
